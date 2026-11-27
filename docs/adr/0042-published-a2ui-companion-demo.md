@@ -27,9 +27,10 @@ component mapping, binding, validation, actions, theming, catalog extension,
 and use under Google's `@a2ui/react` surface.
 
 Until the companion was published to npm, the site installed it from a
-packed tarball of the sibling repository. Since the `0.1.0` release on
-2026-09-12 the dependency pins the registry version. The site checks
-recognize the package by name, so that switch needed no other change.
+packed tarball of the sibling repository. After each companion release, the
+dependency switches from the vendored tarball back to the pinned registry
+version (e.g. `0.3.0` for the A2UI v1.0 upgrade). The site checks recognize
+the package by name, so that switch needs no other change.
 
 T66 hosts the companion's generated Material catalog at its declared ID,
 `https://m3e.language-lit.com/a2ui/catalogs/material3/catalog.json`. The site

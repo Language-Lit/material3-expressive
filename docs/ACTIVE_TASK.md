@@ -1,5 +1,59 @@
 # Active v1 task
 
+## T75 — Upgrade A2UI companion demo, hosted catalog, and guides to A2UI v1.0
+
+Status: complete
+Approved: 2026-11-27 (owner: "Yes, let's update it then. If necessary change
+the material3-expressive repo and the landing as well, go ahead.")
+Completed: 2026-11-27
+
+### Scope and acceptance
+
+Upgrade the `/a2ui/` landing page, `/ja/a2ui/`, scripted scenarios, hosted
+Material catalog artifact, and English/Japanese A2UI guides to A2UI v1.0
+(`@language-lit/material3-expressive-a2ui@0.3.0` on `@a2ui/web_core@0.16.1`),
+without modifying the core library source, export map, or inventory.
+
+Expected files: `site/package.json`, `site/package-lock.json`,
+`site/vendor/language-lit-material3-expressive-a2ui-0.3.0.tgz` (pre-publish
+tarball per ADR 0042), `site/public/a2ui/catalogs/material3/catalog.json`,
+`site/public/a2ui/catalogs/material3/catalog.provenance.json`,
+`site/ui/a2ui/{A2uiDemo.tsx,scenarios.ts}`, `site/content/a2ui.ts`,
+`site/i18n/messages/a2ui.ts`, `site/scripts/audit-a2ui.mjs`, `site/README.md`,
+`docs/{A2UI_GETTING_STARTED,A2UI_COMPONENTS}.md`,
+`docs/ja/{A2UI_GETTING_STARTED,A2UI_COMPONENTS}.md`,
+`docs/adr/0042-published-a2ui-companion-demo.md`, and this record.
+
+Acceptance checks:
+1. `npm run check:site`, `npm run check:docs`, `npm --prefix site run typecheck`,
+   and `npm run site:build` pass.
+2. `site/out/a2ui/catalogs/material3/catalog.json` matches the committed
+   `material3-expressive-a2ui` v1.0 catalog artifact byte-for-byte with verified
+   provenance.
+3. Production Chromium audit (`npm --prefix site run test:a2ui`) passes offline
+   across all four scenarios, responsive viewports (320–1440px) in light and
+   dark modes, reduced motion, and guide links/metadata with zero browser errors.
+
+### Verification record
+
+- Synced v1.0 Material catalog (`55,818` bytes, SHA-256
+  `3272350935d31c5a8111f33542aa0f3a4f2109a78a988cdae015897e239a67dd`) from
+  `material3-expressive-a2ui` commit `fc5523551e6884c8f0879e6a816397bb12fb57ad`;
+  exported `site/out/a2ui/catalogs/material3/catalog.json` verified byte-identical.
+- Migrated all four EN/JA demo scenarios in `site/ui/a2ui/scenarios.ts` to A2UI
+  v1.0 (`version: '1.0'`, UAX #31 component IDs, `@path`, `@call`, `@checks`,
+  `@accessibility.live`, Markdown headings, single-message `createSurface`, and
+  `web_core@0.16.1` `formatDate` pattern `E, MMM d, h:mm a`).
+- `npm run check:site`, `npm run check:docs`, `npm --prefix site run typecheck`,
+  and `npm run site:build` (128/128 static pages) all pass.
+- `M3E_CHROMIUM_PATH=... npm --prefix site run test:a2ui` passes offline with
+  zero console/page errors, zero external requests, zero em dashes, and visual
+  screenshot verification in light and dark modes.
+- Owner follow-up after publishing `@language-lit/material3-expressive-a2ui@0.3.0`
+  to npm: switch `site/package.json` from the vendored tarball to `"0.3.0"`,
+  remove `site/vendor/language-lit-material3-expressive-a2ui-0.3.0.tgz`, deploy
+  the site, and open the ecosystem update PR on `a2ui-project/a2ui`.
+
 ## T74 — Japanese website translation
 
 Status: active

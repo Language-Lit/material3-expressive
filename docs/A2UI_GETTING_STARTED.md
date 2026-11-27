@@ -1,21 +1,22 @@
 # Getting started with A2UI
 
-`@language-lit/material3-expressive-a2ui` renders Google A2UI surfaces with
-Material 3 Expressive. A2UI is a protocol in which an agent describes a user
-interface as a tree of catalog components with data bindings, streamed as
-JSON messages. The companion maps every component of the A2UI basic catalog to
-a Material 3 Expressive component, so agent-generated UI shares one theme
-with the rest of your app.
+`@language-lit/material3-expressive-a2ui` renders Google A2UI v1.0 surfaces
+with Material 3 Expressive. A2UI is a protocol in which an agent describes a
+user interface as a tree of catalog components with data bindings, streamed as
+JSON messages. The companion maps every component of the A2UI v1.0 basic
+catalog, plus nine Material extensions, to Material 3 Expressive components,
+so agent-generated UI shares one theme with the rest of your app.
 
-This guide covers React 18 or 19, `@language-lit/material3-expressive` 1.2.x,
-and A2UI protocol v0.9.1 through `@a2ui/web_core` 0.10.x. The companion is an
-independent community implementation and is not affiliated with Google.
+This guide covers React 18 or 19, `@language-lit/material3-expressive` 1.2.x
+or 1.3.0-rc.1, and A2UI protocol v1.0 through `@a2ui/web_core` 0.16.x. The
+companion is an independent community implementation and is not affiliated
+with Google.
 
 ## Try it before connecting an agent
 
 The [interactive demo](https://m3e.language-lit.com/a2ui/) runs entirely in
-your browser. It streams scripted A2UI messages into the renderer one at a
-time, so you can watch placeholders fill in, edit bound fields, pass
+your browser. It streams scripted A2UI v1.0 messages into the renderer one at
+a time, so you can watch placeholders fill in, edit bound fields, pass
 validation checks, and see the actions an agent would receive. No LLM is
 called and no API key is needed.
 
@@ -28,8 +29,8 @@ npm install @language-lit/material3-expressive-a2ui @language-lit/material3-expr
 ```
 
 `@a2ui/web_core` is Google's protocol runtime. It validates messages, owns the
-surface and data models, and evaluates bindings and catalog functions. The
-companion has no runtime dependencies of its own.
+surface and data models, evaluates bindings and catalog functions, and routes
+bidirectional RPC calls. The companion has no runtime dependencies of its own.
 
 ## Load the styles
 
@@ -54,16 +55,18 @@ sends, and render each surface with `A2uiSurface`:
 
 import { Material3Provider } from '@language-lit/material3-expressive'
 import { A2uiSurface, useA2ui } from '@language-lit/material3-expressive-a2ui'
-import type { A2uiClientAction, A2uiMessage } from '@a2ui/web_core/v0_9'
+import type { ActionPayload } from '@a2ui/web_core'
+import type { AgentToRendererMessage } from '@a2ui/web_core/v1_0'
 
-export function AgentPanel({ send }: { send: (action: A2uiClientAction) => void }) {
+export function AgentPanel({ send }: { send: (payload: ActionPayload | unknown) => void }) {
   const { surfaces, processMessages } = useA2ui({
     onAction: (action) => send(action),
+    outboundListener: (message) => send(message),
     onError: (error, surfaceId) => console.warn(surfaceId, error),
   })
 
   // Call this with each batch your transport delivers.
-  const receive = (messages: A2uiMessage[]) => processMessages(messages)
+  const receive = (messages: AgentToRendererMessage[]) => processMessages(messages)
 
   return (
     <Material3Provider>
@@ -76,48 +79,71 @@ export function AgentPanel({ send }: { send: (action: A2uiClientAction) => void 
 ```
 
 The companion does not provide transport. Your agent framework delivers A2UI
-messages over A2A, HTTP, WebSocket, or any other channel. Parse each JSON
-line and pass the objects to `processMessages`, one at a time or in a batch.
-Surfaces appear as `createSurface` messages arrive and disappear on
+v1.0 messages over A2A, HTTP, WebSocket, or any other channel. Parse each JSON
+line and pass the objects to `processMessages` (or `processMessagesAsync` when
+handling `callRendererFunction` RPC calls), one at a time or in a batch.
+Surfaces appear as `createSurface` messages arrive, optionally carrying initial
+`components` and `dataModel` in a single message, and disappear on
 `deleteSurface`.
 
-`useA2ui` returns stable functions and a `surfaces` array that changes
-whenever the surfaces do. Depend on the functions in effects, not on the
-whole result object.
+`useA2ui` returns stable functions (`processMessages`, `processMessagesAsync`,
+`callAgentFunction`, `clear`, `getRendererCapabilities`, and
+`getRendererDataModel`) and a `surfaces` array that changes whenever the
+surfaces do. Depend on the functions in effects, not on the whole result
+object.
 
 ## Tell the agent what you can render
 
-Send the client capabilities with your first request so the agent chooses
-the basic catalog:
+Send renderer capabilities with your first request so the agent chooses the
+basic catalog, the Material extension catalog, or mixes both on one surface:
 
 ```ts
-const { getClientCapabilities, getClientDataModel } = useA2ui()
+const { getRendererCapabilities, getRendererDataModel } = useA2ui()
 
-const capabilities = getClientCapabilities()
-// { 'v0.9.1': { supportedCatalogIds: ['https://a2ui.org/specification/v0_9/catalogs/basic/catalog.json'] } }
+const capabilities = getRendererCapabilities()
+// {
+//   '1.0': {
+//     supportedCatalogIds: [
+//       'https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json',
+//       'https://m3e.language-lit.com/a2ui/catalogs/material3/catalog.json',
+//     ],
+//   },
+// }
 
-const dataModel = getClientDataModel()
+const dataModel = getRendererDataModel()
 // The data model of every surface created with sendDataModel, or undefined.
 ```
 
+Pass `{ includeInlineCatalogs: true }` to `getRendererCapabilities` when the
+agent needs the full v1.0 catalog schemas inline.
+
 ## Send actions back
 
-A `Button` with an `action` dispatches a client action when pressed. The
-action carries the surface, the source component, a timestamp, and the
-resolved `context` the agent asked for. Send it to your agent:
+A `Button` with an `action` dispatches an action when pressed. The action
+carries the surface, the source component, a timestamp, and the resolved
+`context` the agent asked for. Send it to your agent:
 
 ```json
 {
   "name": "reserve",
   "surfaceId": "table",
-  "sourceComponentId": "reserve-button",
-  "timestamp": "2026-09-11T10:00:00.000Z",
+  "sourceComponentId": "reserve_button",
+  "timestamp": "2026-11-27T10:00:00.000Z",
   "context": { "name": "Ada", "guests": 2 }
 }
 ```
 
-Buttons with `checks` stay disabled until every check passes, so an action
+Buttons with `@checks` stay disabled until every check passes, so an action
 arrives only with valid data. The demo shows each action it would send.
+
+## Bidirectional RPC functions
+
+When an agent sends `callRendererFunction`, pass the batch to
+`await processMessagesAsync(messages)`. Any matching renderer function whose
+`allowedCallers` permits agent invocation runs and emits a
+`rendererFunctionResponse` to your `outboundListener`. To invoke an agent
+function from the renderer, call `callAgentFunction(surfaceId, { '@call': '...', args })`
+and feed the matching `agentFunctionResponse` back into `processMessages`.
 
 ## Errors you will see
 
@@ -133,7 +159,8 @@ diagnostic. Without an `onError`, processor errors are thrown from
 ## Next steps
 
 - [Components and rendering rules](A2UI_COMPONENTS.md): what each catalog
-  component renders as, binding and validation, templates, theming, and how
-  to extend the catalog or use it under Google's own React surface.
+  component renders as, the nine Material extensions, binding and validation,
+  templates, theming, and how to extend the catalog or use it under Google's
+  own React surface.
 - [A2UI specification](https://a2ui.org): the protocol, the basic catalog,
   and the message format.

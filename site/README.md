@@ -101,10 +101,10 @@ model, or key is involved, and the only image is an inline SVG. The page shows
 every action a surface dispatches and the JSON lines streamed so far.
 ADR 0042 records this companion dependency.
 
-`site/package.json` pins the published `0.2.1` companion from npm. Before its
-`0.1.0` release the site installed it from a packed tarball of the sibling
-`material3-expressive-a2ui` repository; the site checks recognize the
-package by name either way.
+`site/package.json` installs the `0.3.0` A2UI v1.0 companion from the vendored
+tarball (`site/vendor/language-lit-material3-expressive-a2ui-0.3.0.tgz`) until
+`0.3.0` is published to npm, matching the pre-publish pattern in ADR 0042. The
+site checks recognize the package by name either way.
 
 The companion's generated catalog is served from
 `/a2ui/catalogs/material3/catalog.json`. Updating it is a two-repository

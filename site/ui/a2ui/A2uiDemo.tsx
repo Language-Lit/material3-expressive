@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import type { A2uiClientAction } from '@a2ui/web_core/v0_9'
+import type { ActionPayload } from '@a2ui/web_core'
 import { Button, Surface, Text } from '@language-lit/material3-expressive'
 import { A2uiSurface, useA2ui } from '@language-lit/material3-expressive-a2ui'
 import { a2uiMessages } from '../../i18n/messages/a2ui'
@@ -28,7 +28,7 @@ function Playback({ scenario, reset, copy }: { scenario: Scenario; reset: () => 
   const total = messageCount(scenario)
 
   const { surfaces, processMessages } = useA2ui({
-    onAction: (action: A2uiClientAction) => {
+    onAction: (action: ActionPayload) => {
       setActions((entries) => [
         {
           key: Date.now() + entries.length,

@@ -1,16 +1,16 @@
-import type { A2uiMessage } from '@a2ui/web_core/v0_9'
+import type { AgentToRendererMessage } from '@a2ui/web_core/v1_0'
 import type { Locale } from '../../i18n/locales'
 
-// Site-authored A2UI message streams. Each step is one batch the agent would
-// send; the player feeds them to the published renderer one step at a time so
-// placeholders, bindings, and live updates are visible. Nothing here opens a
-// network connection.
+// Site-authored A2UI v1.0 message streams. Each step is one batch the agent
+// would send; the player feeds them to the published renderer one step at a
+// time so placeholders, bindings, and live updates are visible. Nothing here
+// opens a network connection.
 
-const catalogId = 'https://a2ui.org/specification/v0_9/catalogs/basic/catalog.json'
-const version = 'v0.9.1' as const
+const catalogId = 'https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json'
+const version = '1.0' as const
 
 export interface Step {
-  readonly messages: readonly A2uiMessage[]
+  readonly messages: readonly AgentToRendererMessage[]
   /** Delay before the next step, in milliseconds. */
   readonly wait?: number
 }
@@ -46,7 +46,6 @@ export const scenarios: readonly Scenario[] = [
             createSurface: {
               surfaceId: 'trip',
               catalogId,
-              theme: { agentDisplayName: 'Trip agent', primaryColor: '#0b57d0' },
               sendDataModel: true,
             },
           },
@@ -60,9 +59,9 @@ export const scenarios: readonly Scenario[] = [
             updateComponents: {
               surfaceId: 'trip',
               components: [
-                { id: 'root', component: 'Column', children: ['trip-title', 'trip-card'], align: 'stretch' },
-                { id: 'trip-title', component: 'Text', text: 'Your trip to Lisbon', variant: 'h2' },
-                { id: 'trip-card', component: 'Card', child: 'trip-body' },
+                { id: 'root', component: 'Column', children: ['trip_title', 'trip_card'], align: 'stretch' },
+                { id: 'trip_title', component: 'Text', text: '## Your trip to Lisbon' },
+                { id: 'trip_card', component: 'Card', child: 'trip_body' },
               ],
             },
           },
@@ -97,51 +96,55 @@ export const scenarios: readonly Scenario[] = [
               surfaceId: 'trip',
               components: [
                 {
-                  id: 'trip-body',
+                  id: 'trip_body',
                   component: 'Column',
-                  children: ['trip-status', 'trip-divider', 'trip-legs', 'trip-note'],
+                  children: ['trip_status', 'trip_divider', 'trip_legs', 'trip_note'],
                   align: 'stretch',
                 },
-                { id: 'trip-status', component: 'Row', children: ['status-icon', 'status-text'], align: 'center' },
-                { id: 'status-icon', component: 'Icon', name: 'check' },
-                { id: 'status-text', component: 'Text', text: { path: '/trip/status' }, variant: 'body' },
-                { id: 'trip-divider', component: 'Divider' },
+                { id: 'trip_status', component: 'Row', children: ['status_icon', 'status_text'], align: 'center' },
+                { id: 'status_icon', component: 'Icon', name: 'check' },
                 {
-                  id: 'trip-legs',
+                  id: 'status_text',
+                  component: 'Text',
+                  text: { '@path': '/trip/status' },
+                  variant: 'body',
+                  '@accessibility': { live: 'polite' },
+                },
+                { id: 'trip_divider', component: 'Divider' },
+                {
+                  id: 'trip_legs',
                   component: 'Column',
-                  children: { path: '/trip/legs', componentId: 'leg-row' },
+                  children: { path: '/trip/legs', componentId: 'leg_row' },
                   align: 'stretch',
                 },
                 {
-                  id: 'leg-row',
+                  id: 'leg_row',
                   component: 'Row',
-                  children: ['leg-main', 'leg-price'],
+                  children: ['leg_main', 'leg_price'],
                   justify: 'spaceBetween',
                   align: 'center',
                 },
-                { id: 'leg-main', component: 'Column', children: ['leg-route', 'leg-time'] },
-                { id: 'leg-route', component: 'Text', text: { path: 'route' }, variant: 'body' },
+                { id: 'leg_main', component: 'Column', children: ['leg_route', 'leg_time'] },
+                { id: 'leg_route', component: 'Text', text: { '@path': 'route' }, variant: 'body' },
                 {
-                  id: 'leg-time',
+                  id: 'leg_time',
                   component: 'Text',
                   text: {
-                    call: 'formatDate',
-                    args: { value: { path: 'departs' }, format: "EEE, MMM d 'at' h:mm a" },
-                    returnType: 'string',
+                    '@call': 'formatDate',
+                    args: { value: { '@path': 'departs' }, format: 'E, MMM d, h:mm a' },
                   },
                   variant: 'caption',
                 },
                 {
-                  id: 'leg-price',
+                  id: 'leg_price',
                   component: 'Text',
                   text: {
-                    call: 'formatCurrency',
-                    args: { value: { path: 'price' }, currency: 'EUR' },
-                    returnType: 'string',
+                    '@call': 'formatCurrency',
+                    args: { value: { '@path': 'price' }, currency: 'EUR' },
                   },
-                  variant: 'h4',
+                  variant: 'body',
                 },
-                { id: 'trip-note', component: 'Text', text: { path: '/trip/note' }, variant: 'caption' },
+                { id: 'trip_note', component: 'Text', text: { '@path': '/trip/note' }, variant: 'caption' },
               ],
             },
           },
@@ -175,7 +178,6 @@ export const scenarios: readonly Scenario[] = [
             createSurface: {
               surfaceId: 'table',
               catalogId,
-              theme: { agentDisplayName: 'Dining agent', primaryColor: '#7d5260' },
               sendDataModel: true,
             },
           },
@@ -193,54 +195,54 @@ export const scenarios: readonly Scenario[] = [
                   id: 'form',
                   component: 'Column',
                   children: [
-                    'form-title',
-                    'form-intro',
-                    'name-field',
-                    'email-field',
-                    'time-field',
+                    'form_title',
+                    'form_intro',
+                    'name_field',
+                    'email_field',
+                    'time_field',
                     'seating',
                     'guests',
                     'confirm',
-                    'reserve-button',
+                    'reserve_button',
                   ],
                   align: 'stretch',
                 },
-                { id: 'form-title', component: 'Text', text: 'Reserve a table', variant: 'h2' },
+                { id: 'form_title', component: 'Text', text: '## Reserve a table' },
                 {
-                  id: 'form-intro',
+                  id: 'form_intro',
                   component: 'Text',
                   text: 'Fill in the details. The reservation reaches the agent as an action with these values.',
                   variant: 'body',
                 },
                 {
-                  id: 'name-field',
+                  id: 'name_field',
                   component: 'TextField',
                   label: 'Name',
-                  value: { path: '/reservation/name' },
-                  checks: [
+                  value: { '@path': '/reservation/name' },
+                  '@checks': [
                     {
-                      condition: { call: 'required', args: { value: { path: '/reservation/name' } } },
+                      condition: { '@call': 'required', args: { value: { '@path': '/reservation/name' } } },
                       message: 'Enter a name for the reservation',
                     },
                   ],
                 },
                 {
-                  id: 'email-field',
+                  id: 'email_field',
                   component: 'TextField',
                   label: 'Email',
-                  value: { path: '/reservation/email' },
-                  checks: [
+                  value: { '@path': '/reservation/email' },
+                  '@checks': [
                     {
-                      condition: { call: 'email', args: { value: { path: '/reservation/email' } } },
+                      condition: { '@call': 'email', args: { value: { '@path': '/reservation/email' } } },
                       message: 'Enter a valid email address',
                     },
                   ],
                 },
                 {
-                  id: 'time-field',
+                  id: 'time_field',
                   component: 'DateTimeInput',
                   label: 'Date and time',
-                  value: { path: '/reservation/time' },
+                  value: { '@path': '/reservation/time' },
                   enableDate: true,
                   enableTime: true,
                 },
@@ -253,7 +255,7 @@ export const scenarios: readonly Scenario[] = [
                     { label: 'Terrace', value: 'terrace' },
                     { label: 'Counter', value: 'counter' },
                   ],
-                  value: { path: '/reservation/seating' },
+                  value: { '@path': '/reservation/seating' },
                   variant: 'mutuallyExclusive',
                   displayStyle: 'chips',
                 },
@@ -263,27 +265,27 @@ export const scenarios: readonly Scenario[] = [
                   label: 'Guests',
                   min: 1,
                   max: 8,
-                  value: { path: '/reservation/guests' },
+                  value: { '@path': '/reservation/guests' },
                 },
                 {
                   id: 'confirm',
                   component: 'CheckBox',
                   label: 'Email me a confirmation',
-                  value: { path: '/reservation/confirm' },
+                  value: { '@path': '/reservation/confirm' },
                 },
                 {
-                  id: 'reserve-button',
+                  id: 'reserve_button',
                   component: 'Button',
-                  child: 'reserve-label',
+                  child: 'reserve_label',
                   variant: 'primary',
-                  checks: [
+                  '@checks': [
                     {
                       condition: {
-                        call: 'and',
+                        '@call': 'and',
                         args: {
                           values: [
-                            { call: 'required', args: { value: { path: '/reservation/name' } } },
-                            { call: 'email', args: { value: { path: '/reservation/email' } } },
+                            { '@call': 'required', args: { value: { '@path': '/reservation/name' } } },
+                            { '@call': 'email', args: { value: { '@path': '/reservation/email' } } },
                           ],
                         },
                       },
@@ -291,10 +293,10 @@ export const scenarios: readonly Scenario[] = [
                     },
                   ],
                   action: {
-                    event: { name: 'reserve', context: { reservation: { path: '/reservation' } } },
+                    event: { name: 'reserve', context: { reservation: { '@path': '/reservation' } } },
                   },
                 },
-                { id: 'reserve-label', component: 'Text', text: 'Reserve' },
+                { id: 'reserve_label', component: 'Text', text: 'Reserve' },
               ],
             },
           },
@@ -336,7 +338,6 @@ export const scenarios: readonly Scenario[] = [
             createSurface: {
               surfaceId: 'plan',
               catalogId,
-              theme: { agentDisplayName: 'Trip agent', primaryColor: '#0b57d0' },
             },
           },
         ],
@@ -351,20 +352,20 @@ export const scenarios: readonly Scenario[] = [
                 {
                   id: 'root',
                   component: 'Column',
-                  children: ['plan-hero', 'plan-title', 'plan-tabs', 'plan-modal'],
+                  children: ['plan_hero', 'plan_title', 'plan_tabs', 'plan_modal'],
                   align: 'stretch',
                 },
                 {
-                  id: 'plan-hero',
+                  id: 'plan_hero',
                   component: 'Image',
                   url: hero,
                   variant: 'header',
                   fit: 'cover',
                   description: 'Illustration of the Lisbon skyline at sunset',
                 },
-                { id: 'plan-title', component: 'Text', text: 'Saturday in Lisbon', variant: 'h2' },
+                { id: 'plan_title', component: 'Text', text: '## Saturday in Lisbon' },
                 {
-                  id: 'plan-tabs',
+                  id: 'plan_tabs',
                   component: 'Tabs',
                   tabs: [
                     { title: 'Morning', child: 'morning' },
@@ -372,9 +373,9 @@ export const scenarios: readonly Scenario[] = [
                     { title: 'Evening', child: 'evening' },
                   ],
                 },
-                { id: 'morning', component: 'Column', children: ['morning-text'], align: 'stretch' },
+                { id: 'morning', component: 'Column', children: ['morning_text'], align: 'stretch' },
                 {
-                  id: 'morning-text',
+                  id: 'morning_text',
                   component: 'Text',
                   text:
                     '**Alfama on foot.** Start at the *Miradouro de Santa Luzia* and wander downhill.\n\n' +
@@ -383,59 +384,58 @@ export const scenarios: readonly Scenario[] = [
                     '- [Lisbon Cathedral](https://en.wikipedia.org/wiki/Lisbon_Cathedral) before the crowds',
                   variant: 'body',
                 },
-                { id: 'afternoon', component: 'Column', children: ['afternoon-card'], align: 'stretch' },
-                { id: 'afternoon-card', component: 'Card', child: 'afternoon-body' },
+                { id: 'afternoon', component: 'Column', children: ['afternoon_card'], align: 'stretch' },
+                { id: 'afternoon_card', component: 'Card', child: 'afternoon_body' },
                 {
-                  id: 'afternoon-body',
+                  id: 'afternoon_body',
                   component: 'Column',
-                  children: ['afternoon-row', 'afternoon-text'],
+                  children: ['afternoon_row', 'afternoon_text'],
                   align: 'stretch',
                 },
-                { id: 'afternoon-row', component: 'Row', children: ['afternoon-icon', 'afternoon-title'], align: 'center' },
-                { id: 'afternoon-icon', component: 'Icon', name: 'locationOn' },
-                { id: 'afternoon-title', component: 'Text', text: 'Belém and the river', variant: 'h4' },
+                { id: 'afternoon_row', component: 'Row', children: ['afternoon_icon', 'afternoon_title'], align: 'center' },
+                { id: 'afternoon_icon', component: 'Icon', name: 'locationOn' },
+                { id: 'afternoon_title', component: 'Text', text: '#### Belém and the river' },
                 {
-                  id: 'afternoon-text',
+                  id: 'afternoon_text',
                   component: 'Text',
                   text: 'Custard tarts first, then the monastery and the tower. Allow two hours and take the tram back along the water.',
                   variant: 'body',
                 },
-                { id: 'evening', component: 'Column', children: ['evening-list'], align: 'stretch' },
+                { id: 'evening', component: 'Column', children: ['evening_list'], align: 'stretch' },
                 {
-                  id: 'evening-list',
+                  id: 'evening_list',
                   component: 'List',
-                  children: ['evening-1', 'evening-2', 'evening-3'],
+                  children: ['evening_1', 'evening_2', 'evening_3'],
                   direction: 'vertical',
-                  listStyle: 'unordered',
                 },
-                { id: 'evening-1', component: 'Text', text: 'Fado show at 20:00 in Bairro Alto', variant: 'body' },
-                { id: 'evening-2', component: 'Text', text: 'Dinner nearby at 21:30', variant: 'body' },
-                { id: 'evening-3', component: 'Text', text: 'Night tram back to the hotel', variant: 'body' },
-                { id: 'plan-modal', component: 'Modal', trigger: 'details-button', content: 'details' },
+                { id: 'evening_1', component: 'Text', text: 'Fado show at 20:00 in Bairro Alto', variant: 'body' },
+                { id: 'evening_2', component: 'Text', text: 'Dinner nearby at 21:30', variant: 'body' },
+                { id: 'evening_3', component: 'Text', text: 'Night tram back to the hotel', variant: 'body' },
+                { id: 'plan_modal', component: 'Modal', trigger: 'details_button', content: 'details' },
                 {
-                  id: 'details-button',
+                  id: 'details_button',
                   component: 'Button',
-                  child: 'details-label',
+                  child: 'details_label',
                   variant: 'default',
                   action: { event: { name: 'show_booking', context: { show: 'fado' } } },
                 },
-                { id: 'details-label', component: 'Text', text: 'Show booking details' },
+                { id: 'details_label', component: 'Text', text: 'Show booking details' },
                 {
                   id: 'details',
                   component: 'Column',
-                  children: ['details-title', 'details-text', 'details-divider', 'details-note'],
+                  children: ['details_title', 'details_text', 'details_divider', 'details_note'],
                   align: 'stretch',
                 },
-                { id: 'details-title', component: 'Text', text: 'Booking details', variant: 'h3' },
+                { id: 'details_title', component: 'Text', text: '### Booking details' },
                 {
-                  id: 'details-text',
+                  id: 'details_text',
                   component: 'Text',
                   text: 'Two seats for the fado show are held under your name until 18:00.',
                   variant: 'body',
                 },
-                { id: 'details-divider', component: 'Divider' },
+                { id: 'details_divider', component: 'Divider' },
                 {
-                  id: 'details-note',
+                  id: 'details_note',
                   component: 'Text',
                   text: 'Opening this dialog also sent the button action to the agent.',
                   variant: 'caption',
@@ -451,7 +451,7 @@ export const scenarios: readonly Scenario[] = [
     id: 'live',
     title: 'Live updates and a second surface',
     description:
-      'Path updates change bound values in place and add rows to a template. A second surface arrives, then the agent deletes it.',
+      'Path updates change bound values in place and add rows to a template. A second surface arrives in one createSurface message, then the agent deletes it.',
     prompt: 'Watch the deployment.',
     steps: [
       {
@@ -461,48 +461,47 @@ export const scenarios: readonly Scenario[] = [
             createSurface: {
               surfaceId: 'deploy',
               catalogId,
-              theme: { agentDisplayName: 'Ops agent', primaryColor: '#386a20' },
-            },
-          },
-          {
-            version,
-            updateComponents: {
-              surfaceId: 'deploy',
               components: [
                 {
                   id: 'root',
                   component: 'Column',
-                  children: ['deploy-title', 'metrics', 'deploy-divider', 'log-title', 'log'],
+                  children: ['deploy_title', 'metrics', 'deploy_divider', 'log_title', 'log'],
                   align: 'stretch',
                 },
-                { id: 'deploy-title', component: 'Text', text: 'Deploying release 2.4', variant: 'h2' },
-                { id: 'metrics', component: 'Row', children: ['metric-updated', 'metric-healthy', 'metric-errors'], align: 'stretch' },
-                { id: 'metric-updated', component: 'Card', child: 'updated-body', weight: 1 },
-                { id: 'metric-healthy', component: 'Card', child: 'healthy-body', weight: 1 },
-                { id: 'metric-errors', component: 'Card', child: 'errors-body', weight: 1 },
-                { id: 'updated-body', component: 'Column', children: ['updated-value', 'updated-label'], align: 'center' },
-                { id: 'updated-value', component: 'Text', text: { path: '/deploy/updated' }, variant: 'h3' },
-                { id: 'updated-label', component: 'Text', text: 'of 40 pods updated', variant: 'caption' },
-                { id: 'healthy-body', component: 'Column', children: ['healthy-value', 'healthy-label'], align: 'center' },
-                { id: 'healthy-value', component: 'Text', text: { path: '/deploy/healthy' }, variant: 'h3' },
-                { id: 'healthy-label', component: 'Text', text: 'healthy', variant: 'caption' },
-                { id: 'errors-body', component: 'Column', children: ['errors-value', 'errors-label'], align: 'center' },
-                { id: 'errors-value', component: 'Text', text: { path: '/deploy/errors' }, variant: 'h3' },
-                { id: 'errors-label', component: 'Text', text: 'restarts', variant: 'caption' },
-                { id: 'deploy-divider', component: 'Divider' },
-                { id: 'log-title', component: 'Text', text: 'Log', variant: 'h5' },
-                { id: 'log', component: 'Column', children: { path: '/deploy/log', componentId: 'log-row' }, align: 'stretch' },
-                { id: 'log-row', component: 'Row', children: ['log-icon', 'log-text'], align: 'center' },
-                { id: 'log-icon', component: 'Icon', name: { path: 'icon' } },
-                { id: 'log-text', component: 'Text', text: { path: 'message' }, variant: 'caption' },
+                { id: 'deploy_title', component: 'Text', text: '## Deploying release 2.4' },
+                { id: 'metrics', component: 'Row', children: ['metric_updated', 'metric_healthy', 'metric_errors'], align: 'stretch' },
+                { id: 'metric_updated', component: 'Card', child: 'updated_body', weight: 1 },
+                { id: 'metric_healthy', component: 'Card', child: 'healthy_body', weight: 1 },
+                { id: 'metric_errors', component: 'Card', child: 'errors_body', weight: 1 },
+                { id: 'updated_body', component: 'Column', children: ['updated_value', 'updated_label'], align: 'center' },
+                {
+                  id: 'updated_value',
+                  component: 'Text',
+                  text: { '@call': 'formatString', args: { value: '### ${/deploy/updated}' } },
+                },
+                { id: 'updated_label', component: 'Text', text: 'of 40 pods updated', variant: 'caption' },
+                { id: 'healthy_body', component: 'Column', children: ['healthy_value', 'healthy_label'], align: 'center' },
+                {
+                  id: 'healthy_value',
+                  component: 'Text',
+                  text: { '@call': 'formatString', args: { value: '### ${/deploy/healthy}' } },
+                },
+                { id: 'healthy_label', component: 'Text', text: 'healthy', variant: 'caption' },
+                { id: 'errors_body', component: 'Column', children: ['errors_value', 'errors_label'], align: 'center' },
+                {
+                  id: 'errors_value',
+                  component: 'Text',
+                  text: { '@call': 'formatString', args: { value: '### ${/deploy/errors}' } },
+                },
+                { id: 'errors_label', component: 'Text', text: 'restarts', variant: 'caption' },
+                { id: 'deploy_divider', component: 'Divider' },
+                { id: 'log_title', component: 'Text', text: '##### Log' },
+                { id: 'log', component: 'Column', children: { path: '/deploy/log', componentId: 'log_row' }, align: 'stretch' },
+                { id: 'log_row', component: 'Row', children: ['log_icon', 'log_text'], align: 'center' },
+                { id: 'log_icon', component: 'Icon', name: { '@path': 'icon' } },
+                { id: 'log_text', component: 'Text', text: { '@path': 'message' }, variant: 'caption' },
               ],
-            },
-          },
-          {
-            version,
-            updateDataModel: {
-              surfaceId: 'deploy',
-              value: {
+              dataModel: {
                 deploy: {
                   updated: 0,
                   healthy: 40,
@@ -568,19 +567,12 @@ export const scenarios: readonly Scenario[] = [
             createSurface: {
               surfaceId: 'notice',
               catalogId,
-              theme: { agentDisplayName: 'Ops agent', primaryColor: '#386a20' },
-            },
-          },
-          {
-            version,
-            updateComponents: {
-              surfaceId: 'notice',
               components: [
-                { id: 'root', component: 'Card', child: 'notice-row' },
-                { id: 'notice-row', component: 'Row', children: ['notice-icon', 'notice-text'], align: 'center' },
-                { id: 'notice-icon', component: 'Icon', name: 'check' },
+                { id: 'root', component: 'Card', child: 'notice_row' },
+                { id: 'notice_row', component: 'Row', children: ['notice_icon', 'notice_text'], align: 'center' },
+                { id: 'notice_icon', component: 'Icon', name: 'check' },
                 {
-                  id: 'notice-text',
+                  id: 'notice_text',
                   component: 'Text',
                   text: 'Release 2.4 is live. The agent deletes this surface in a moment.',
                   variant: 'body',
@@ -601,8 +593,7 @@ const jaStrings: Record<string, string> = {
   'Streaming a surface': 'サーフェスをストリーミング',
   'The agent names the card before it sends the content, so a placeholder appears first. Data bindings, formatting functions, and a later value update fill it in.': 'エージェントはコンテンツを送る前にカード名を指定するため、まずプレースホルダーが表示されます。データバインディング、書式設定関数、後続の値の更新によって内容が表示されます。',
   'Show me my trip to Lisbon.': 'リスボン旅行の予定を見せてください。',
-  'Trip agent': '旅行エージェント',
-  'Your trip to Lisbon': 'リスボン旅行',
+  '## Your trip to Lisbon': '## リスボン旅行',
   'Confirmed. Seats 12A and 12B.': '予約が確定しました。座席は12Aと12Bです。',
   'Tokyo (HND) to Lisbon (LIS)': '東京（HND）からリスボン（LIS）',
   'Lisbon (LIS) to Tokyo (HND)': 'リスボン（LIS）から東京（HND）',
@@ -611,8 +602,7 @@ const jaStrings: Record<string, string> = {
   'Bind, validate, and act': 'バインド、検証、アクション',
   'Inputs write into the surface data model. Checks keep the button disabled until the data is valid, and the action it sends carries the resolved values.': '入力値はサーフェスのデータモデルに書き込まれます。データが有効になるまでチェックによってボタンは無効になり、送信されるアクションには解決済みの値が含まれます。',
   'Book a table for Friday.': '金曜日にテーブルを予約してください。',
-  'Dining agent': 'レストラン予約エージェント',
-  'Reserve a table': 'テーブルを予約',
+  '## Reserve a table': '## テーブルを予約',
   'Fill in the details. The reservation reaches the agent as an action with these values.': '詳細を入力してください。入力した値を含むアクションとして、予約内容がエージェントに送信されます。',
   'Name': '名前',
   'Enter a name for the reservation': '予約者の名前を入力してください',
@@ -631,29 +621,28 @@ const jaStrings: Record<string, string> = {
   'A header image, Markdown text, tabs, a nested card, a list, and a modal, all from catalog components rendered with Material 3 Expressive.': 'ヘッダー画像、Markdownテキスト、タブ、入れ子のカード、リスト、モーダルを、カタログのコンポーネントからMaterial 3 Expressiveで描画します。',
   'Plan my Saturday in Lisbon.': 'リスボンで過ごす土曜日の計画を立ててください。',
   'Illustration of the Lisbon skyline at sunset': '夕暮れのリスボンの街並みのイラスト',
-  'Saturday in Lisbon': 'リスボンで過ごす土曜日',
+  '## Saturday in Lisbon': '## リスボンで過ごす土曜日',
   'Morning': '午前',
   'Afternoon': '午後',
   'Evening': '夜',
   '**Alfama on foot.** Start at the *Miradouro de Santa Luzia* and wander downhill.\n\n- Tram 28 at 9:00\n- Coffee at the viewpoint\n- [Lisbon Cathedral](https://en.wikipedia.org/wiki/Lisbon_Cathedral) before the crowds': '**徒歩でアルファマ地区を散策。** *Miradouro de Santa Luzia*から出発し、坂を下りながら歩きます。\n\n- 9:00にトラム28番に乗車\n- 展望台でコーヒーを飲む\n- 混雑する前に[リスボン大聖堂](https://en.wikipedia.org/wiki/Lisbon_Cathedral)へ',
-  'Belém and the river': 'ベレン地区と川沿い',
+  '#### Belém and the river': '#### ベレン地区と川沿い',
   'Custard tarts first, then the monastery and the tower. Allow two hours and take the tram back along the water.': 'まずエッグタルトを味わい、その後、修道院と塔を訪れます。2時間ほど見込み、水辺を走るトラムで戻りましょう。',
   'Fado show at 20:00 in Bairro Alto': '20:00にバイロ・アルトでファド鑑賞',
   'Dinner nearby at 21:30': '21:30に近くで夕食',
   'Night tram back to the hotel': '夜のトラムでホテルへ戻る',
   'Show booking details': '予約の詳細を表示',
-  'Booking details': '予約の詳細',
+  '### Booking details': '### 予約の詳細',
   'Two seats for the fado show are held under your name until 18:00.': 'ファド鑑賞の2席を、お名前で18:00まで確保しています。',
   'Opening this dialog also sent the button action to the agent.': 'このダイアログを開くと、ボタンのアクションもエージェントに送信されます。',
   'Live updates and a second surface': 'ライブ更新と2つ目のサーフェス',
-  'Path updates change bound values in place and add rows to a template. A second surface arrives, then the agent deletes it.': 'パスの更新によってバインド済みの値がその場で変わり、テンプレートに行が追加されます。2つ目のサーフェスが届き、その後エージェントによって削除されます。',
+  'Path updates change bound values in place and add rows to a template. A second surface arrives in one createSurface message, then the agent deletes it.': 'パスの更新によってバインド済みの値がその場で変わり、テンプレートに行が追加されます。2つ目のサーフェスが1件のcreateSurfaceメッセージで届き、その後エージェントによって削除されます。',
   'Watch the deployment.': 'デプロイの状況を見せてください。',
-  'Ops agent': '運用エージェント',
-  'Deploying release 2.4': 'リリース2.4をデプロイ中',
+  '## Deploying release 2.4': '## リリース2.4をデプロイ中',
   'of 40 pods updated': '40個中のPodを更新済み',
   'healthy': '正常',
   'restarts': '再起動',
-  'Log': 'ログ',
+  '##### Log': '##### ログ',
   'Rollout started.': '段階的なデプロイを開始しました。',
   '12 of 40 pods are on 2.4.': '40個中12個のPodが2.4になりました。',
   'One pod restarted after a health check.': 'ヘルスチェック後に1つのPodが再起動しました。',
