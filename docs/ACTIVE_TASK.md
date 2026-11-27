@@ -49,10 +49,11 @@ Acceptance checks:
 - `M3E_CHROMIUM_PATH=... npm --prefix site run test:a2ui` passes offline with
   zero console/page errors, zero external requests, zero em dashes, and visual
   screenshot verification in light and dark modes.
-- Owner follow-up after publishing `@language-lit/material3-expressive-a2ui@0.3.0`
-  to npm: switch `site/package.json` from the vendored tarball to `"0.3.0"`,
-  remove `site/vendor/language-lit-material3-expressive-a2ui-0.3.0.tgz`, deploy
-  the site, and open the ecosystem update PR on `a2ui-project/a2ui`.
+- Switched `site/package.json` from the vendored tarball to registry
+  `@language-lit/material3-expressive-a2ui@0.3.0` (shasum
+  `1d19108ae127b751152217b3040c4b6f2447d139`), removed
+  `site/vendor/language-lit-material3-expressive-a2ui-0.3.0.tgz`, and re-verified
+  `check:site`, `check:docs`, `site/typecheck`, `site:build`, and `test:a2ui`.
 
 ## T74 — Japanese website translation
 
