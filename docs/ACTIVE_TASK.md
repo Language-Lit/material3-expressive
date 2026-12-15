@@ -1,5 +1,52 @@
 # Active v1 task
 
+## T76 — Public README, npm metadata, and landing-site discoverability upgrades
+
+Status: complete
+Approved: 2026-12-15 (owner: "approve")
+Completed: 2026-12-15
+
+### Scope and acceptance
+
+Upgrade public discoverability and conversion across the core repository
+without modifying runtime code, public exports, component APIs, or
+dependencies:
+
+- Rewrite root `README.md` with badges, AndroidX Jetpack Compose token and
+  spring provenance positioning, signature Material 3 Expressive components,
+  measured bundle budgets, and a companion table linking the A2UI, AG-UI, and
+  MCP Apps packages and zero-API-key browser demos.
+- Expand `package.json` `keywords` for npm and AI search discovery.
+- Add an EN/JA "Agent UI companions" section (`A2UI v1.0`, `AG-UI`,
+  `MCP Apps`) to `site/views/HomePage.tsx` and `site/i18n/messages/home.ts`,
+  plus `.claim__value--protocol` styling in `site/app/globals.css`.
+- Update `HomePage` JSON-LD `StructuredData` keywords,
+  `site/app/opengraph-image.tsx`, and `site/app/llms.txt/route.ts` to reflect
+  Jetpack Compose token provenance and the three AI protocol companions.
+
+Expected files: `README.md`, `docs/assets/m3e-preview.webp`, `package.json`,
+`site/views/HomePage.tsx`, `site/i18n/messages/home.ts`, `site/app/globals.css`,
+`site/app/opengraph-image.tsx`, `site/app/llms.txt/route.ts`, and this record.
+
+Acceptance checks:
+1. `npm run verify` passes all 14 aggregate gates (including `check:docs`,
+   `check:release`, `check:bundle-size`, `check:consumer-fixtures`, and
+   `check:site`).
+2. `npm --prefix site run typecheck` and `npm run site:build` pass with all
+   128 static pages exported.
+
+### Verification record
+
+- Captured `docs/assets/m3e-preview.webp` (`1120×710`, 47 kB) from the built
+  site in Chrome and embedded it in `README.md`.
+- `npm run verify` passed all 14 gates: 241 test files / 1,735 tests, package
+  build, playground build and typecheck, architecture, docs, browser support,
+  CSS boundary, tokens, release contract (`1.3.0-rc.1`), bundle budgets
+  (`559,751` byte packed tarball), Vite/Next consumer fixtures, and site checks.
+- `npm --prefix site run typecheck` and `npm run site:build` passed (128/128
+  static routes exported, including `/opengraph-image`, `/llms.txt`, `/`, and
+  `/ja/`).
+
 ## T75 — Upgrade A2UI companion demo, hosted catalog, and guides to A2UI v1.0
 
 Status: complete

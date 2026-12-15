@@ -76,8 +76,12 @@ export default async function HomePage({ locale }: { locale: Locale }) {
           keywords: [
             'Material 3 Expressive',
             'Material Design 3',
+            'Jetpack Compose',
             'React components',
             'design tokens',
+            'A2UI',
+            'AG-UI',
+            'MCP Apps',
             `${facts.componentCount} components`,
             `${facts.runtimeDependencies} runtime dependencies`,
           ].join(', '),
@@ -201,6 +205,46 @@ export default async function HomePage({ locale }: { locale: Locale }) {
             <p>{t.adaptationsLead}<a href={localizePath(locale, '/docs/web-deviations/')}>{t.adaptationsLink}</a>.</p>
             <p>{t.bundleBaselines}{facts.jsGzip}{t.gzipJavaScript}{facts.cssGzip}{t.gzipCss}</p>
             <p>{t.supportedBrowsers}{facts.browsers.join(', ')}.</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="section section--tinted" id="agent-ui">
+        <div className="section__inner">
+          <div className="section__head">
+            <p className="section__eyebrow">{t.agentProtocolsEyebrow}</p>
+            <Text as="h2" variant="headlineMedium" emphasis="emphasized" className="section__title">
+              {t.agentProtocolsHeading}
+            </Text>
+            <Text as="p" variant="bodyLarge" className="section__lede">
+              {t.agentProtocolsLede}
+            </Text>
+          </div>
+          <div className="claims">
+            <Surface as="article" color="primary-container" shape="extra-large" className="claim">
+              <span className="claim__value claim__value--protocol">A2UI v1.0</span>
+              <Text as="h3" variant="titleMedium">{t.a2uiTitle}</Text>
+              <Text as="p" variant="bodyMedium" className="claim__body">
+                {t.a2uiClaim}
+              </Text>
+              <a href={localizePath(locale, '/a2ui/')} className="claim__link">{t.a2uiLink}</a>
+            </Surface>
+            <Surface as="article" color="tertiary-container" shape="large-increased" className="claim">
+              <span className="claim__value claim__value--protocol">AG-UI</span>
+              <Text as="h3" variant="titleMedium">{t.agUiTitle}</Text>
+              <Text as="p" variant="bodyMedium" className="claim__body">
+                {t.agUiClaim}
+              </Text>
+              <a href={localizePath(locale, '/ag-ui/')} className="claim__link">{t.agUiLink}</a>
+            </Surface>
+            <Surface as="article" color="secondary-container" shape="extra-large-increased" className="claim">
+              <span className="claim__value claim__value--protocol">MCP Apps</span>
+              <Text as="h3" variant="titleMedium">{t.mcpAppsTitle}</Text>
+              <Text as="p" variant="bodyMedium" className="claim__body">
+                {t.mcpAppsClaim}
+              </Text>
+              <a href={localizePath(locale, '/mcp-apps/')} className="claim__link">{t.mcpAppsLink}</a>
+            </Surface>
           </div>
         </div>
       </section>

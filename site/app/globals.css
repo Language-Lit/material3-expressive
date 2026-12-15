@@ -747,6 +747,10 @@ a:hover {
   margin-block-end: 0.25rem;
 }
 
+.claim__value--protocol {
+  font-size: 2rem;
+}
+
 .claim__body {
   opacity: 0.86;
 }

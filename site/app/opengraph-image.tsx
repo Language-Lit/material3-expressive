@@ -43,7 +43,7 @@ export default async function OpenGraphImage() {
 
         <div style={{ display: 'flex', flexDirection: 'column' }}>
           <div style={{ fontSize: 30, color: '#cac4d0', marginBottom: 16 }}>
-            Independent implementation · React 18 &amp; 19
+            Jetpack Compose M3 Expressive tokens · React 18 &amp; 19 · Zero runtime deps
           </div>
           <div style={{ fontSize: 66, fontWeight: 700, lineHeight: 1.05, letterSpacing: '-0.02em' }}>
             Google’s Material 3 Expressive.
@@ -61,7 +61,7 @@ export default async function OpenGraphImage() {
            * children — a number and a string — not one interpolated sentence.
            */}
           <div style={{ color: '#cac4d0' }}>
-            {`${components.length} components · MIT licensed`}
+            {`${components.length} components · A2UI · AG-UI · MCP Apps · MIT`}
           </div>
         </div>
       </div>
