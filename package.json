@@ -1,6 +1,6 @@
 {
   "name": "@language-lit/material3-expressive",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "description": "Material 3 Expressive components for React 18 and 19 — 41 conformant components, precompiled CSS, typed theme and design-token APIs, SSR-safe, zero runtime dependencies.",
   "license": "MIT",
   "homepage": "https://m3e.language-lit.com",
@@ -99,7 +99,12 @@
     "material-3-expressive",
     "material-design-3",
     "m3",
+    "m3e",
+    "jetpack-compose",
+    "androidx",
     "react",
+    "react-18",
+    "react-19",
     "react-components",
     "components",
     "component-library",
@@ -107,7 +112,16 @@
     "design-system",
     "design-tokens",
     "theming",
-    "typescript"
+    "typescript",
+    "ssr",
+    "accessible",
+    "zero-dependency",
+    "a2ui",
+    "ag-ui",
+    "mcp-apps",
+    "generative-ui",
+    "agent-ui",
+    "copilotkit"
   ],
   "browserslist": [
     "Chrome >= 120",

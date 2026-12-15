@@ -1,5 +1,20 @@
 # Release-readiness audit
 
+## 1.2.3 — 2026-12-15
+
+Audit date: 2026-12-15  
+Release: `@language-lit/material3-expressive@1.2.3`  
+Rollback: `@language-lit/material3-expressive@0.3.0` (tag `v0.3.0`)  
+Registry publication: not performed at the time of this audit.
+
+### Recommendation
+
+**GO for owner-approved `1.2.3` metadata-only patch release.** Compiled JS,
+CSS, types, tokens, exports, and peer contracts are unchanged from `1.2.2`.
+This patch updates only the packaged `README.md` and `package.json` `keywords`
+so npmjs.com reflects the current 41-component catalog and companion packages
+without promoting experimental `1.3.0-rc.1` pickers to `latest`.
+
 ## 1.2.2 — 2026-08-13
 
 Audit date: 2026-08-13  

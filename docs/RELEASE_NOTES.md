@@ -1,5 +1,21 @@
 # Release notes
 
+## 1.2.3 — 2026-12-15
+
+Status: prepared metadata-only patch release. No runtime code, export, prop,
+token, CSS, or dependency change; the compiled package is identical to `1.2.2`.
+
+### Changed
+
+- **`README.md`:** updated packaged README with 41-component count, badges,
+  live playground & Japanese docs links, AndroidX Jetpack Compose token &
+  spring provenance, hero preview image, and the A2UI / AG-UI / MCP Apps
+  companion table.
+- **`package.json`:** expanded npm discovery `keywords` (`m3e`,
+  `jetpack-compose`, `androidx`, `react-18`, `react-19`, `ssr`, `accessible`,
+  `zero-dependency`, `a2ui`, `ag-ui`, `mcp-apps`, `generative-ui`, `agent-ui`,
+  `copilotkit`).
+
 ## 1.2.2 — 2026-08-13
 
 Status: prepared patch release. No export, prop, token, or dependency change;

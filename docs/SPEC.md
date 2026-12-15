@@ -660,6 +660,7 @@ important design choice must be resolved at its boundary.
 | T58 | 1.2.1 patch release | The T56 `Tabs` scrolled-indicator/RTL/scroll-scope repair and the T57 `Carousel` stacking-isolation repair released together as `1.2.1`; no export, prop, token, or dependency change from `1.2.0` |
 | T59 | Switch painted a track wider than its hit surface | `.m3e-switch` sized its box at the 48px minimum interactive target while the track paints 52px, leaving 2px of visible track dead at each end for a bare (unlabelled) `Switch`. CSS `inline-size` is a clamp where `minimumInteractiveComponentSize()` is a per-axis `maxOf(placeable, 48dp)`, so the target is now `max(minimum-interactive-target, track-width)` × `max(minimum-interactive-target, track-height)` and measures the source's 52×48. Adds a general hit-containment gate to the rendering audit, since the existing target-size check measures whether a target is large enough and cannot see one that is large enough and in the wrong place |
 | T60 | 1.2.2 patch release | The T59 `Switch` hit-surface repair released as `1.2.2`; no export, prop, token, or dependency change from `1.2.1`. One rendered dimension moves: a `Switch` occupies the source's 52px of inline space instead of 48px |
+| T61 | 1.2.3 metadata-only patch release | Packaged `README.md` and npm `keywords` refresh cut cleanly from `v1.2.2` so npm `latest` stays stable without promoting experimental `1.3.0-rc.1` pickers; zero runtime, export, token, or dependency changes |
 
 ## 15. Definition of project completion
 

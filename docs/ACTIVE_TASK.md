@@ -3812,3 +3812,31 @@ switches out in a fixed-width column.
   repository has two recorded incidents of a publishing token transmitted in an
   assistant session (T34's follow-up, T37's refusal). The boundary since T37 is
   that the owner runs `npm publish` and creates the tag from their own terminal.
+
+
+---
+
+## T61 — 1.2.3 npm README & keywords patch release
+
+Status: complete
+Approved: 2026-12-15 (owner: "I logged in. Take it from now.")
+Completed: 2026-12-15
+
+### Scope
+
+Cut a clean metadata-only `1.2.3` patch off tag `v1.2.2` so npm `latest`
+carries the updated 41-component README, preview image, Jetpack Compose
+provenance, AI companion table, and expanded `keywords` without promoting
+experimental `1.3.0-rc.1` pickers to `latest`. Zero runtime, export, prop,
+token, CSS, or dependency changes.
+
+### Expected files
+
+- Modified: `package.json`, `package-lock.json`, `README.md`,
+  `scripts/check-release.mjs`, `docs/RELEASE_NOTES.md`,
+  `docs/RELEASE_READINESS.md`, `docs/SPEC.md`, `docs/ACTIVE_TASK.md`.
+
+### Acceptance checks
+
+- `npm run verify` passes at `1.2.3`, including `check:release`.
+- `@language-lit/material3-expressive@1.2.3` publishes to npm `latest`.
