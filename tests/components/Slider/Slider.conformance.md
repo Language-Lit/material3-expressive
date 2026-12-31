@@ -105,6 +105,10 @@ inset-focus padding, and the focus ring.
   so native page scrolling can continue; if the browser does not cancel the
   pointer, a later same-axis move can still begin the source's axis-specific
   drag without jumping.
+- If a RangeSlider press lands within pointer slop of both thumbs, the
+  first horizontal drag past slop chooses the thumb in the drag direction
+  (AndroidX `255418d18b`). The direction is logical, so the start thumb is
+  on the right in RTL. A tap still uses the nearest-thumb rule.
 - Pointer cancellation after an active drag finishes once; cancellation before
   a drag does not.
 - Every pointer mapping leaves half the 4px handle inside either root edge.

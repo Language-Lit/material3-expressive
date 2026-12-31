@@ -10,9 +10,9 @@ export const defaultFloatingActionButtonTokens = {
   task: 'T09',
   source: {
     id: 'androidx-material3-floating-action-button',
-    url: 'https://android.googlesource.com/platform/frameworks/support/+/b0ef6d36c141931a051272e39ad3f4783dcb28e0/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/FloatingActionButton.kt',
-    revision: 'b0ef6d36c141931a051272e39ad3f4783dcb28e0',
-    accessed: '2026-07-19',
+    url: 'https://android.googlesource.com/platform/frameworks/support/+/35c039a510f61d107b3d6d3abc110e730960613d/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/FloatingActionButton.kt',
+    revision: '35c039a510f61d107b3d6d3abc110e730960613d',
+    accessed: '2026-12-31',
   },
   tokens: {
     'minimum-interactive-target': {
@@ -29,11 +29,53 @@ export const defaultFloatingActionButtonTokens = {
     'content-color': {
       kind: 'color', value: { $ref: 'sys.color.onPrimaryContainer' },
     },
+    'secondary-container-container-color': {
+      kind: 'color', value: { $ref: 'sys.color.secondaryContainer' },
+    },
+    'secondary-container-content-color': {
+      kind: 'color', value: { $ref: 'sys.color.onSecondaryContainer' },
+    },
+    'tertiary-container-container-color': {
+      kind: 'color', value: { $ref: 'sys.color.tertiaryContainer' },
+    },
+    'tertiary-container-content-color': {
+      kind: 'color', value: { $ref: 'sys.color.onTertiaryContainer' },
+    },
+    'primary-container-color': {
+      kind: 'color', value: { $ref: 'sys.color.primary' },
+    },
+    'primary-content-color': {
+      kind: 'color', value: { $ref: 'sys.color.onPrimary' },
+    },
+    'secondary-container-color': {
+      kind: 'color', value: { $ref: 'sys.color.secondary' },
+    },
+    'secondary-content-color': {
+      kind: 'color', value: { $ref: 'sys.color.onSecondary' },
+    },
+    'tertiary-container-color': {
+      kind: 'color', value: { $ref: 'sys.color.tertiary' },
+    },
+    'tertiary-content-color': {
+      kind: 'color', value: { $ref: 'sys.color.onTertiary' },
+    },
     'toggle-selected-container-color': {
       kind: 'color', value: { $ref: 'sys.color.primary' },
     },
     'toggle-selected-content-color': {
       kind: 'color', value: { $ref: 'sys.color.onPrimary' },
+    },
+    'toggle-secondary-selected-container-color': {
+      kind: 'color', value: { $ref: 'sys.color.secondary' },
+    },
+    'toggle-secondary-selected-content-color': {
+      kind: 'color', value: { $ref: 'sys.color.onSecondary' },
+    },
+    'toggle-tertiary-selected-container-color': {
+      kind: 'color', value: { $ref: 'sys.color.tertiary' },
+    },
+    'toggle-tertiary-selected-content-color': {
+      kind: 'color', value: { $ref: 'sys.color.onTertiary' },
     },
     'disabled-container-color': {
       kind: 'color', value: { $ref: 'sys.color.onSurface' },

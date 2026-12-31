@@ -1,6 +1,7 @@
 import { createRef } from 'react'
 import { NavigationRail } from '../../../src/components/NavigationRail'
 import type { NavigationItem } from '../../../src/components/NavigationRail'
+import type { NavigationRailVariant } from '../../../src'
 
 const navRef = createRef<HTMLElement>()
 
@@ -11,6 +12,13 @@ const items: NavigationItem[] = [
 
 ;<NavigationRail ref={navRef} items={items} />
 ;<NavigationRail items={items} header={<span />} defaultValue="search" onValueChange={(value) => value} />
+const variant: NavigationRailVariant = 'modal'
+;<NavigationRail items={items} variant={variant} expanded dismissOnEscape={false}
+  dismissOnScrimClick={false} onExpandedChange={(expanded: boolean) => expanded} />
+;<NavigationRail items={items} defaultExpanded />
+
+// @ts-expect-error onExpandedChange reports a boolean value
+;<NavigationRail items={items} onExpandedChange={(expanded: string) => expanded} />
 
 // @ts-expect-error items is required
 ;<NavigationRail />

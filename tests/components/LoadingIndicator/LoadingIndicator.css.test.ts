@@ -36,6 +36,18 @@ describe('LoadingIndicator stylesheet contract', () => {
     expect(css).toContain('var(--m3e-sys-motion-expressive-default-spatial-easing)')
   })
 
+  it('centers a token-sized SVG in the contained variant and applies its token colors', () => {
+    const contained = '.m3e-loading-indicator[data-m3e-variant="contained"]'
+    expect(css.split(`${contained} {`)[1]?.split('}')[0]).toContain('place-items: center')
+    expect(css).toContain('background-color: var(--m3e-comp-loading-indicator-contained-container-color)')
+    expect(css).toContain('border-radius: var(--m3e-comp-loading-indicator-container-shape)')
+    const svg = css.split(`${contained} .m3e-loading-indicator__svg {`)[1]?.split('}')[0]
+    expect(svg).toContain('block-size: var(--m3e-comp-loading-indicator-active-size)')
+    expect(svg).toContain('inline-size: var(--m3e-comp-loading-indicator-active-size)')
+    expect(css).toContain('fill: var(--m3e-comp-loading-indicator-contained-active-indicator-color)')
+    expect(css).toContain('transform-origin: 50px 50px;')
+  })
+
   it('composes a continuous global rotation with seven independently keyframed segments', () => {
     expect(css).toContain('@keyframes m3e-loading-indicator-global-rotate')
     expect(css).toContain('var(--m3e-comp-loading-indicator-global-rotation-duration)')
@@ -72,5 +84,9 @@ describe('LoadingIndicator stylesheet contract', () => {
     expect(css).toContain('@media (forced-colors: active)')
     expect(css).toContain('Highlight')
     expect(css).toContain('forced-color-adjust: none')
+    const forcedColors = css.split('@media (forced-colors: active)')[1]
+    expect(forcedColors).toContain('background-color: Canvas;')
+    expect(forcedColors).toContain('border: 1px solid CanvasText;')
+    expect(forcedColors).toContain('fill: CanvasText;')
   })
 })

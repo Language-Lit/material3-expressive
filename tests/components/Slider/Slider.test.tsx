@@ -813,6 +813,42 @@ describe('RangeSlider', () => {
     expect(end.valueAsNumber).toBe(0.5)
   })
 
+  it.each([
+    ['ltr', -1, 'start'],
+    ['ltr', 1, 'end'],
+    ['rtl', -1, 'end'],
+    ['rtl', 1, 'start'],
+  ] as const)('resolves overlapping thumbs after crossing slop in %s (%s → %s)', (dir, direction, thumb) => {
+    const onValueChange = vi.fn()
+    render(<RangeSlider dir={dir} startAriaLabel="Start" endAriaLabel="End"
+      defaultValue={[0.5, 0.5]} onValueChange={onValueChange} />)
+    const start = screen.getByRole<HTMLInputElement>('slider', { name: 'Start' })
+    const end = screen.getByRole<HTMLInputElement>('slider', { name: 'End' })
+    const root = screen.getByRole('group')
+    mockBounds(root)
+
+    // Start on the side where a tap would choose the opposite thumb.
+    const clientX = 100 - 2 * direction
+    const pointer = { pointerId: 4, pointerType: 'mouse', button: 0, clientY: 24 }
+    fireEvent.pointerDown(root, { ...pointer, clientX })
+    fireEvent.pointerMove(root, { ...pointer, clientX: clientX + 3 * direction })
+    expect(root.hasAttribute('data-m3e-active-thumb')).toBe(false)
+    expect(onValueChange).not.toHaveBeenCalled()
+
+    const dragX = clientX + 50 * direction
+    fireEvent.pointerMove(root, { ...pointer, clientX: dragX })
+    expect(root.getAttribute('data-m3e-active-thumb')).toBe(thumb)
+    expect(document.activeElement).toBe(thumb === 'start' ? start : end)
+    fireEvent.pointerUp(root, { ...pointer, clientX: dragX })
+    if (thumb === 'start') {
+      expect(start.valueAsNumber).toBeLessThan(0.5)
+      expect(end.valueAsNumber).toBe(0.5)
+    } else {
+      expect(start.valueAsNumber).toBe(0.5)
+      expect(end.valueAsNumber).toBeGreaterThan(0.5)
+    }
+  })
+
   it('uses the press coordinate for a sub-slop tap and the full pointer for a drag', () => {
     const onValueChangeFinished = vi.fn()
     render(

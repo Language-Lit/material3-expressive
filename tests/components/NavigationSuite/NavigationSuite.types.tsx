@@ -1,6 +1,7 @@
 import { createRef } from 'react'
 import { NavigationSuite } from '../../../src/components/NavigationSuite'
 import type { NavigationItem } from '../../../src/components/NavigationSuite'
+import type { NavigationSuiteExpandedNavigation } from '../../../src'
 
 const suiteRef = createRef<HTMLDivElement>()
 
@@ -11,6 +12,11 @@ const items: NavigationItem[] = [
 
 ;<NavigationSuite ref={suiteRef} items={items} />
 ;<NavigationSuite items={items} header={<span />} defaultValue="search" onValueChange={(value) => value} />
+const expandedNavigation: NavigationSuiteExpandedNavigation = 'rail'
+;<NavigationSuite items={items} expandedNavigation={expandedNavigation} barItemLayout="horizontal" />
+
+// @ts-expect-error expandedNavigation accepts either drawer or rail
+;<NavigationSuite items={items} expandedNavigation="bar" />
 
 // @ts-expect-error items is required
 ;<NavigationSuite />

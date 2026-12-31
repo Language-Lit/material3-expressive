@@ -16,6 +16,34 @@ describe('Menu stylesheet contract', () => {
     expect(css).not.toMatch(/#[0-9a-f]{3,8}/i)
   })
 
+  it('keeps the shared Select surface and items on the baseline rules', () => {
+    const surface = css.match(/\.m3e-menu\s*\{([^}]+)\}/)?.[1]
+    const item = css.match(/\.m3e-menu__item\s*\{([^}]+)\}/)?.[1]
+    expect(surface).toContain('background-color: var(--m3e-comp-menu-container-color);')
+    expect(surface).toContain('padding-block: var(--m3e-comp-menu-container-padding-block);')
+    expect(item).toContain('border-radius: var(--m3e-comp-menu-item-container-shape);')
+    expect(item).toContain('color: var(--m3e-comp-menu-item-label-color);')
+  })
+
+  it('paints independent group surfaces with logical outer corners', () => {
+    expect(css).toMatch(/\[data-m3e-grouped="true"\]\s*\{[^}]*background-color: transparent;[^}]*box-shadow: none;[^}]*gap: var\(--m3e-comp-menu-expressive-group-gap\)/)
+    expect(css).toMatch(/> \.m3e-menu__group\s*\{[^}]*box-shadow: var\(--m3e-comp-menu-container-shadow\)/)
+    expect(css).toMatch(/\.m3e-menu__group:first-child\s*\{[^}]*border-start-end-radius: var\(--m3e-comp-menu-expressive-container-shape\)/)
+    expect(css).toMatch(/\.m3e-menu__group:last-child\s*\{[^}]*border-end-end-radius: var\(--m3e-comp-menu-expressive-container-shape\)/)
+  })
+
+  it('scopes shape motion and vibrant colors to opted-in Menu markup', () => {
+    expect(css).toMatch(/\[data-m3e-appearance="expressive"\] \.m3e-menu__item\s*\{[^}]*border-radius var\(--m3e-sys-motion-expressive-fast-spatial-duration\)/)
+    expect(css).toContain('var(--m3e-comp-menu-expressive-item-hovered-shape)')
+    expect(css).toContain('var(--m3e-comp-menu-expressive-item-pressed-shape)')
+    expect(css).toContain('var(--m3e-comp-menu-expressive-item-selected-shape)')
+    expect(css).toMatch(/\[data-m3e-color-style="vibrant"\]\s*\{[^}]*--m3e-menu-container-color: var\(--m3e-comp-menu-vibrant-container-color\)/)
+    expect(css).toContain('var(--m3e-comp-menu-vibrant-item-checked-icon-color)')
+    expect(css).toContain('var(--m3e-sys-typescale-baseline-body-small-font-size)')
+    expect(css).toContain('var(--m3e-sys-typescale-baseline-label-medium-font-size)')
+    expect(css).toMatch(/@media \(prefers-reduced-motion: reduce\)\s*\{[^}]*\[data-m3e-appearance="expressive"\][^}]*transition: none/)
+  })
+
   it('drives open state from a data attribute, not a native top-layer element', () => {
     expect(css).toContain('.m3e-menu[data-m3e-open="true"]')
     expect(css).toContain('opacity: 0')

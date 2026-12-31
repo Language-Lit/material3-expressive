@@ -1,2 +1,2 @@
 export { LoadingIndicator } from './LoadingIndicator'
-export type { LoadingIndicatorProps } from './LoadingIndicator.types'
+export type { LoadingIndicatorProps, LoadingIndicatorVariant } from './LoadingIndicator.types'

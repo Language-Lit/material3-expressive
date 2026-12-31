@@ -8,8 +8,8 @@ import type { TextFieldVariant } from '../TextField'
 /** A local civil time serialized without a date, offset, or time zone. */
 export type TimePickerValue = string
 
-/** The two first-party Material time-selection surfaces. */
-export type TimePickerMode = 'dial' | 'input'
+/** The Material time-selection surface. */
+export type TimePickerMode = 'dial' | 'input' | 'scroll'
 
 /** Inline selection or a field-backed native modal dialog. */
 export type TimePickerPresentation = 'docked' | 'modal'
@@ -58,7 +58,7 @@ interface TimePickerOwnProps {
   readonly min?: TimePickerValue
   /** Latest selectable civil time, inclusive, in strict `HH:mm` form. Overnight ranges are not inferred. */
   readonly max?: TimePickerValue
-  /** Locale used for dial numerals and day-period labels. Defaults to deterministic `en-US`. */
+  /** Locale used for numerals and day-period labels. Defaults to deterministic `en-US`. */
   readonly locale?: string | readonly string[]
   /** Overrides the locale's 12/24-hour display preference without changing the stored `HH:mm` value. */
   readonly hour12?: boolean

@@ -1,28 +1,15 @@
 import {
   Children,
   forwardRef,
-  type ButtonHTMLAttributes,
   type ForwardedRef,
+  type MouseEvent,
   type ReactElement,
   type ReactNode,
 } from 'react'
+import { composeEventHandlers } from '../../internal/composeEventHandlers'
+import { useControllableState } from '../../internal/useControllableState'
 import { Text } from '../Text'
-import type {
-  ButtonProps,
-  ButtonShape,
-  ButtonSize,
-  ButtonVariant,
-  ButtonWidth,
-} from './Button.types'
-
-interface ButtonImplementationProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  readonly variant?: ButtonVariant
-  readonly size?: ButtonSize
-  readonly width?: ButtonWidth
-  readonly shape?: ButtonShape
-  readonly leadingIcon?: ReactNode
-  readonly trailingIcon?: ReactNode
-}
+import type { ButtonProps } from './Button.types'
 
 interface ButtonComponent {
   (props: ButtonProps): ReactElement | null
@@ -77,16 +64,42 @@ function ButtonRender(
     shape = 'round',
     leadingIcon,
     trailingIcon,
+    toggle = false,
+    selected,
+    defaultSelected = false,
+    onSelectedChange,
+    selectedLeadingIcon,
+    selectedTrailingIcon,
     type = 'button',
     disabled = false,
     className,
+    onClick,
     'aria-label': ariaLabel,
     'aria-labelledby': ariaLabelledBy,
+    'aria-pressed': ariaPressed,
     ...buttonProps
-  }: ButtonImplementationProps,
+  }: ButtonProps,
   forwardedRef: ForwardedRef<HTMLButtonElement>,
 ) {
   warnForMissingName(children, ariaLabel, ariaLabelledBy)
+  if (
+    typeof process !== 'undefined' && process.env.NODE_ENV !== 'production' &&
+    toggle && variant === 'text'
+  ) {
+    console.warn('Button: variant="text" has no Material toggle treatment. Use filled, tonal, elevated, or outlined.')
+  }
+
+  const [resolvedSelected, setSelected] = useControllableState({
+    value: selected,
+    defaultValue: defaultSelected,
+    onChange: onSelectedChange,
+  })
+  const showSelected = toggle && resolvedSelected
+  const leading = showSelected ? selectedLeadingIcon ?? leadingIcon : leadingIcon
+  const trailing = showSelected ? selectedTrailingIcon ?? trailingIcon : trailingIcon
+  const handleClick = toggle
+    ? composeEventHandlers<MouseEvent<HTMLButtonElement>>(onClick, () => setSelected(!resolvedSelected))
+    : onClick
   const mergedClassName = className ? `m3e-button ${className}` : 'm3e-button'
 
   return (
@@ -97,17 +110,21 @@ function ButtonRender(
       disabled={disabled}
       aria-label={ariaLabel}
       aria-labelledby={ariaLabelledBy}
+      aria-pressed={toggle ? resolvedSelected : ariaPressed}
       className={mergedClassName}
+      onClick={handleClick}
       data-m3e-variant={variant}
       data-m3e-size={size}
       data-m3e-width={width}
       data-m3e-shape={shape}
+      data-m3e-toggle={toggle}
+      data-m3e-selected={toggle ? resolvedSelected : undefined}
       data-m3e-disabled={disabled}
     >
       <span className="m3e-button__container">
-        {leadingIcon !== undefined && leadingIcon !== null ? (
+        {leading != null ? (
           <span className="m3e-button__icon" data-m3e-position="leading" aria-hidden="true">
-            {leadingIcon}
+            {leading}
           </span>
         ) : null}
         <Text
@@ -117,9 +134,9 @@ function ButtonRender(
         >
           {children}
         </Text>
-        {trailingIcon !== undefined && trailingIcon !== null ? (
+        {trailing != null ? (
           <span className="m3e-button__icon" data-m3e-position="trailing" aria-hidden="true">
-            {trailingIcon}
+            {trailing}
           </span>
         ) : null}
       </span>

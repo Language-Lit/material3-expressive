@@ -5,6 +5,7 @@
     --m3e-switch-thumb-color: var(--m3e-comp-switch-unselected-thumb-color);
     --m3e-switch-icon-color: var(--m3e-comp-switch-unselected-icon-color);
     --m3e-switch-state-layer-color: var(--m3e-comp-switch-unselected-state-layer-color);
+    --m3e-switch-drag-progress: 0;
 
     /* The source's `minimumInteractiveComponentSize()` computes
        `maxOf(placeable, 48dp)` per axis, so the target grows to hold a visual
@@ -39,6 +40,7 @@
     opacity: 0;
     padding: 0;
     position: absolute;
+    touch-action: pan-y;
     z-index: 1;
   }
 
@@ -67,6 +69,7 @@
      start at this bordered element's padding box, already one outline width
      inward, so each source offset subtracts that consumed border once. */
   .m3e-switch__thumb {
+    --m3e-switch-thumb-inset-duration: var(--m3e-sys-motion-expressive-fast-spatial-duration);
     background-color: var(--m3e-switch-thumb-color);
     border-radius: 50%;
     block-size: var(--m3e-comp-switch-unselected-handle-size);
@@ -84,7 +87,7 @@
     transition:
       background-color var(--m3e-sys-motion-expressive-default-effects-duration)
         var(--m3e-sys-motion-expressive-default-effects-easing),
-      inset-inline-start var(--m3e-sys-motion-expressive-fast-spatial-duration)
+      inset-inline-start var(--m3e-switch-thumb-inset-duration)
         var(--m3e-sys-motion-expressive-fast-spatial-easing),
       inline-size var(--m3e-sys-motion-expressive-fast-spatial-duration)
         var(--m3e-sys-motion-expressive-fast-spatial-easing),
@@ -227,14 +230,16 @@
     );
   }
 
-  /* The pinned source snaps the thumb's press-driven size/offset animation
-     with a zero-duration SnapSpec instead of reversing FastSpatial motion;
-     releasing the press animates back out via the base rule's normal
-     fast-spatial transition, matching the source's own asymmetry. Order
-     matches the base rule's `transition` list: background-color,
-     inset-inline-start, inline-size, block-size. */
-  .m3e-switch__input:active:not(:disabled) ~ .m3e-switch__track .m3e-switch__thumb {
-    transition-duration: var(--m3e-sys-motion-expressive-default-effects-duration), 0s, 0s, 0s;
+  .m3e-switch[data-m3e-dragging="true"] .m3e-switch__input:not(:disabled)
+    ~ .m3e-switch__track .m3e-switch__thumb {
+    --m3e-switch-thumb-inset-duration: 0s;
+    block-size: var(--m3e-comp-switch-pressed-handle-size);
+    inline-size: var(--m3e-comp-switch-pressed-handle-size);
+    inset-inline-start: calc(
+      var(--m3e-switch-drag-progress) *
+      (var(--m3e-comp-switch-track-width) - var(--m3e-comp-switch-pressed-handle-size) -
+        2 * var(--m3e-comp-switch-track-outline-width))
+    );
   }
 
   @media (hover: hover) {

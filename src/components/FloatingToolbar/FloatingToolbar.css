@@ -15,6 +15,8 @@
         var(--m3e-sys-motion-expressive-fast-spatial-easing),
       padding var(--m3e-sys-motion-expressive-fast-spatial-duration)
         var(--m3e-sys-motion-expressive-fast-spatial-easing),
+      translate var(--m3e-sys-motion-expressive-fast-spatial-duration)
+        var(--m3e-sys-motion-expressive-fast-spatial-easing),
       opacity var(--m3e-sys-motion-expressive-fast-effects-duration)
         var(--m3e-sys-motion-expressive-fast-effects-easing);
   }
@@ -37,6 +39,45 @@
   .m3e-floating-toolbar[data-m3e-orientation="vertical"] {
     inline-size: var(--m3e-comp-floating-toolbar-container-height);
     max-block-size: 100vh;
+  }
+
+  .m3e-floating-toolbar[data-m3e-layout="docked"] {
+    block-size: var(--m3e-comp-floating-toolbar-docked-container-height);
+    border-radius: var(--m3e-comp-floating-toolbar-docked-container-shape);
+    inline-size: 100%;
+    justify-content: center;
+    max-inline-size: none;
+    padding-inline: var(--m3e-comp-floating-toolbar-docked-padding-inline);
+  }
+
+  .m3e-floating-toolbar-group {
+    align-items: center;
+    display: inline-flex;
+    gap: var(--m3e-comp-floating-toolbar-fab-gap);
+    transition:
+      translate var(--m3e-sys-motion-expressive-fast-spatial-duration)
+        var(--m3e-sys-motion-expressive-fast-spatial-easing),
+      opacity var(--m3e-sys-motion-expressive-fast-effects-duration)
+        var(--m3e-sys-motion-expressive-fast-effects-easing);
+  }
+
+  .m3e-floating-toolbar-group[data-m3e-orientation="vertical"] {
+    flex-direction: column;
+  }
+
+  .m3e-floating-toolbar__fab {
+    display: flex;
+    flex: none;
+  }
+
+  .m3e-floating-toolbar-group > .m3e-floating-toolbar[data-m3e-expanded="true"] {
+    box-shadow: var(--m3e-comp-floating-toolbar-with-fab-elevation);
+  }
+
+  :is(.m3e-floating-toolbar, .m3e-floating-toolbar-group)[data-m3e-scroll-behavior="exitAlways"][data-m3e-scroll-hidden="true"]:not(:focus-within) {
+    opacity: 0;
+    pointer-events: none;
+    translate: 0 100%;
   }
 
   .m3e-floating-toolbar[data-m3e-orientation="horizontal"][data-m3e-expanded="false"] {
@@ -63,7 +104,8 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .m3e-floating-toolbar {
+    .m3e-floating-toolbar,
+    .m3e-floating-toolbar-group {
       transition: none;
     }
   }

@@ -20,10 +20,7 @@ interface NavigationSuiteComponent {
 type WidthTier = 'compact' | 'medium' | 'expanded'
 
 // The pinned source's own real Compact/Medium/Expanded width breakpoints
-// (WindowSizeClassHelper.kt: 0 / 600 / 840dp) — see ADR for why this task
-// maps all three tiers to Bar/Rail/Drawer, diverging from the pinned
-// source's own `calculateFromAdaptiveInfo`, which never auto-selects a
-// drawer at all.
+// (WindowSizeClassHelper.kt: 0 / 600 / 840dp).
 const MEDIUM_BREAKPOINT_PX = 600
 const EXPANDED_BREAKPOINT_PX = 840
 
@@ -36,6 +33,7 @@ function useWidthTier(): WidthTier {
   const [tier, setTier] = useState<WidthTier>('compact')
 
   useEffect(() => {
+    if (typeof window.matchMedia !== 'function') return
     const mediumQuery = window.matchMedia(`(min-width: ${MEDIUM_BREAKPOINT_PX}px)`)
     const expandedQuery = window.matchMedia(`(min-width: ${EXPANDED_BREAKPOINT_PX}px)`)
     const update = () => {
@@ -54,7 +52,11 @@ function useWidthTier(): WidthTier {
 }
 
 function NavigationSuiteRender(
-  { items, value, defaultValue, onValueChange, header, className, style, id: idProp, ...divProps }: NavigationSuiteProps,
+  {
+    items, value, defaultValue, onValueChange, header, expandedNavigation = 'drawer',
+    barItemLayout, className, style, id: idProp,
+    'aria-label': ariaLabel, 'aria-labelledby': ariaLabelledBy, ...divProps
+  }: NavigationSuiteProps,
   forwardedRef: ForwardedRef<HTMLDivElement>,
 ) {
   const tier = useWidthTier()
@@ -63,6 +65,10 @@ function NavigationSuiteRender(
     defaultValue: defaultValue ?? items[0]?.value ?? '',
     onChange: onValueChange,
   })
+  const navigationProps = {
+    items, value: resolvedValue, onValueChange: setValue,
+    'aria-label': ariaLabel, 'aria-labelledby': ariaLabelledBy,
+  }
 
   return (
     <div
@@ -74,18 +80,13 @@ function NavigationSuiteRender(
       data-m3e-tier={tier}
     >
       {tier === 'compact' && (
-        <NavigationBar items={items} value={resolvedValue} onValueChange={setValue} />
+        <NavigationBar {...navigationProps} itemLayout={barItemLayout} />
       )}
-      {tier === 'medium' && (
-        <NavigationRail items={items} value={resolvedValue} onValueChange={setValue} header={header} />
+      {(tier === 'medium' || (tier === 'expanded' && expandedNavigation === 'rail')) && (
+        <NavigationRail {...navigationProps} header={header} expanded={tier === 'expanded'} />
       )}
-      {tier === 'expanded' && (
-        <NavigationDrawer
-          items={items}
-          value={resolvedValue}
-          onValueChange={setValue}
-          variant="permanent"
-        />
+      {tier === 'expanded' && expandedNavigation === 'drawer' && (
+        <NavigationDrawer {...navigationProps} variant="permanent" />
       )}
     </div>
   )

@@ -26,12 +26,20 @@ function getTrigger(name = 'Fruit') {
 }
 
 describe('Select', () => {
-  it('inherits the shared segmented outline in the outlined variant', () => {
-    render(<Select label="Fruit" options={fruitOptions} variant="outlined" />)
-    const outline = getTrigger().closest('.m3e-text-field')?.querySelector(
-      '.m3e-text-field__outline',
-    )
+  it('inherits the shared Expressive frame by default and segmented outline in standard outlined mode', () => {
+    const { rerender } = render(<Select label="Fruit" options={fruitOptions} variant="outlined" />)
+    let root = getTrigger().closest('.m3e-text-field')
+    expect(root?.getAttribute('data-m3e-appearance')).toBe('expressive')
+    expect(root?.querySelector('.m3e-text-field__frame')).not.toBeNull()
+    expect(root?.querySelector('.m3e-text-field__outline')).toBeNull()
 
+    rerender(
+      <Select label="Fruit" options={fruitOptions} variant="outlined" appearance="standard" />,
+    )
+    root = getTrigger().closest('.m3e-text-field')
+    const outline = root?.querySelector('.m3e-text-field__outline')
+
+    expect(root?.getAttribute('data-m3e-appearance')).toBe('standard')
     expect(outline?.querySelector('.m3e-text-field__outline-start')).not.toBeNull()
     expect(outline?.querySelector('.m3e-text-field__notch')?.textContent).toBe('Fruit')
     expect(outline?.querySelector('.m3e-text-field__outline-end')).not.toBeNull()

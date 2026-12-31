@@ -12,6 +12,7 @@ describe('LoadingIndicator server rendering', () => {
     expect(first).toBe(render())
     expect(first).toContain('role="progressbar"')
     expect(first).toContain('aria-valuenow="0.4"')
+    expect(first).toContain('data-m3e-variant="uncontained"')
     expect(first).not.toContain('<style')
   })
 
@@ -44,12 +45,13 @@ describe('LoadingIndicator server rendering', () => {
     container.remove()
   })
 
-  it('hydrates the indeterminate variant with zero markup delta', async () => {
-    const tree = <LoadingIndicator aria-label="Loading" />
+  it('hydrates contained indeterminate progress with zero markup delta', async () => {
+    const tree = <LoadingIndicator variant="contained" aria-label="Loading" />
     const container = document.createElement('div')
     container.innerHTML = renderToString(tree)
     document.body.append(container)
     const serverHtml = container.innerHTML
+    expect(serverHtml).toContain('data-m3e-variant="contained"')
 
     const recoverableErrors: unknown[] = []
     const root = hydrateRoot(container, tree, {

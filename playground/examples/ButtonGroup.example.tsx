@@ -13,9 +13,8 @@ export function ButtonGroupExample() {
         Button groups
       </Text>
       <Text as="p" variant="bodyMedium">
-        Arbitrary children arranged in a row. Press one to see it grow and
-        its neighbors compress, reading each child's own native :active
-        state via CSS :has() -- no JavaScript layout measurement.
+        Standard groups compress neighboring buttons on press. Connected
+        groups morph each button’s corners as it is pressed or selected.
       </Text>
 
       <div className="button-group-example__row">
@@ -38,6 +37,23 @@ export function ButtonGroupExample() {
           <Button variant="outlined">Two</Button>
           <Button variant="outlined">Three</Button>
           <Button variant="outlined">Four</Button>
+        </ButtonGroup>
+      </div>
+
+      <div className="button-group-example__row">
+        <ButtonGroup
+          variant="connected"
+          aria-label="View options"
+          overflowItems={[
+            { value: 'today', label: 'Jump to today', icon: <Icon source="calendar_month" /> },
+            { value: 'saved', label: 'Saved views', icon: <Icon source="bookmark" /> },
+          ]}
+        >
+          <Button toggle>Labels</Button>
+          <IconButton toggle defaultSelected variant="filled" aria-label="Favorites">
+            <Icon source="favorite" />
+          </IconButton>
+          <Button toggle variant="tonal">Details</Button>
         </ButtonGroup>
       </div>
     </Surface>

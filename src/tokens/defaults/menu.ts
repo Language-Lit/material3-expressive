@@ -1,51 +1,15 @@
 import type { ComponentTokenRegistration } from '../schema'
 
-/**
- * Current AndroidX Material 3 `MenuTokens`/`ListTokens`/`StandardMenuTokens`
- * values, shared by both `Menu` and `Select`'s popup listbox — the pinned
- * source's `ExposedDropdownMenuDefaults` resolves its own shape/color/
- * elevation straight through to the same `MenuDefaults.shape`/
- * `containerColor`/`TonalElevation`/`ShadowElevation` plain `DropdownMenu`
- * uses, not a distinct exposed-dropdown token set, so `Select` registers no
- * component tokens of its own for its popup (see `text-field.ts` for its
- * field chrome, reused unchanged for the same reason).
- *
- * The plain, non-selectable `DropdownMenuItemContent` the source resolves to
- * has no independent shape or background of its own — a bare `Row` with only
- * ripple indication — so item color roles come from `ListTokens`
- * (`ItemLabelTextColor` onSurface, `ItemLeadingIconColor`/
- * `ItemTrailingIconColor` onSurfaceVariant, disabled-0.38 pair) and item
- * rows carry no corner-radius token, unlike the separate Expressive per-item
- * hover/press shape-morph roles (`ItemHoveredContainerExpressiveShape`,
- * etc.) that belong to a different, out-of-scope "expressive list"/grouped-
- * menu rendering path (`DropdownMenuGroup`/`MenuGroupShapes`/cascading
- * menus/drag-select), which has no clean web equivalent and no accompanying
- * gesture surface here. Checked-item color is `StandardMenuTokens` (`Item
- * SelectedContainerColor` tertiaryContainer, `ItemSelected*Color`
- * onTertiaryContainer, disabled-0.38 pair) — the values
- * `defaultMenuSelectableItemColors` actually reads, not the unread
- * `MenuTokens.ListItemSelectedContainerColor`/secondaryContainer role the
- * token file itself defines but no default color resolver ever reaches.
- * `MenuItemColors`' own resolution takes only `(enabled, selected)` — no
- * hover/focus/pressed axis exists in the source's color model — so hover/
- * pressed feedback reuses the shared `--m3e-sys-state-*` state-layer system
- * every other v1 interactive component already applies, with no separate
- * state-layer color role registered here. `MenuTokens.FocusIndicatorColor`
- * (secondary) is registered for a visible keyboard-focus ring despite being
- * upstream-unread by any color resolver, the same deliberate web addition
- * Checkbox/Radio already made for the same accessibility requirement. Label typography reuses
- * the existing `label-large` typescale variables directly, matching every
- * prior task's unread-typography-role precedent (`LabelTextFont` is unread
- * by name for the same reason as every prior component's typography roles).
- */
+/** Baseline Menu and Select share the T17 roles. ADR 0047 records the
+ * Expressive roles from StandardMenuTokens, VibrantMenuTokens and SegmentedMenuTokens. */
 export const defaultMenuTokens = {
   component: 'menu',
   task: 'T17',
   source: {
     id: 'androidx-material3-menu',
-    url: 'https://android.googlesource.com/platform/frameworks/support/+/225f50d42bf0adeb2abf4b6109befb5ab6ce4efc/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/MenuTokens.kt',
-    revision: '225f50d42bf0adeb2abf4b6109befb5ab6ce4efc',
-    accessed: '2026-07-20',
+    url: 'https://android.googlesource.com/platform/frameworks/support/+/35c039a510f61d107b3d6d3abc110e730960613d/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/MenuTokens.kt',
+    revision: '35c039a510f61d107b3d6d3abc110e730960613d',
+    accessed: '2026-12-31',
   },
   tokens: {
     'container-color': {
@@ -105,5 +69,22 @@ export const defaultMenuTokens = {
       kind: 'color', value: { $ref: 'sys.color.onTertiaryContainer' },
     },
     'item-checked-disabled-label-opacity': { kind: 'opacity', value: 0.38 },
+    'expressive-container-color': { kind: 'color', value: { $ref: 'sys.color.surfaceContainerLow' } },
+    'expressive-container-shape': { kind: 'shape', value: { $ref: 'sys.shape.corners.cornerLarge' } },
+    'expressive-group-shape': { kind: 'shape', value: { $ref: 'sys.shape.corners.cornerSmall' } },
+    'expressive-group-padding': { kind: 'dimension', value: '4px' },
+    'expressive-group-gap': { kind: 'dimension', value: '2px' },
+    'expressive-item-shape': { kind: 'shape', value: { $ref: 'sys.shape.corners.cornerSmall' } },
+    'expressive-item-hovered-shape': { kind: 'shape', value: { $ref: 'sys.shape.corners.cornerMedium' } },
+    'expressive-item-pressed-shape': { kind: 'shape', value: { $ref: 'sys.shape.corners.cornerMedium' } },
+    'expressive-item-selected-shape': { kind: 'shape', value: { $ref: 'sys.shape.corners.cornerFull' } },
+    'expressive-item-supporting-text-color': { kind: 'color', value: { $ref: 'sys.color.onSurfaceVariant' } },
+    'vibrant-container-color': { kind: 'color', value: { $ref: 'sys.color.tertiaryContainer' } },
+    'vibrant-item-label-color': { kind: 'color', value: { $ref: 'sys.color.onTertiaryContainer' } },
+    'vibrant-item-icon-color': { kind: 'color', value: { $ref: 'sys.color.onTertiaryContainer' } },
+    'vibrant-item-disabled-color': { kind: 'color', value: { $ref: 'sys.color.onTertiaryContainer' } },
+    'vibrant-item-checked-container-color': { kind: 'color', value: { $ref: 'sys.color.tertiary' } },
+    'vibrant-item-checked-label-color': { kind: 'color', value: { $ref: 'sys.color.onTertiary' } },
+    'vibrant-item-checked-icon-color': { kind: 'color', value: { $ref: 'sys.color.onTertiary' } },
   },
 } as const satisfies ComponentTokenRegistration

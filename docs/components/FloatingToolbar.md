@@ -1,14 +1,16 @@
 # FloatingToolbar
 
-`FloatingToolbar` renders a floating pill container around toolbar
-items — typically `IconButton`s — with roving-tabindex keyboard
-navigation matching the WAI-ARIA APG toolbar pattern.
+`FloatingToolbar` groups actions in a floating pill or a full-width
+docked bar. Its keyboard navigation follows the WAI-ARIA APG toolbar pattern.
 
 ```tsx
-import { FloatingToolbar, IconButton } from '@language-lit/material3-expressive'
+import { FloatingActionButton, FloatingToolbar, Icon, IconButton } from '@language-lit/material3-expressive'
 import '@language-lit/material3-expressive/styles.css'
 
-<FloatingToolbar aria-label="Formatting">
+<FloatingToolbar
+  aria-label="Formatting"
+  fab={<FloatingActionButton aria-label="Add" icon={<Icon source="add" />} />}
+>
   <IconButton aria-label="Bold"><BoldIcon /></IconButton>
   <IconButton aria-label="Italic"><ItalicIcon /></IconButton>
   <IconButton aria-label="Underline"><UnderlineIcon /></IconButton>
@@ -25,19 +27,26 @@ import '@language-lit/material3-expressive/styles.css'
   `tabindex="-1"`.
 - `variant` (`'standard' | 'vibrant'`, default `'standard'`) selects the
   container/content color pairing.
-- `expanded`/`defaultExpanded`/`onExpandedChange` control a visible
-  collapse of the whole container — wire this to your own scroll
-  listener for scroll-driven show/hide; `FloatingToolbar` does not manage
-  scrolling itself.
+- `layout="floating"` is the default. It supports both orientations and an
+  optional `fab` at the trailing end, or beneath a vertical pill.
+- `layout="docked"` fills the available width with a 64px horizontal bar
+  and centered actions. The FAB slot is available in the floating layout.
+- `expanded` and `defaultExpanded` set whether the toolbar actions are
+  visible. A paired FAB keeps its own focus stop when the pill collapses.
+- `scrollBehavior="exitAlways"` slides and fades the toolbar and any paired
+  FAB out on downward scroll. Upward scroll or focus inside the group reveals
+  it. Set `scrollContainer` to the scrollable element's ref. The window is the
+  default scroll source.
 - `role="toolbar"` with `aria-orientation`; `aria-label`/
-  `aria-labelledby` provide the required accessible name.
-- This component does not position itself against the viewport (no
-  `position: fixed`/`sticky` of its own) — apply that via `className`/
-  `style` for your layout.
+  `aria-labelledby` provide the required accessible name. The forwarded
+  ref, `className`, and `style` apply to the toolbar element.
+- Use a containing element to position a toolbar and FAB together with
+  `position: sticky` or `position: fixed`.
 
 ## Tokens and boundaries
 
-Colors, geometry, and motion timing come entirely from
-`--m3e-comp-floating-toolbar-*` CSS custom properties, scoped by
-`Material3Provider`. `FloatingToolbar` injects no runtime styles and uses
-no `requestAnimationFrame` loop.
+`Material3Provider` scopes the `--m3e-comp-floating-toolbar-*` tokens. The
+FAB pairing uses an 8px gap and Level 1 elevation on the expanded pill.
+`screen-offset` and `vertical-screen-offset` expose the 16px and 24px
+placement offsets, respectively. Reduced-motion preferences make the
+visibility change immediate.

@@ -63,8 +63,10 @@ describe('Switch stylesheet contract', () => {
     expect(css).toContain('color-mix(')
   })
 
-  it('snaps the press-driven size/offset transition and animates its release, matching the SnapSpec asymmetry', () => {
-    expect(css).toContain('transition-duration: var(--m3e-sys-motion-expressive-default-effects-duration), 0s, 0s, 0s;')
+  it('animates thumb press and only disables the inset transition during drag', () => {
+    expect(css).toContain('--m3e-switch-thumb-inset-duration: var(--m3e-sys-motion-expressive-fast-spatial-duration)')
+    expect(css).toMatch(/\[data-m3e-dragging="true"\][^{]*\{[^}]*--m3e-switch-thumb-inset-duration: 0s;[^}]*inset-inline-start: calc/)
+    expect(css).not.toContain('0s, 0s, 0s')
   })
 
   it('uses semantic Expressive motion with an immediate reduced-motion outcome', () => {

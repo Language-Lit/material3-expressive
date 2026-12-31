@@ -2,14 +2,8 @@ import type { ComponentTokenRegistration } from '../schema'
 
 /**
  * `LoadingIndicatorTokens` values, plus sourced motion constants
- * `LoadingIndicator.kt` itself defines outside any token file. Covers only
- * the pinned source's uncontained `LoadingIndicator` composables (the
- * `progress`-driven determinate one and the autonomous indeterminate one) —
- * `ContainedLoadingIndicator` (a colored-container variant) is out of
- * scope, since `SPEC.md` §9 names only `LoadingIndicator`, and the
- * uncontained composable's own `containerColor` is `Color.Unspecified`
- * (paints nothing), so `container-shape`/`container-color` tokens are not
- * registered here — there is no visible container to theme.
+ * `LoadingIndicator.kt` itself defines outside any token file. Both visual
+ * variants share the determinate and indeterminate morphs.
  *
  * `container-width`/`container-height` are `ContainerWidth`/
  * `ContainerHeight` (`48dp` each). `active-indicator-color` is
@@ -49,14 +43,18 @@ export const defaultLoadingIndicatorTokens = {
   task: 'T22',
   source: {
     id: 'androidx-material3-loading-indicator',
-    url: 'https://android.googlesource.com/platform/frameworks/support/+/225f50d42bf0adeb2abf4b6109befb5ab6ce4efc/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/LoadingIndicator.kt',
-    revision: '225f50d42bf0adeb2abf4b6109befb5ab6ce4efc',
-    accessed: '2026-07-20',
+    url: 'https://android.googlesource.com/platform/frameworks/support/+/35c039a510f61d107b3d6d3abc110e730960613d/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/LoadingIndicator.kt',
+    revision: '35c039a510f61d107b3d6d3abc110e730960613d',
+    accessed: '2026-12-31',
   },
   tokens: {
     'active-indicator-color': { kind: 'color', value: { $ref: 'sys.color.primary' } },
+    'contained-container-color': { kind: 'color', value: { $ref: 'sys.color.primaryContainer' } },
+    'contained-active-indicator-color': { kind: 'color', value: { $ref: 'sys.color.onPrimaryContainer' } },
+    'container-shape': { kind: 'shape', value: { $ref: 'sys.shape.corners.cornerFull' } },
     'container-width': { kind: 'dimension', value: '48px' },
     'container-height': { kind: 'dimension', value: '48px' },
+    'active-size': { kind: 'dimension', value: '38px' },
 
     'indeterminate-cycle-duration': { kind: 'string', value: '4550ms' },
     'global-rotation-duration': { kind: 'string', value: '4666ms' },

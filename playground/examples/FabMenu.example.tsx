@@ -23,6 +23,8 @@ export function FabMenuExample() {
       <div className="fab-menu-example__row">
         <FabMenu
           triggerLabel="Create"
+          size="medium"
+          colorStyle="secondary"
           icon={<Icon source="add" />}
           closeIcon={<Icon source="close" />}
           expanded={open}

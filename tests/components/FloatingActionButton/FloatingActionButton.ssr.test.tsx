@@ -22,6 +22,7 @@ describe('FloatingActionButton server rendering', () => {
     expect(render()).toContain('type="button"')
     expect(render()).toContain('data-m3e-size="large"')
     expect(render()).toContain('data-m3e-elevation="lowered"')
+    expect(render()).toContain('data-m3e-color-style="primaryContainer"')
     expect(render()).toContain('data-m3e-extended="true"')
     expect(render()).toContain('data-m3e-expanded="false"')
     expect(render()).toContain('Compose')
@@ -35,11 +36,14 @@ describe('FloatingActionButton server rendering', () => {
         aria-label="Open actions"
         icon={<Icon source="add" />}
         toggle
+        colorStyle="secondaryContainer"
         defaultSelected
         selectedIcon={<Icon source="close" />}
       />
     )
     const serverHtml = renderToString(tree)
+    expect(serverHtml).toContain('data-m3e-color-style="secondaryContainer"')
+    expect(serverHtml).toContain('data-m3e-selected="true"')
     const container = document.createElement('div')
     container.innerHTML = serverHtml
     document.body.append(container)

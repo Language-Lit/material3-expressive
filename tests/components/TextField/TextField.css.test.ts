@@ -99,9 +99,11 @@ describe('TextField stylesheet contract', () => {
     expect(css).not.toContain('padding-block: 16px')
   })
 
-  it('separates icon-aware resting content from the outlined floating inset', () => {
+  it('separates icon-aware resting content from the baseline outlined floating inset while keeping Expressive labels inside', () => {
     const outlinedFloatRule = css.slice(
-      css.indexOf('.m3e-text-field[data-m3e-variant="outlined"]\n    .m3e-text-field__input:focus'),
+      css.indexOf(
+        '.m3e-text-field[data-m3e-variant="outlined"][data-m3e-appearance="standard"]\n    .m3e-text-field__input:focus',
+      ),
     )
     const outlinedFloatBody = outlinedFloatRule.slice(0, outlinedFloatRule.indexOf('}'))
 
@@ -111,6 +113,18 @@ describe('TextField stylesheet contract', () => {
     expect(outlinedFloatBody).toContain(
       'max-inline-size: calc(100% - 2 * var(--m3e-comp-text-field-content-padding))',
     )
+    expect(css).toContain('var(--m3e-comp-text-field-expressive-container-shape)')
+    expect(css).toContain('var(--m3e-comp-text-field-expressive-filled-container-color)')
+    expect(css).toContain('var(--m3e-comp-text-field-expressive-filled-error-container-color)')
+    expect(css).toContain('var(--m3e-comp-text-field-expressive-disabled-outline-opacity)')
+    expect(css).toContain('var(--m3e-comp-text-field-expressive-error-state-layer-color)')
+    expect(css).toContain('var(--m3e-comp-text-field-expressive-outlined-outline-color)')
+    expect(css).toContain('var(--m3e-comp-text-field-expressive-focus-outline-width)')
+    expect(css).toContain('var(--m3e-comp-text-field-expressive-affix-color)')
+    expect(css).toContain('var(--m3e-comp-text-field-expressive-supporting-text-top-gap)')
+    expect(css).toContain('var(--m3e-comp-text-field-supporting-text-gap)')
+    expect(css).toContain('.m3e-text-field__icon :is(button, a, [role="button"], input)')
+    expect(css).toContain('.m3e-text-field__input:focus:not(:disabled) ~ .m3e-text-field__frame')
   })
 
   it('preserves a whole-field click target outside the native control region', () => {

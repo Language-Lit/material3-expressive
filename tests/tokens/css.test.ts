@@ -21,6 +21,51 @@ describe('token CSS generation', () => {
     expect(css).toContain('@media (prefers-color-scheme: dark)')
   })
 
+  it('emits connected group geometry and selected Button shapes and colors', () => {
+    expect(css).toContain('--m3e-comp-button-group-between-space: 12px;')
+    expect(css).toContain('--m3e-comp-button-group-connected-between-space: 2px;')
+    expect(css).toContain('--m3e-comp-button-group-connected-extra-large-inner-corner: var(--m3e-sys-shape-corner-value-large-increased);')
+    expect(css).toContain('--m3e-comp-button-group-connected-medium-pressed-inner-corner: var(--m3e-sys-shape-corner-value-extra-small);')
+    expect(css).toContain('--m3e-comp-button-group-connected-selected-corner: var(--m3e-sys-shape-corner-full);')
+    expect(css).toContain('--m3e-comp-button-extra-small-selected-container-shape-round: var(--m3e-sys-shape-corner-medium);')
+    expect(css).toContain('--m3e-comp-button-extra-large-selected-container-shape-square: 68px;')
+    expect(css).toContain('--m3e-comp-button-filled-unselected-container-color: var(--m3e-sys-color-surface-container);')
+    expect(css).toContain('--m3e-comp-button-tonal-selected-content-color: var(--m3e-sys-color-on-secondary);')
+    expect(css).toContain('--m3e-comp-button-outlined-selected-outline-color: transparent;')
+  })
+
+  it('emits Menu grouping, item shapes, and vibrant color aliases', () => {
+    expect(css).toContain('--m3e-comp-menu-expressive-container-color: var(--m3e-sys-color-surface-container-low);')
+    expect(css).toContain('--m3e-comp-menu-expressive-container-shape: var(--m3e-sys-shape-corner-large);')
+    expect(css).toContain('--m3e-comp-menu-expressive-group-shape: var(--m3e-sys-shape-corner-small);')
+    expect(css).toContain('--m3e-comp-menu-expressive-group-gap: 2px;')
+    expect(css).toContain('--m3e-comp-menu-expressive-group-padding: 4px;')
+    expect(css).toContain('--m3e-comp-menu-expressive-item-shape: var(--m3e-sys-shape-corner-small);')
+    expect(css).toContain('--m3e-comp-menu-expressive-item-hovered-shape: var(--m3e-sys-shape-corner-medium);')
+    expect(css).toContain('--m3e-comp-menu-expressive-item-pressed-shape: var(--m3e-sys-shape-corner-medium);')
+    expect(css).toContain('--m3e-comp-menu-expressive-item-selected-shape: var(--m3e-sys-shape-corner-full);')
+    expect(css).toContain('--m3e-comp-menu-expressive-item-supporting-text-color: var(--m3e-sys-color-on-surface-variant);')
+    expect(css).toContain('--m3e-comp-menu-vibrant-container-color: var(--m3e-sys-color-tertiary-container);')
+    expect(css).toContain('--m3e-comp-menu-vibrant-item-checked-container-color: var(--m3e-sys-color-tertiary);')
+    expect(css).toContain('--m3e-comp-menu-vibrant-item-checked-icon-color: var(--m3e-sys-color-on-tertiary);')
+  })
+
+  it('emits floating toolbar FAB and docked tokens and scroll time-picker tokens', () => {
+    expect(css).toContain('--m3e-comp-floating-toolbar-vertical-screen-offset: 24px;')
+    expect(css).toContain('--m3e-comp-floating-toolbar-container-elevation: var(--m3e-sys-elevation-level3-shadow);')
+    expect(css).toContain('--m3e-comp-floating-toolbar-with-fab-elevation: var(--m3e-sys-elevation-level1-shadow);')
+    expect(css).toContain('--m3e-comp-floating-toolbar-fab-gap: 8px;')
+    expect(css).toContain('--m3e-comp-floating-toolbar-docked-container-height: 64px;')
+    expect(css).toContain('--m3e-comp-floating-toolbar-docked-padding-inline: 16px;')
+    expect(css).toContain('--m3e-comp-floating-toolbar-docked-container-shape: var(--m3e-sys-shape-corner-none);')
+    expect(css).toContain('--m3e-comp-time-picker-scroll-container-height: 120px;')
+    expect(css).toContain('--m3e-comp-time-picker-scroll-item-height: 40px;')
+    expect(css).toContain('--m3e-comp-time-picker-scroll-item-gap: 16px;')
+    expect(css).toContain('--m3e-comp-time-picker-scroll-selected-container-color: var(--m3e-sys-color-primary-container);')
+    expect(css).toContain('--m3e-comp-time-picker-scroll-selected-label-color: var(--m3e-sys-color-on-primary-container);')
+    expect(css).toContain('--m3e-comp-time-picker-scroll-container-shape: var(--m3e-sys-shape-corner-medium);')
+  })
+
   it('emits typography, shape, motion, elevation, state, and density tokens', () => {
     expect(css).toContain('--m3e-sys-typescale-emphasized-display-large-font-weight')
     expect(css).toContain('--m3e-sys-shape-corner-extra-extra-large: 48px;')
@@ -43,10 +88,23 @@ describe('token CSS generation', () => {
     expect(css).toContain('--m3e-comp-icon-symbol-roundness: 50;')
     expect(css).toContain('--m3e-comp-button-extra-small-container-height: 32px;')
     expect(css).toContain('--m3e-comp-button-extra-large-container-height: 136px;')
+    expect(css).toContain('--m3e-comp-button-text-content-color: var(--m3e-sys-color-primary);')
+    expect(css).toContain('--m3e-comp-button-text-disabled-content-color: var(--m3e-sys-color-on-surface);')
+    expect(css).toContain('--m3e-comp-split-button-minimum-interactive-target: var(--m3e-sys-density-minimum-interactive-target);')
+    expect(css).toContain('--m3e-comp-split-button-extra-small-icon-spacing: 4px;')
+    expect(css).toContain('--m3e-comp-fab-menu-trigger-size-medium: 80px;')
+    expect(css).toContain('--m3e-comp-fab-menu-item-elevation: var(--m3e-sys-elevation-level0-shadow);')
+    expect(css).toContain('--m3e-comp-date-picker-navigation-content-color: var(--m3e-sys-color-on-surface-variant);')
     expect(css).toContain('--m3e-comp-icon-button-extra-small-container-width-narrow: 28px;')
     expect(css).toContain('--m3e-comp-icon-button-extra-large-container-width-wide: 184px;')
     expect(css).toContain('--m3e-comp-floating-action-button-medium-container-size: 80px;')
     expect(css).toContain('--m3e-comp-floating-action-button-toggle-selected-icon-size: 20px;')
+    expect(css).toContain('--m3e-comp-floating-action-button-secondary-container-container-color: var(--m3e-sys-color-secondary-container);')
+    expect(css).toContain('--m3e-comp-floating-action-button-toggle-tertiary-selected-content-color: var(--m3e-sys-color-on-tertiary);')
+    expect(css).toContain('--m3e-comp-loading-indicator-active-size: 38px;')
+    expect(css).toContain('--m3e-comp-loading-indicator-container-shape: var(--m3e-sys-shape-corner-full);')
+    expect(css).toContain('--m3e-comp-loading-indicator-contained-container-color: var(--m3e-sys-color-primary-container);')
+    expect(css).toContain('--m3e-comp-loading-indicator-contained-active-indicator-color: var(--m3e-sys-color-on-primary-container);')
     expect(css).toContain(
       '--m3e-comp-card-filled-container-color: var(--m3e-sys-color-surface-container-highest);',
     )
@@ -142,8 +200,18 @@ describe('token CSS generation', () => {
       '--m3e-comp-navigation-bar-item-active-indicator-color: var(--m3e-sys-color-secondary-container);',
     )
     expect(css).toContain(
+      '--m3e-comp-navigation-bar-item-horizontal-active-label-color: var(--m3e-sys-color-on-secondary-container);',
+    )
+    expect(css).toContain('--m3e-comp-navigation-bar-item-horizontal-active-indicator-height: 40px;')
+    expect(css).toContain(
       '--m3e-comp-navigation-rail-item-active-label-color: var(--m3e-sys-color-secondary);',
     )
+    expect(css).toContain(
+      '--m3e-comp-navigation-rail-expanded-item-active-label-color: var(--m3e-sys-color-on-secondary-container);',
+    )
+    expect(css).toContain('--m3e-comp-navigation-rail-expanded-item-height: 56px;')
+    expect(css).toContain('--m3e-comp-navigation-rail-expanded-modal-container-shape: var(--m3e-sys-shape-corner-large-end);')
+    expect(css).toContain('--m3e-comp-navigation-rail-scrim-opacity: 0.32;')
     expect(css).toContain(
       '--m3e-comp-navigation-drawer-container-width: 360px;',
     )
@@ -157,7 +225,7 @@ describe('token CSS generation', () => {
     const definitions = new Set(
       [...css.matchAll(/(--m3e-[a-z0-9-]+)\s*:/g)].map((match) => match[1]),
     )
-    expect(definitions.size).toBe(1893)
+    expect(definitions.size).toBe(2043)
     for (const match of css.matchAll(/var\(\s*(--m3e-[a-z0-9-]+)/g)) {
       expect(definitions.has(match[1]), match[1]).toBe(true)
     }

@@ -60,6 +60,11 @@ describe('WavyProgress stylesheet contract', () => {
     expect(css).toContain('transition: none')
   })
 
+  it('cross-fades stable mode layers before hiding the outgoing geometry', () => {
+    expect(css).toMatch(/__determinate,\s*\.m3e-wavy-progress__indeterminate\s*\{[^}]*opacity: 0[^}]*visibility: hidden[^}]*transition:\s*opacity[^}]*visibility var/)
+    expect(css).toMatch(/\[data-m3e-determinate="true"\] \.m3e-wavy-progress__determinate,[^}]*opacity: 1[^}]*visibility: visible/)
+  })
+
   it('uses logical layout only, and keeps every part visibly distinct in forced colors', () => {
     expect(css).toContain('inline-size')
     expect(css).toContain('inset-inline-start')

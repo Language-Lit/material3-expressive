@@ -22,10 +22,11 @@ describe('LoadingIndicator accessibility', () => {
     expect(screen.getByRole('progressbar', { name: 'Loading' })).not.toBeNull()
   })
 
-  it('hides the svg geometry from the accessibility tree', () => {
-    render(<LoadingIndicator aria-label="Loading" value={0.5} />)
+  it.each(['uncontained', 'contained'] as const)('hides the %s SVG from the accessibility tree', (variant) => {
+    render(<LoadingIndicator variant={variant} aria-label="Loading" value={0.5} />)
     const svg = document.querySelector('.m3e-loading-indicator__svg')
     expect(svg?.getAttribute('aria-hidden')).toBe('true')
+    expect(screen.getByRole('progressbar', { name: 'Loading' }).getAttribute('aria-valuenow')).toBe('0.5')
   })
 
   it('keeps the indicator readable inside an RTL scope', () => {

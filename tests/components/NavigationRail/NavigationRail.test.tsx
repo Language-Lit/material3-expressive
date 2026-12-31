@@ -1,11 +1,14 @@
 // @vitest-environment jsdom
 
-import { cleanup, render, screen } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createRef } from 'react'
 import { afterEach, vi } from 'vitest'
 import { NavigationRail } from '../../../src/components/NavigationRail'
 import type { NavigationItem } from '../../../src/components/NavigationRail'
+import { installDialogPolyfill } from '../Dialog/dialog-native-polyfill'
+
+beforeAll(installDialogPolyfill)
 
 afterEach(() => {
   cleanup()
@@ -21,7 +24,77 @@ const items: NavigationItem[] = [
 describe('NavigationRail', () => {
   it('renders each item, selecting the first by default', () => {
     render(<NavigationRail items={items} />)
+    expect(screen.getByRole('navigation').dataset.m3eExpanded).toBe('false')
+    expect(screen.getByRole('navigation').dataset.m3eVariant).toBe('standard')
     expect(screen.getByRole('button', { name: 'Home' }).getAttribute('aria-current')).toBe('page')
+  })
+
+  it('puts the label and icon anchor inside the wide pill when expanded', () => {
+    render(<NavigationRail defaultExpanded items={[{ ...items[0]!, badge: <span>3 new</span> }]} />)
+    expect(screen.getByRole('navigation').dataset.m3eExpanded).toBe('true')
+    expect(screen.queryByRole('dialog')).toBeNull()
+    const pill = screen.getByText('Home').parentElement!
+    expect(pill.classList.contains('m3e-navigation-rail__indicator')).toBe(true)
+    expect(pill.querySelector('.m3e-badge-anchor > .m3e-navigation-rail__icon')).not.toBeNull()
+    expect(screen.getByRole('button', { name: /Home/ }).getAttribute('aria-current')).toBe('page')
+  })
+
+  it('opens a named modal and returns inline after Escape in uncontrolled mode', () => {
+    const onExpandedChange = vi.fn()
+    render(<NavigationRail items={items} aria-label="Sections" variant="modal" defaultExpanded
+      onExpandedChange={onExpandedChange} />)
+    const dialog = screen.getByRole<HTMLDialogElement>('dialog', { name: 'Sections' })
+    expect(dialog.open).toBe(true)
+    expect(dialog.contains(screen.getByRole('navigation', { name: 'Sections' }))).toBe(true)
+    fireEvent(dialog, new Event('cancel', { cancelable: true }))
+    expect(onExpandedChange).toHaveBeenCalledExactlyOnceWith(false)
+    expect(dialog.open).toBe(false)
+    expect(screen.queryByRole('dialog')).toBeNull()
+    expect(screen.getByRole('navigation').dataset.m3eExpanded).toBe('false')
+  })
+
+  it('honors both dismissal flags and preserves a controlled open rail until its owner collapses it', () => {
+    const onExpandedChange = vi.fn()
+    const rail = (expanded: boolean, dismiss: boolean) => (
+      <NavigationRail items={items} variant="modal" expanded={expanded} onExpandedChange={onExpandedChange}
+        dismissOnEscape={dismiss} dismissOnScrimClick={dismiss} />
+    )
+    const { rerender } = render(rail(true, false))
+    const dialog = screen.getByRole<HTMLDialogElement>('dialog')
+    vi.spyOn(dialog, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 220, 600))
+    const cancel = () => fireEvent(dialog, new Event('cancel', { cancelable: true }))
+    const scrim = () => fireEvent.click(dialog, { clientX: 250, clientY: 10 })
+    expect(cancel()).toBe(false)
+    scrim()
+    expect(onExpandedChange).not.toHaveBeenCalled()
+    rerender(rail(true, true))
+    fireEvent.click(dialog, { clientX: 200, clientY: 10 })
+    expect(onExpandedChange).not.toHaveBeenCalled()
+    scrim()
+    expect(onExpandedChange).toHaveBeenCalledExactlyOnceWith(false)
+    expect(dialog.open).toBe(true)
+    rerender(rail(false, true))
+    expect(dialog.open).toBe(false)
+    expect(onExpandedChange).toHaveBeenCalledTimes(1)
+  })
+
+  it('restores an opener in the collapsed header when the modal closes', () => {
+    const rail = (expanded: boolean) => <NavigationRail items={items} variant="modal" expanded={expanded}
+      header={<button type="button">Menu</button>} />
+    const { rerender } = render(rail(false))
+    screen.getByRole('button', { name: 'Menu' }).focus()
+    rerender(rail(true))
+    rerender(rail(false))
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Menu' }))
+  })
+
+  it('reopens a controlled modal after a native close when expansion remains true', () => {
+    const onExpandedChange = vi.fn()
+    render(<NavigationRail items={items} variant="modal" expanded onExpandedChange={onExpandedChange} />)
+    const dialog = screen.getByRole<HTMLDialogElement>('dialog')
+    act(() => dialog.close())
+    expect(onExpandedChange).toHaveBeenCalledExactlyOnceWith(false)
+    expect(dialog.open).toBe(true)
   })
 
   it('clicking an item selects it (uncontrolled)', async () => {

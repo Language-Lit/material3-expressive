@@ -1,8 +1,8 @@
 # NavigationSuite conformance
 
-Task: T20
+Task: T20, refreshed in T78 Batch 5
 Status: conformant
-Reviewed: 2026-07-20
+Reviewed: 2026-12-31
 
 ## Primary references
 
@@ -23,7 +23,7 @@ Supported Material baseline: AndroidX Material 3 branch revision
   and `NavigationDrawer` (`'permanent'`) directly, switching between them
   by viewport width. Reuses `NavigationBar`'s own `NavigationItem` data
   type and `value`/`defaultValue`/`onValueChange` shape; `header` passes
-  through to `NavigationRail` only (ignored at the other two tiers).
+  through to any active `NavigationRail`.
 - Registers **no component tokens of its own** — every color/geometry/
   motion value comes from whichever of the three components is currently
   rendered, the same "reuses an existing domain entirely" precedent
@@ -36,6 +36,9 @@ Supported Material baseline: AndroidX Material 3 branch revision
   `WIDTH_DP_MEDIUM_LOWER_BOUND`/`WIDTH_DP_EXPANDED_LOWER_BOUND`) via a new
   `window.matchMedia`-driven internal hook: compact → `NavigationBar`,
   medium → `NavigationRail`, expanded → `NavigationDrawer` (`'permanent'`).
+- T78 adds `expandedNavigation="rail"`. The same `NavigationRail` stays mounted
+  at 840px, switching from collapsed to expanded and keeping selection, header,
+  and focused controls. `barItemLayout` is passed through in the compact tier.
 - **Deliberate deviation from the pinned source's own
   `calculateFromAdaptiveInfo`**, which only 2-tier switches between
   `NavigationBar`/`NavigationRail` and never auto-selects a drawer at all —

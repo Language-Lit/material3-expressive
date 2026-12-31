@@ -1,2 +1,7 @@
 export { Select } from './Select'
-export type { SelectOption, SelectProps, SelectVariant } from './Select.types'
+export type {
+  SelectAppearance,
+  SelectOption,
+  SelectProps,
+  SelectVariant,
+} from './Select.types'

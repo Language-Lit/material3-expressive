@@ -5,12 +5,16 @@ import {
   Icon,
   Surface,
   Text,
+  type FloatingActionButtonColorStyle,
   type FloatingActionButtonElevation,
   type FloatingActionButtonSize,
 } from '@language-lit/material3-expressive'
 
 const sizes: readonly FloatingActionButtonSize[] = ['standard', 'medium', 'large']
 const elevations: readonly FloatingActionButtonElevation[] = ['default', 'lowered', 'none']
+const colorStyles: readonly FloatingActionButtonColorStyle[] = [
+  'primaryContainer', 'secondaryContainer', 'tertiaryContainer', 'primary', 'secondary', 'tertiary',
+]
 
 export function FloatingActionButtonExample() {
   const [actionsOpen, setActionsOpen] = useState(false)
@@ -40,6 +44,16 @@ export function FloatingActionButtonExample() {
           />
         ))}
       </div>
+      <div className="fab-example__row" role="group" aria-label="Floating action button color styles">
+        {colorStyles.map((colorStyle) => (
+          <FloatingActionButton
+            key={colorStyle}
+            aria-label={`Create with ${colorStyle} colors`}
+            icon={<Icon source="add" />}
+            colorStyle={colorStyle}
+          />
+        ))}
+      </div>
       <div className="fab-example__row" aria-label="Extended floating action buttons">
         {sizes.map((size) => (
           <FloatingActionButton
@@ -49,6 +63,7 @@ export function FloatingActionButtonExample() {
             size={size}
             expanded={extended}
             elevation={size === 'medium' ? 'lowered' : 'default'}
+            colorStyle={size === 'medium' ? 'tertiaryContainer' : 'primaryContainer'}
           />
         ))}
       </div>
@@ -86,6 +101,7 @@ export function FloatingActionButtonExample() {
           icon={<Icon source="add" />}
           selectedIcon={<Icon source="close" />}
           size="large"
+          colorStyle="secondaryContainer"
           toggle
           selected={actionsOpen}
           onSelectedChange={setActionsOpen}

@@ -41,7 +41,7 @@ const [value, setValue] = useState<BottomSheetState>('hidden')
 
 `value`、`defaultValue`、`onValueChange`で、シートの位置を`"hidden" | "partiallyExpanded" | "expanded"`から指定します。これはMaterialの`SheetValue`に対応します。`onValueChange`は、Escape、スクリーン、ドラッグなどネイティブの動作による位置変更も含め、停止した位置をすべて通知します。制御コンポーネントでコールバックを無視しても、シートを強制的に元へ戻すことはありません。`<dialog>`の開閉状態をReact側で再調整できないため、これは`Dialog`で説明しているネイティブの状態を正とする規則と同じです。
 
-`partiallyExpanded`の高さはバリアントごとに異なり、Materialのソースが定める位置に合わせます。modalシートではコンテナーの半分とシート自身のコンテンツ高さのうち小さい方を表示します。standardシートでは`peekHeight`分を表示します。既定値は56pxです。ソースにはmodal用のpeek位置がないため、modalシートでは指定できません。
+`partiallyExpanded`の高さはバリアントごとに異なり、Materialのソースが定める位置に合わせます。modalシートではビューポートの高さの半分とシート本来の高さの半分のうち小さい方を表示します。standardシートでは`peekHeight`分を表示します。既定値は56pxです。ソースにはmodal用のpeek位置がないため、modalシートでは指定できません。
 
 `confirmValueChange`は遷移先を拒否できます。`false`を返すとシートは現在位置に留まり、ドラッグ、クリック、キーボード、Escape、スクリーンのいずれの操作でも新しい位置への遷移を制限します。
 

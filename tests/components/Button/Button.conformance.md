@@ -1,8 +1,8 @@
 # Button conformance
 
-Task: T07
+Task: T07, refreshed in T78
 Status: conformant
-Reviewed: 2026-07-19
+Reviewed: 2026-12-31
 
 ## Primary references
 
@@ -14,11 +14,15 @@ Reviewed: 2026-07-19
   2026-07-19:
   <https://developer.android.com/develop/ui/compose/components/button>
 - Pinned current AndroidX Material 3 `Button.kt`, including Expressive overloads
-  and `DefaultEffects` pressed-shape animation, accessed 2026-07-19:
-  <https://android.googlesource.com/platform/frameworks/support/+/dd849e200f5046c2f2ca904e821fc9d42cbd0256/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/Button.kt>
+  and `DefaultEffects` pressed-shape animation, accessed 2026-12-31:
+  <https://android.googlesource.com/platform/frameworks/support/+/35c039a510f61d107b3d6d3abc110e730960613d/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/Button.kt>
+- Pinned AndroidX Material 3 `ToggleButton.kt` and selected-shape change,
+  accessed 2026-12-31:
+  <https://android.googlesource.com/platform/frameworks/support/+/35c039a510f61d107b3d6d3abc110e730960613d/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/ToggleButton.kt>
+  <https://github.com/androidx/androidx/commit/3dba9d2e51>
 - Pinned generated AndroidX Button size and variant token directory, accessed
-  2026-07-19:
-  <https://android.googlesource.com/platform/frameworks/support/+/dd849e200f5046c2f2ca904e821fc9d42cbd0256/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/>
+  2026-12-31:
+  <https://android.googlesource.com/platform/frameworks/support/+/35c039a510f61d107b3d6d3abc110e730960613d/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/>
 - Material minimum interactive component size API, accessed 2026-07-19:
   <https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary#minimumInteractiveComponentSize()>
 - HTML button element, including form, activation, disabled, and default type
@@ -32,9 +36,7 @@ Reviewed: 2026-07-19
   <https://www.w3.org/TR/WCAG22/>
 
 Supported Material baseline: AndroidX Material 3 revision
-`dd849e200f5046c2f2ca904e821fc9d42cbd0256`, whose current Button Expressive
-surface is marked experimental upstream, adapted to native HTML button and CSS
-semantics.
+`35c039a510f61d107b3d6d3abc110e730960613d`, with generated tokens v41.1.19, adapted to native HTML and CSS.
 
 ## Anatomy and slots
 
@@ -47,8 +49,7 @@ semantics.
   content.
 - Optional leading and trailing visual spans are hidden from assistive
   technology and constrain icon artwork to sourced size metrics.
-- There are no link, toggle, loading-indicator, menu, split, badge, or tooltip
-  slots.
+- Toggle buttons can substitute the leading and trailing artwork while selected.
 
 ## Variants, sizes, widths, shapes, and color
 
@@ -66,10 +67,10 @@ semantics.
 - Filled maps primary/on-primary; tonal maps secondary-container/on-secondary-
   container; elevated maps surface-container-low/primary; outlined maps a
   transparent container with outline-variant and on-surface-variant; text maps
-  transparent/on-surface-variant.
+  transparent/primary.
 - Disabled roles and opacities follow each current generated variant token.
   Filled and elevated containers use on-surface at 10%; tonal uses on-surface at
-  12%; all content uses its sourced role at 38%. Outlined border uses outline-
+  12%; all disabled content uses on-surface at 38%. Outlined border uses outline-
   variant at 10%.
 
 ## States
@@ -83,8 +84,11 @@ semantics.
   `sys.state.focus` layer. Native focus itself is not suppressed.
 - Pressed: native `:active` selects the size-aware pressed corner, source pressed
   elevation, and `sys.state.pressed` layer.
-- Selected, checked, indeterminate, dragged, loading, and error are not Button
-  states. They emit no corresponding ARIA or data state.
+- Selected: `toggle={true}` exposes controlled or uncontrolled selection through
+  `aria-pressed` and `data-m3e-selected`. Filled, tonal, elevated, and outlined
+  receive their own selected and unselected container and content roles. The
+  selected outlined variant has a zero-width stroke. Disabled colors take
+  precedence over selected colors.
 
 ## Shape and motion
 
@@ -92,6 +96,8 @@ semantics.
   large.
 - Square resting roles: medium, medium, large, extra-large, and extra-large.
 - Pressed roles: small, small, medium, large, and large.
+- Selected round-role radii are 12/12/16/28/28px. Selected square-role radii are
+  16/20/28/48/68px. Pressing temporarily applies the pressed shape to either.
 - AndroidX explicitly selects `DefaultEffects` for Button pressed shape to
   prevent bounce. The token CSS serializer projects spring damping/stiffness
   into a settlement duration and ten-sample CSS `linear()` curve. It emits the
@@ -108,10 +114,11 @@ semantics.
 - Global: minimum interactive target, 58px visual minimum width, focus ring
   color/width/offset.
 - Per size: visual height, block/inline padding, icon size/spacing, round/square
-  resting shape, pressed shape, and outline width.
+  resting and selected shapes, pressed shape, and outline width.
 - Per filled/tonal/elevated variant: enabled/disabled container and content
   colors, disabled opacities, default and hover shadow.
 - Outlined: enabled/disabled content and outline roles/opacities.
+- Toggle treatments also consume selected and unselected paints for their variant.
 - Text: enabled/disabled content role and disabled opacity.
 - Typography is not duplicated as a Button component token. The internal public
   `Text` component consumes labelLarge for extra-small/small, titleMedium for
@@ -125,7 +132,7 @@ variables.
 
 - Default DOM starts with `<button type="button" class="m3e-button"
   data-m3e-variant="filled" data-m3e-size="small" data-m3e-width="fit"
-  data-m3e-shape="round" data-m3e-disabled="false">`.
+  data-m3e-shape="round" data-m3e-toggle="false" data-m3e-disabled="false">`.
 - Explicit native `submit` and `reset` types, name, value, form owner, disabled,
   ARIA descriptions, IDs, data props, class, style, and handlers are forwarded.
 - The component does not synthesize pointer or key activation and does not call
@@ -146,6 +153,8 @@ variables.
   meaningful nested Icon so its label cannot duplicate the button name.
 - Enter activates once while focused. Space activates once through native
   key-up behavior. Pointer click activates once. Disabled blocks each path.
+- Consumer `onClick` runs first. `preventDefault()` cancels toggle selection.
+  Selection changes preserve the accessible name.
 - Icon-only naming is possible through native ARIA but is not the advertised
   Button recipe; T08 provides the purpose-built `IconButton` contract.
 
@@ -157,7 +166,7 @@ variables.
 - Labels can wrap and visual containers use minimum rather than fixed block
   size, preserving content at text zoom and narrow full-width layouts.
 - Forced colors uses ButtonFace/ButtonText, GrayText for disabled, Highlight for
-  focus, a visible border for every variant, no authored translucent state
+  focus, Highlight/HighlightText for selected toggles, a visible border for every variant, no authored translucent state
   layer, and no shadow.
 - Nested themes scope all component and derived motion custom properties.
 
@@ -185,7 +194,7 @@ variables.
 
 On 2026-07-24 `Button.kt` and its size/variant token files were diffed against
 the reference snapshot `a90df2fc27e026b9ad2ed569f203a260c1041fab` and `androidx-main` HEAD. The reference snapshot
-equals HEAD, so the source is current. The only change from the pinned
+matched HEAD at the time of T44. The only change from the pinned
 `dd849e200f5046c2f2ca904e821fc9d42cbd0256` is the removal of
 `@ExperimentalMaterial3ExpressiveApi` from members this port already ships as
 stable — the Expressive size ladder and the round/square resting and pressed
@@ -194,3 +203,6 @@ shapes — together with internal helper refactors (`contentPaddingFor`,
 changed, and the token files are byte-identical. The pin is retained, because
 re-pinning would rewrite an immutable blob identity for a graduation a web port
 with no experimental-API concept cannot observe.
+
+T78 pins v41.1.19, applies its text and disabled content colors, and adds toggle
+colors, shapes, and activation semantics in ADR 0047.

@@ -35,6 +35,10 @@ describe('SplitButton theme integration', () => {
     expect(tokens?.['extra-large-container-height'].value).toBe('136px')
     expect(tokens?.['filled-container-color'].value).toEqual({ $ref: 'sys.color.primary' })
     expect(tokens?.['outlined-outline-color'].value).toEqual({ $ref: 'sys.color.outlineVariant' })
+    expect(tokens?.['minimum-interactive-target'].value).toEqual({ $ref: 'sys.density.minimumInteractiveTarget' })
+    for (const variant of ['filled', 'elevated', 'outlined']) {
+      expect(tokens?.[`${variant}-disabled-content-color`].value).toEqual({ $ref: 'sys.color.onSurface' })
+    }
   })
 
   it('supports scoped SplitButton token overrides without runtime style injection', () => {

@@ -31,6 +31,17 @@ describe('FabMenu', () => {
     expect(trigger.getAttribute('aria-expanded')).toBe('false')
     expect(trigger.getAttribute('aria-haspopup')).toBe('true')
     expect(trigger.getAttribute('aria-controls')).not.toBeNull()
+    expect(trigger.parentElement?.dataset.m3eSize).toBe('standard')
+    expect(trigger.parentElement?.dataset.m3eColorStyle).toBe('primary')
+  })
+
+  it('keeps the selected size and palette on the menu and renders item labels in TitleMedium', () => {
+    renderMenu({ size: 'large', colorStyle: 'tertiary', defaultExpanded: true })
+    const trigger = screen.getByRole('button', { name: 'Create' })
+    const label = screen.getByRole('button', { name: 'Edit' }).querySelector('.m3e-fab-menu-item__label')
+    expect(trigger.parentElement?.dataset.m3eSize).toBe('large')
+    expect(trigger.parentElement?.dataset.m3eColorStyle).toBe('tertiary')
+    expect(label?.getAttribute('data-m3e-variant')).toBe('titleMedium')
   })
 
   it('toggles expanded state on trigger click', async () => {

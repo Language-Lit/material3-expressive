@@ -91,6 +91,25 @@ describe('Menu theme integration', () => {
     expect(menu.style.getPropertyValue('--m3e-comp-menu-container-max-width')).toBe('320px')
   })
 
+  it('carries Expressive group and vibrant color overrides to the portal', () => {
+    const theme = createTheme({
+      componentTokens: withMenuToken('vibrant-container-color', { $ref: 'sys.color.primaryContainer' }),
+    })
+    const anchorRef = { current: null }
+    render(
+      <Material3Provider theme={theme} colorMode="dark">
+        <button ref={anchorRef}>Actions</button>
+        <Menu anchorRef={anchorRef} groups={[{ items }]} colorStyle="vibrant" open />
+      </Material3Provider>,
+    )
+    const menu = screen.getByRole('menu')
+    expect(menu.getAttribute('data-m3e-grouped')).toBe('true')
+    expect(menu.getAttribute('data-m3e-color-mode')).toBe('dark')
+    expect(menu.style.getPropertyValue('--m3e-comp-menu-vibrant-container-color')).toBe(
+      'var(--m3e-sys-color-primary-container)',
+    )
+  })
+
   it('carries the enclosing scope, not the outermost one, out of nested providers', () => {
     const outerTheme = createTheme({
       componentTokens: withMenuToken('container-max-width', '320px'),

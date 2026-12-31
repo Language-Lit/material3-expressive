@@ -12,6 +12,10 @@ interface LoadingIndicatorComponent {
 const INDETERMINATE_SEGMENT_COUNT = 7
 const INDETERMINATE_SEGMENT_INDEXES = Array.from({ length: INDETERMINATE_SEGMENT_COUNT }, (_, i) => i)
 
+// The paths already bake in the 38/48 active-size ratio. Center a viewBox with
+// that same ratio in the 0..100 coordinate space to preserve the artwork scale.
+const CONTAINED_VIEW_BOX = '10.4167 10.4167 79.1666 79.1666'
+
 function lerp(a: number, b: number, t: number): number {
   return a + (b - a) * t
 }
@@ -30,7 +34,7 @@ function determinatePathAt(progress: number): string {
 }
 
 function LoadingIndicatorRender(
-  { value, max = 1, className, style, ...divProps }: LoadingIndicatorProps,
+  { value, max = 1, variant = 'uncontained', className, style, ...divProps }: LoadingIndicatorProps,
   forwardedRef: ForwardedRef<HTMLDivElement>,
 ) {
   const determinate = value != null
@@ -46,12 +50,17 @@ function LoadingIndicatorRender(
     'aria-valuenow': determinate ? coercedValue : undefined,
     className: className ? `m3e-loading-indicator ${className}` : 'm3e-loading-indicator',
     style: style as CSSProperties,
+    'data-m3e-variant': variant,
     'data-m3e-determinate': determinate,
   }
 
   return (
     <div {...rootProps}>
-      <svg className="m3e-loading-indicator__svg" viewBox="0 0 100 100" aria-hidden="true">
+      <svg
+        className="m3e-loading-indicator__svg"
+        viewBox={variant === 'contained' ? CONTAINED_VIEW_BOX : '0 0 100 100'}
+        aria-hidden="true"
+      >
         {determinate ? (
           <path
             className="m3e-loading-indicator__shape"

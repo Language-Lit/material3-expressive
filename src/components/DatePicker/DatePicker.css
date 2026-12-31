@@ -133,9 +133,15 @@
     padding-inline: var(--m3e-comp-date-picker-calendar-horizontal-padding);
   }
 
-  .m3e-date-picker__navigation > .m3e-button {
+  .m3e-date-picker__navigation > .m3e-date-picker__year-toggle {
+    --m3e-comp-button-text-content-color: var(--m3e-comp-date-picker-navigation-content-color);
+    color: var(--m3e-comp-date-picker-navigation-content-color);
     justify-self: center;
     min-inline-size: 0;
+  }
+
+  .m3e-date-picker__year-toggle[aria-expanded="true"] .m3e-date-picker__year-chevron {
+    rotate: 180deg;
   }
 
   .m3e-date-picker__grid {

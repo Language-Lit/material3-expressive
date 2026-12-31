@@ -206,6 +206,12 @@ export function DatePickerCalendar({
         <Button
           variant="text"
           size="extra-small"
+          className="m3e-date-picker__year-toggle"
+          trailingIcon={(
+            <svg className="m3e-date-picker__year-chevron" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m7 10 5 5 5-5z" fill="currentColor" />
+            </svg>
+          )}
           aria-expanded={yearView}
           aria-controls={`${id}-years`}
           aria-label={`${chooseYearLabel}: ${formatCivilMonth(displayedMonth, locale)}`}

@@ -2,14 +2,14 @@
 
 Task: T22
 Status: conformant
-Reviewed: 2026-07-20
+Reviewed: 2026-12-31 (T78 Batch 3)
 
 ## Primary references
 
 - Material Design loading indicator component guide, accessed 2026-07-20:
   <https://m3.material.io/components/loading-indicator/overview>
-- Pinned current AndroidX `LoadingIndicator.kt`, accessed 2026-07-20:
-  <https://android.googlesource.com/platform/frameworks/support/+/225f50d42bf0adeb2abf4b6109befb5ab6ce4efc/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/LoadingIndicator.kt>
+- Pinned AndroidX `LoadingIndicator.kt`, accessed 2026-12-31:
+  <https://android.googlesource.com/platform/frameworks/support/+/35c039a510f61d107b3d6d3abc110e730960613d/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/LoadingIndicator.kt>
 - Pinned `MaterialShapes.kt` (named shape vertex/rounding data), accessed 2026-07-20:
   <https://android.googlesource.com/platform/frameworks/support/+/225f50d42bf0adeb2abf4b6109befb5ab6ce4efc/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/MaterialShapes.kt>
 - Pinned `graphics/graphics-shapes` module (`RoundedPolygon.kt`, `Cubic.kt`,
@@ -17,13 +17,14 @@ Reviewed: 2026-07-20
   `Point.kt`, `Utils.kt`, `Shapes.kt`, `CornerRounding.kt`), accessed
   2026-07-20:
   <https://android.googlesource.com/platform/frameworks/support/+/225f50d42bf0adeb2abf4b6109befb5ab6ce4efc/graphics/graphics-shapes/src/commonMain/kotlin/androidx/graphics/shapes/>
-- Pinned generated AndroidX `LoadingIndicatorTokens`, accessed 2026-07-20:
-  <https://android.googlesource.com/platform/frameworks/support/+/225f50d42bf0adeb2abf4b6109befb5ab6ce4efc/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/LoadingIndicatorTokens.kt>
+- Pinned generated AndroidX `LoadingIndicatorTokens` v41.1.19, accessed 2026-12-31:
+  <https://android.googlesource.com/platform/frameworks/support/+/35c039a510f61d107b3d6d3abc110e730960613d/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/LoadingIndicatorTokens.kt>
 - WAI-ARIA APG progressbar guidance, accessed 2026-07-20:
   <https://www.w3.org/WAI/ARIA/apg/patterns/meter/>
 
-Supported Material baseline: AndroidX Material 3 branch revision
-`225f50d42bf0adeb2abf4b6109befb5ab6ce4efc`.
+Supported Material color and layout baseline: AndroidX Material 3 revision
+`35c039a510f61d107b3d6d3abc110e730960613d`. The baked polygon geometry
+uses the T22 revision `225f50d42bf0adeb2abf4b6109befb5ab6ce4efc`.
 
 ## Anatomy and content
 
@@ -31,17 +32,19 @@ Supported Material baseline: AndroidX Material 3 branch revision
   (morphs `Circle`→`SoftBurst`); omitting `value` renders indeterminate (a
   continuous, autonomous 7-shape loop). `aria-label`/`aria-labelledby`
   provide the required accessible name.
-- A `48×48` SVG (`ContainerWidth`/`ContainerHeight`) containing either one
-  determinate `<path>` (its `d` recomputed from `value` every render) or
+- An SVG containing either one determinate `<path>` (its `d` recomputed
+  from `value` every render) or
   seven stacked indeterminate `<path>` segments, each owning one shape-pair
   of the loop and its own hard-cut visibility window.
 
 ## Variants, shape, color, and size
 
-- `primary`-tinted shape (`ActiveIndicatorColor`). Only the uncontained
-  `LoadingIndicator` composables are in scope — `ContainedLoadingIndicator`
-  (a colored-container variant) is not, since `SPEC.md` §9 names only
-  `LoadingIndicator`.
+- `uncontained` (default) uses a 48×48 SVG and a `primary`-tinted shape.
+  `contained` uses a circular 48×48 `primaryContainer` background
+  (`ContainedContainerColor`, `ContainerShape`) and centers a 38×38 SVG
+  (`ActiveSize`) with `onPrimaryContainer` fill (`ContainedActiveColor`).
+  The contained viewBox compensates for the scale baked into the shared
+  paths. Both variants expose `data-m3e-variant` and support both progress modes.
 - Determinate morphs between exactly two `RoundedPolygon` shapes (`Circle`,
   rotated 18°, and `SoftBurst`). Indeterminate cycles through seven
   (`SoftBurst`, `Cookie9Sided`, `Pentagon`, `Pill`, `Sunny`, `Cookie4Sided`,
@@ -68,6 +71,9 @@ Supported Material baseline: AndroidX Material 3 branch revision
   (indeterminate).
 - No interactive semantics: the indicator is not focusable and has no
   keyboard model, matching the source.
+- Forced colors show the contained variant on `Canvas` with a `CanvasText`
+  border and active shape. Reduced motion uses the same static indeterminate
+  shape in both variants.
 
 ## Web-specific deviations
 
@@ -123,4 +129,6 @@ against the reference snapshot `a90df2fc27e026b9ad2ed569f203a260c1041fab` and `a
 `LoadingIndicator.kt` differs from the pinned
 `225f50d42bf0adeb2abf4b6109befb5ab6ce4efc` only by five added
 `@material3expressive` KDoc tags — documentation annotations with no code change
-— and `LoadingIndicatorTokens` is byte-identical. The pin is retained.
+— and `LoadingIndicatorTokens` was byte-identical at that review. T78 Batch 3
+repins the component tokens to the v41.1.19 revision above and adds the
+contained treatment described in ADR 0047.

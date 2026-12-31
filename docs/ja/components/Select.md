@@ -22,7 +22,7 @@ import '@language-lit/material3-expressive/styles.css'
 
 - `value`／`defaultValue`／`onValueChange`（いずれも`string`）は、ほかの状態を持つコンポーネントと同じ制御／非制御の形式です。
 - `options: readonly SelectOption[]`は`{ value, label: string, disabled? }`の形式です。`label`はプレーンな文字列です。トリガー上に選択値として表示するためで、ネイティブ`<select>`の`<option>`もテキストであるのと同様です。
-- `label`、`variant`（既定値`"filled"`、または`"outlined"`）、`leadingIcon`、`supportingText`、`error`、`disabled`は、`TextField`と同じprop名と既定値です。
+- `label`、`variant`（既定値`"filled"`、または`"outlined"`）、`appearance`（既定値`"expressive"`、または`"standard"`）、`leadingIcon`、`supportingText`、`error`、`disabled`は、`TextField`と同じprop名と既定値です。
 - `open`／`defaultOpen`／`onOpenChange`でポップアップリストボックスを制御できます。直接監視または操作したい場合に使います。
 - refはトリガーとなる入力を参照します。`className`と`style`はフィールドのルートに適用されます。
 

@@ -71,8 +71,8 @@ must never be projected into stable documentation as support claims.
 | 1 | [App bars](https://m3.material.io/components/app-bars/overview) | Composite | `AppBar` | Partial | Reconcile the overflow-action system (`AppBarRow`/`AppBarColumn`, behavior-owning per the completeness contract) in its own approved task; the search app bar specimen shipped with row 25 as `SearchAppBar` (T47) |
 | 2 | [Badges](https://m3.material.io/components/badges/overview) | Primitive | `Badge`, `BadgeAnchor` | Conformant | Reconcile new upstream variants at the final catalog audit |
 | 3 | [Bottom sheets](https://m3.material.io/components/bottom-sheets/overview) | Composite | `BottomSheet` | Conformant | Reconcile new upstream variants at the final catalog audit; publish the `BottomSheetScaffold` app-shell recipe |
-| 4 | [Button groups](https://m3.material.io/components/button-groups/overview) | Composite | `ButtonGroup` | Conformant | Reconcile new upstream variants at the final catalog audit |
-| 5 | [Buttons](https://m3.material.io/components/buttons/overview) | Primitive | `Button` | Conformant | Reconcile new upstream variants at the final catalog audit |
+| 4 | [Button groups](https://m3.material.io/components/button-groups/overview) | Composite | `ButtonGroup` | Conformant | Standard and connected layouts, with explicitly assigned overflow actions (T78, ADR 0047) |
+| 5 | [Buttons](https://m3.material.io/components/buttons/overview) | Primitive | `Button` | Conformant | Momentary and toggle treatments (T78, ADR 0047) |
 | 6 | [Cards](https://m3.material.io/components/cards/overview) | Primitive | `Card` | Conformant | Reconcile new upstream variants at the final catalog audit |
 | 7 | [Carousel](https://m3.material.io/components/carousel/overview) | Composite | `Carousel` | Conformant | Reconcile new upstream variants at the final catalog audit; publish the `Show all` accessibility recipe |
 | 8 | [Checkbox](https://m3.material.io/components/checkbox/overview) | Primitive | `Checkbox` | Conformant | Reconcile new upstream variants at the final catalog audit |
@@ -80,16 +80,16 @@ must never be projected into stable documentation as support claims.
 | 10 | [Date pickers](https://m3.material.io/components/date-pickers/overview) | Composite | Experimental `DatePicker`, `DateRangePicker`, and `DateTimePicker` (T66) | Planned | Complete the T66 aggregate and real-browser gates, then promote the inventory; reconcile new upstream variants at the final catalog audit |
 | 11 | [Dialogs](https://m3.material.io/components/dialogs/overview) | Composite | `Dialog` | Conformant | Reconcile new upstream variants at the final catalog audit |
 | 12 | [Divider](https://m3.material.io/components/divider/overview) | Primitive | `Divider` | Conformant | Reconcile new upstream variants at the final catalog audit |
-| 13 | [Extended FABs](https://m3.material.io/components/extended-fab/overview) | Primitive | `FloatingActionButton` extended mode | Conformant | Reconcile new upstream variants at the final catalog audit |
+| 13 | [Extended FABs](https://m3.material.io/components/extended-fab/overview) | Primitive | `FloatingActionButton` extended mode | Conformant | Six Expressive color treatments (T78 Batch 3, ADR 0047) |
 | 14 | [FAB menu](https://m3.material.io/components/fab-menu) | Composite | `FabMenu` | Conformant | Reconcile new upstream variants at the final catalog audit |
-| 15 | [Floating action buttons](https://m3.material.io/components/floating-action-button/overview) | Primitive | `FloatingActionButton` | Conformant | Reconcile new upstream variants at the final catalog audit |
+| 15 | [Floating action buttons](https://m3.material.io/components/floating-action-button/overview) | Primitive | `FloatingActionButton` | Conformant | Six Expressive color treatments with matching vibrant toggle selection (T78 Batch 3, ADR 0047) |
 | 16 | [Icon buttons](https://m3.material.io/components/icon-buttons/overview) | Primitive | `IconButton` | Conformant | Reconcile new upstream variants at the final catalog audit |
 | 17 | [Lists](https://m3.material.io/components/lists/overview) | Mixed | `ListItem`, `SegmentedListItem` | Partial | Inventory every documented list composition, including expansion, grouping, headers/dividers, media, links, and trailing controls; expose only behavior-owning APIs and deliver the rest as tested recipes |
-| 18 | [Loading indicator](https://m3.material.io/components/loading-indicator/overview) | Primitive | `LoadingIndicator` | Conformant | Reconcile new upstream variants at the final catalog audit |
+| 18 | [Loading indicator](https://m3.material.io/components/loading-indicator/overview) | Primitive | `LoadingIndicator` | Conformant | Uncontained and contained treatments in both progress modes (T78 Batch 3, ADR 0047) |
 | 19 | [Menus](https://m3.material.io/components/menus/overview) | Composite | `Menu` | Conformant | Reconcile new upstream variants at the final catalog audit |
-| 20 | [Navigation bar](https://m3.material.io/components/navigation-bar/overview) | Composite | `NavigationBar` | Conformant | Reconcile new upstream variants at the final catalog audit |
+| 20 | [Navigation bar](https://m3.material.io/components/navigation-bar/overview) | Composite | `NavigationBar` | Conformant | T78 adds horizontal and adaptive items from `ShortNavigationBar` |
 | 21 | [Navigation drawer](https://m3.material.io/components/navigation-drawer/overview) | Composite | `NavigationDrawer` | Conformant | Reconcile new upstream variants at the final catalog audit |
-| 22 | [Navigation rail](https://m3.material.io/components/navigation-rail/overview) | Composite | `NavigationRail` | Conformant | Reconcile new upstream variants at the final catalog audit |
+| 22 | [Navigation rail](https://m3.material.io/components/navigation-rail/overview) | Composite | `NavigationRail` | Conformant | T78 adds standard and modal wide rails, with an expanded rail option in `NavigationSuite` |
 | 23 | [Progress indicators](https://m3.material.io/components/progress-indicators/overview) | Primitive | `LinearProgress`, `CircularProgress`, `WavyProgress` | Conformant | Reconcile new upstream variants at the final catalog audit |
 | 24 | [Radio button](https://m3.material.io/components/radio-button/overview) | Primitive | `Radio` | Conformant | Reconcile new upstream variants at the final catalog audit |
 | 25 | [Search](https://m3.material.io/components/search/overview) | Composite | `SearchBar`, `SearchAppBar` | Conformant | Reconcile new upstream variants at the final catalog audit |
@@ -101,8 +101,8 @@ must never be projected into stable documentation as support claims.
 | 31 | [Switch](https://m3.material.io/components/switch/overview) | Primitive | `Switch` | Conformant | Reconcile new upstream variants at the final catalog audit |
 | 32 | [Tabs](https://m3.material.io/components/tabs/overview) | Composite | `Tabs` | Conformant | Reconcile new upstream variants at the final catalog audit |
 | 33 | [Text fields](https://m3.material.io/components/text-fields/overview) | Primitive | `TextField`, `TextArea` | Conformant | Reconcile new upstream variants at the final catalog audit |
-| 34 | [Time pickers](https://m3.material.io/components/time-pickers/overview) | Composite | Experimental `TimePicker` and `DateTimePicker` composition (T66) | Planned | Complete the T66 aggregate and real-browser gates, then promote the inventory; reconcile new upstream variants at the final catalog audit |
-| 35 | [Toolbars](https://m3.material.io/components/toolbars/overview) | Mixed | `FloatingToolbar` | Partial | Reconcile the full toolbar family, including docked/floating and expansion/overflow compositions, plus the bottom app bar the current design index files here (`BottomAppBar`/`FlexibleBottomAppBar`, pinned in row 1's `AppBar.kt`; the flexible variant already reads `DockedToolbarTokens` — T46 recorded the disposition) |
+| 34 | [Time pickers](https://m3.material.io/components/time-pickers/overview) | Composite | Experimental `TimePicker` with dial, input, and scroll selection, plus the `DateTimePicker` composition (T66, T78) | Planned | Complete the picker-family promotion gates |
+| 35 | [Toolbars](https://m3.material.io/components/toolbars/overview) | Mixed | `FloatingToolbar` with floating and docked layouts, FAB pairing, and scroll exit (T24, T78) | Partial | Reconcile overflow compositions and the bottom app bars the current design index files here (`BottomAppBar`/`FlexibleBottomAppBar`, disposition recorded in T46) |
 | 36 | [Tooltips](https://m3.material.io/components/tooltips/overview) | Composite | `Tooltip` | Conformant | Reconcile new upstream variants at the final catalog audit |
 
 Snapshot accounting: 30 Conformant + 3 Partial + 3 Planned = 36 families;

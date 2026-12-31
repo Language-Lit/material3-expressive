@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import { cleanup, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createElement, createRef, type ComponentType } from 'react'
 import { afterEach, vi } from 'vitest'
@@ -10,6 +10,12 @@ afterEach(() => {
   cleanup()
   vi.restoreAllMocks()
 })
+
+function mockTrack(root: Element) {
+  const track = root.querySelector('.m3e-switch__track')
+  if (!track) throw new Error('Expected switch track')
+  vi.spyOn(track, 'getBoundingClientRect').mockReturnValue(DOMRect.fromRect({ width: 52, height: 32 }))
+}
 
 describe('Switch', () => {
   it('renders one native checkbox input exposed as a switch with unchecked defaults', () => {
@@ -25,6 +31,68 @@ describe('Switch', () => {
     expect(root?.getAttribute('data-m3e-disabled')).toBe('false')
     expect(root?.getAttribute('data-m3e-has-thumb-icon')).toBe('false')
     expect(root?.querySelector('.m3e-switch__thumb')).not.toBeNull()
+  })
+
+  it.each([['ltr', 1], ['rtl', -1]] as const)(
+    'drags across the midpoint and emits one native change in %s',
+    (dir, direction) => {
+      const onCheckedChange = vi.fn()
+      const onChange = vi.fn()
+      render(<Switch dir={dir} onChange={onChange} onCheckedChange={onCheckedChange} />)
+      const input = screen.getByRole<HTMLInputElement>('switch')
+      const root = input.parentElement!
+      mockTrack(root)
+      const pointer = { pointerId: 1, pointerType: 'mouse', button: 0 }
+
+      fireEvent.pointerDown(input, { ...pointer, clientX: 25 })
+      fireEvent.pointerMove(input, { ...pointer, clientX: 25 + 2 * direction })
+      expect(root.hasAttribute('data-m3e-dragging')).toBe(false)
+      fireEvent.pointerMove(input, { ...pointer, clientX: 25 + 15 * direction })
+      expect(root.getAttribute('data-m3e-dragging')).toBe('true')
+      expect(root.style.getPropertyValue('--m3e-switch-drag-progress')).toBe('0.75')
+      expect(input.checked).toBe(false)
+      fireEvent.pointerUp(input, { ...pointer, clientX: 25 + 15 * direction })
+      fireEvent.click(input, { detail: 1 })
+
+      expect(input.checked).toBe(true)
+      expect(onChange).toHaveBeenCalledTimes(1)
+      expect(onCheckedChange.mock.calls).toEqual([[true]])
+      expect(root.hasAttribute('data-m3e-dragging')).toBe(false)
+      expect(root.style.getPropertyValue('--m3e-switch-drag-progress')).toBe('')
+
+      fireEvent.pointerDown(input, { ...pointer, clientX: 25 })
+      fireEvent.pointerUp(input, { ...pointer, clientX: 25 })
+      fireEvent.click(input, { detail: 1 })
+      expect(input.checked).toBe(false)
+      expect(onCheckedChange.mock.calls).toEqual([[true], [false]])
+    },
+  )
+
+  it('ignores a disabled drag and preserves the starting state on a short or canceled drag', () => {
+    const onCheckedChange = vi.fn()
+    const view = render(<Switch disabled defaultChecked onCheckedChange={onCheckedChange} />)
+    const input = screen.getByRole<HTMLInputElement>('switch')
+    const root = input.parentElement!
+    mockTrack(root)
+    const pointer = { pointerId: 1, pointerType: 'touch', button: 0 }
+    fireEvent.pointerDown(input, { ...pointer, clientX: 35 })
+    fireEvent.pointerMove(input, { ...pointer, clientX: 15 })
+    expect(root.hasAttribute('data-m3e-dragging')).toBe(false)
+    fireEvent.pointerUp(input, { ...pointer, clientX: 15 })
+    expect(input.checked).toBe(true)
+
+    view.rerender(<Switch defaultChecked onCheckedChange={onCheckedChange} />)
+    fireEvent.pointerDown(input, { ...pointer, clientX: 35 })
+    fireEvent.pointerMove(input, { ...pointer, clientX: 29 })
+    fireEvent.pointerUp(input, { ...pointer, clientX: 29 })
+    fireEvent.click(input, { detail: 1 })
+    expect(input.checked).toBe(true)
+    fireEvent.pointerDown(input, { ...pointer, clientX: 35 })
+    fireEvent.pointerMove(input, { ...pointer, clientX: 15 })
+    fireEvent.pointerCancel(input, pointer)
+    expect(input.checked).toBe(true)
+    expect(onCheckedChange).not.toHaveBeenCalled()
+    expect(root.hasAttribute('data-m3e-dragging')).toBe(false)
   })
 
   it('sends className and style to the root while the ref and native props stay on the input', () => {

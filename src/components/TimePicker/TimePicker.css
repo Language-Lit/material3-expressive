@@ -151,7 +151,7 @@
     inline-size: var(--m3e-comp-time-picker-time-selector-width);
   }
 
-  .m3e-time-picker__time-selector[aria-pressed="true"] {
+  .m3e-time-picker__time-selector[aria-checked="true"] {
     --m3e-comp-button-tonal-container-color: var(--m3e-comp-time-picker-time-selector-selected-color);
     --m3e-comp-button-tonal-content-color: var(--m3e-comp-time-picker-time-selector-selected-label-color);
   }
@@ -382,6 +382,78 @@
     border-inline-start: 0;
   }
 
+  .m3e-time-picker__scroll-mode {
+    align-items: center;
+    display: flex;
+    gap: var(--m3e-comp-time-picker-period-gap);
+    max-inline-size: 100%;
+  }
+
+  .m3e-time-picker__scroll-field {
+    display: grid;
+    flex: 1 1 var(--m3e-comp-time-picker-time-field-width);
+    gap: var(--m3e-comp-time-picker-support-label-offset);
+    inline-size: var(--m3e-comp-time-picker-time-field-width);
+    min-inline-size: 0;
+    text-align: center;
+  }
+
+  .m3e-time-picker__scroll-mode > .m3e-time-picker__period {
+    block-size: calc(
+      2 * (var(--m3e-comp-time-picker-minimum-interactive-target) +
+      var(--m3e-comp-time-picker-period-outline-width))
+    );
+  }
+
+  .m3e-time-picker__scroll-column {
+    --m3e-time-picker-scroll-target-height: max(
+      var(--m3e-comp-time-picker-scroll-item-height),
+      var(--m3e-comp-time-picker-minimum-interactive-target)
+    );
+
+    background-color: var(--m3e-comp-time-picker-time-field-color);
+    border-radius: var(--m3e-comp-time-picker-scroll-container-shape);
+    block-size: var(--m3e-comp-time-picker-scroll-container-height);
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: max(0px, calc(
+      var(--m3e-comp-time-picker-scroll-item-gap) +
+      var(--m3e-comp-time-picker-scroll-item-height) - var(--m3e-time-picker-scroll-target-height)
+    ));
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    padding-block: max(0px, calc(
+      (var(--m3e-comp-time-picker-scroll-container-height) - var(--m3e-time-picker-scroll-target-height)) / 2
+    ));
+    padding-inline: calc(
+      var(--m3e-comp-time-picker-focus-ring-width) + var(--m3e-comp-time-picker-focus-ring-offset)
+    );
+    scroll-snap-type: y mandatory;
+    scrollbar-width: none;
+  }
+
+  .m3e-time-picker__scroll-column[aria-disabled="true"] {
+    overflow-y: hidden;
+  }
+
+  .m3e-time-picker__scroll-option {
+    --m3e-comp-button-small-container-height: var(--m3e-comp-time-picker-scroll-item-height);
+    --m3e-comp-button-small-padding-inline: 0;
+    --m3e-comp-button-tonal-container-color: transparent;
+    --m3e-comp-button-tonal-content-color: var(--m3e-comp-time-picker-time-selector-label-color);
+
+    block-size: var(--m3e-time-picker-scroll-target-height);
+    flex: none;
+    min-inline-size: 0;
+    scroll-snap-align: center;
+  }
+
+  .m3e-time-picker__scroll-option[aria-checked="true"] {
+    --m3e-comp-button-tonal-container-color: var(--m3e-comp-time-picker-scroll-selected-container-color);
+    --m3e-comp-button-tonal-content-color: var(--m3e-comp-time-picker-scroll-selected-label-color);
+  }
+
   .m3e-time-picker__panel-footer {
     align-items: center;
     color: var(--m3e-comp-time-picker-error-color);
@@ -416,12 +488,15 @@
       background: Highlight;
     }
 
-    .m3e-time-picker__dial-option[aria-checked="true"] {
+    .m3e-time-picker__time-selector[aria-checked="true"],
+    .m3e-time-picker__dial-option[aria-checked="true"],
+    .m3e-time-picker__scroll-option[aria-checked="true"] {
       --m3e-comp-button-tonal-container-color: Highlight;
       --m3e-comp-button-tonal-content-color: HighlightText;
     }
 
-    .m3e-time-picker__dial-option:disabled {
+    .m3e-time-picker__dial-option:disabled,
+    .m3e-time-picker__scroll-option:disabled {
       --m3e-comp-button-tonal-content-color: GrayText;
     }
   }

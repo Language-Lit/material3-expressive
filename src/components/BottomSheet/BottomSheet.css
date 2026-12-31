@@ -53,6 +53,7 @@
      * resting default rather than a registered `--m3e-comp-*` token.
      */
     --m3e-bottom-sheet-drag-offset: 0px;
+    --m3e-bottom-sheet-partial-height: 50%;
 
     background-color: var(--m3e-comp-bottom-sheet-container-color);
     /*
@@ -94,16 +95,12 @@
     transition: none;
   }
 
-  /*
-   * The source anchors a modal sheet's partially expanded state at
-   * `fullHeight - min(fullHeight / 2, sheetHeight)` — that is, it reveals the
-   * lesser of half the container and the sheet's own content height. A
-   * `max-block-size` of 50% expresses exactly that minimum, because a shorter
-   * sheet keeps its content height.
-   */
+  /* Before measurement, cap the partially expanded sheet at half the dialog. */
   .m3e-bottom-sheet[data-m3e-variant="modal"][data-m3e-state="partiallyExpanded"]
     .m3e-bottom-sheet__container {
     max-block-size: 50%;
+    max-block-size: var(--m3e-bottom-sheet-partial-height);
+    overflow: clip;
   }
 
   .m3e-bottom-sheet[data-m3e-variant="modal"][data-m3e-state="expanded"]
@@ -175,6 +172,10 @@
     flex: 1 1 auto;
     min-block-size: 0;
     overflow-y: auto;
+  }
+
+  .m3e-bottom-sheet[data-m3e-variant="modal"] .m3e-bottom-sheet__content-body {
+    display: flow-root;
   }
 
   /*

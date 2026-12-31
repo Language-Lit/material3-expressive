@@ -11,27 +11,100 @@
      see ADR 0023 for why a real reflow isn't practical in pure CSS here
      (there is no free space for flex-grow to redistribute against in a
      content-sized row). */
-  .m3e-button-group > * {
+  .m3e-button-group[data-m3e-variant="standard"] > * {
     transform: scale(1);
     transform-origin: center;
     transition: transform var(--m3e-sys-motion-expressive-fast-spatial-duration)
       var(--m3e-sys-motion-expressive-fast-spatial-easing);
   }
 
-  .m3e-button-group > *:active {
+  .m3e-button-group[data-m3e-variant="standard"] > *:active {
     transform: scale(var(--m3e-comp-button-group-pressed-scale));
   }
 
-  .m3e-button-group > *:has(+ *:active) {
+  .m3e-button-group[data-m3e-variant="standard"] > *:has(+ *:active) {
     transform: scale(var(--m3e-comp-button-group-neighbor-scale));
   }
 
-  .m3e-button-group > *:active + * {
+  .m3e-button-group[data-m3e-variant="standard"] > *:active + * {
     transform: scale(var(--m3e-comp-button-group-neighbor-scale));
+  }
+
+  .m3e-button-group[data-m3e-variant="connected"] {
+    gap: var(--m3e-comp-button-group-connected-between-space);
+  }
+
+  .m3e-button-group[data-m3e-size="extra-small"] {
+    --m3e-button-group-inner-corner: var(--m3e-comp-button-group-connected-extra-small-inner-corner);
+    --m3e-button-group-pressed-inner-corner: var(--m3e-comp-button-group-connected-extra-small-pressed-inner-corner);
+  }
+
+  .m3e-button-group[data-m3e-size="small"] {
+    --m3e-button-group-inner-corner: var(--m3e-comp-button-group-connected-small-inner-corner);
+    --m3e-button-group-pressed-inner-corner: var(--m3e-comp-button-group-connected-small-pressed-inner-corner);
+  }
+
+  .m3e-button-group[data-m3e-size="medium"] {
+    --m3e-button-group-inner-corner: var(--m3e-comp-button-group-connected-medium-inner-corner);
+    --m3e-button-group-pressed-inner-corner: var(--m3e-comp-button-group-connected-medium-pressed-inner-corner);
+  }
+
+  .m3e-button-group[data-m3e-size="large"] {
+    --m3e-button-group-inner-corner: var(--m3e-comp-button-group-connected-large-inner-corner);
+    --m3e-button-group-pressed-inner-corner: var(--m3e-comp-button-group-connected-large-pressed-inner-corner);
+  }
+
+  .m3e-button-group[data-m3e-size="extra-large"] {
+    --m3e-button-group-inner-corner: var(--m3e-comp-button-group-connected-extra-large-inner-corner);
+    --m3e-button-group-pressed-inner-corner: var(--m3e-comp-button-group-connected-extra-large-pressed-inner-corner);
+  }
+
+  .m3e-button-group[data-m3e-variant="connected"] > .m3e-button {
+    --m3e-button-group-half-height: calc(var(--m3e-button-container-height) / 2);
+  }
+
+  .m3e-button-group[data-m3e-variant="connected"] > .m3e-icon-button {
+    --m3e-button-group-half-height: calc(var(--m3e-icon-button-container-height) / 2);
+  }
+
+  .m3e-button-group[data-m3e-variant="connected"] > button:is(.m3e-button, .m3e-icon-button) {
+    --m3e-button-group-current-inner-corner: var(--m3e-button-group-inner-corner);
+    /* Clamp the pill to a usable radius so CSS does not scale down the adjacent inner corner. */
+    --m3e-button-group-outer-corner: min(var(--m3e-comp-button-group-connected-outer-corner), var(--m3e-button-group-half-height));
+  }
+
+  .m3e-button-group[data-m3e-variant="connected"] > button:is(.m3e-button, .m3e-icon-button):active:not(:disabled) {
+    --m3e-button-group-current-inner-corner: var(--m3e-button-group-pressed-inner-corner);
+  }
+
+  .m3e-button-group[data-m3e-variant="connected"] > button:is(.m3e-button, .m3e-icon-button)
+    > :is(.m3e-button__container, .m3e-icon-button__container) {
+    border-start-start-radius: var(--m3e-button-group-current-inner-corner);
+    border-end-start-radius: var(--m3e-button-group-current-inner-corner);
+    border-start-end-radius: var(--m3e-button-group-current-inner-corner);
+    border-end-end-radius: var(--m3e-button-group-current-inner-corner);
+  }
+
+  .m3e-button-group[data-m3e-variant="connected"] > button:is(.m3e-button, .m3e-icon-button):first-child
+    > :is(.m3e-button__container, .m3e-icon-button__container) {
+    border-start-start-radius: var(--m3e-button-group-outer-corner);
+    border-end-start-radius: var(--m3e-button-group-outer-corner);
+  }
+
+  .m3e-button-group[data-m3e-variant="connected"] > button:is(.m3e-button, .m3e-icon-button):last-child
+    > :is(.m3e-button__container, .m3e-icon-button__container) {
+    border-start-end-radius: var(--m3e-button-group-outer-corner);
+    border-end-end-radius: var(--m3e-button-group-outer-corner);
+  }
+
+  .m3e-button-group[data-m3e-variant="connected"]
+    > button:is(.m3e-button, .m3e-icon-button):is([data-m3e-selected="true"], [aria-pressed="true"]):where(:not(:active:not(:disabled)))
+    > :is(.m3e-button__container, .m3e-icon-button__container) {
+    border-radius: min(var(--m3e-comp-button-group-connected-selected-corner), var(--m3e-button-group-half-height));
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .m3e-button-group > * {
+    .m3e-button-group[data-m3e-variant="standard"] > * {
       transition: none;
     }
   }

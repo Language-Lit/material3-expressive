@@ -65,6 +65,7 @@ function SelectRender(
     onValueChange,
     label,
     variant = 'filled',
+    appearance = 'expressive',
     leadingIcon,
     supportingText,
     error = false,
@@ -230,6 +231,7 @@ function SelectRender(
         className={mergedClassName}
         style={style as CSSProperties}
         variant={variant}
+        appearance={appearance}
         label={label}
         leadingIcon={leadingIcon}
         trailingIcon={<SelectChevron />}

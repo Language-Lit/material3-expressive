@@ -23,6 +23,11 @@ describe('DatePicker stylesheet contract', () => {
     expect(css).not.toContain('.m3e-button__')
   })
 
+  it('routes the year toggle label and chevron through the navigation content role', () => {
+    expect(css).toMatch(/\.m3e-date-picker__year-toggle\s*\{[^}]*--m3e-comp-button-text-content-color: var\(--m3e-comp-date-picker-navigation-content-color\)/)
+    expect(defaultDatePickerTokens.tokens['navigation-content-color'].value).toEqual({ $ref: 'sys.color.onSurfaceVariant' })
+  })
+
   it('preserves sourced geometry and a non-overlapping narrow-viewport fallback', () => {
     expect(defaultDatePickerTokens.tokens['calendar-horizontal-padding'].value).toBe('12px')
     expect(defaultDatePickerTokens.tokens['navigation-height'].value).toBe('56px')

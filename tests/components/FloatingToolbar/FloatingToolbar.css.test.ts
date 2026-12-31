@@ -29,6 +29,15 @@ describe('FloatingToolbar stylesheet contract', () => {
     expect(css).toContain('flex-direction: column')
   })
 
+  it('uses the docked geometry and FAB pairing tokens and keeps the scroll hide focus-safe', () => {
+    for (const token of ['docked-container-height', 'docked-container-shape', 'docked-padding-inline', 'fab-gap', 'with-fab-elevation']) {
+      expect(css).toContain(`var(--m3e-comp-floating-toolbar-${token})`)
+    }
+    expect(css).toContain('[data-m3e-layout="docked"]')
+    expect(css).toContain('[data-m3e-scroll-hidden="true"]:not(:focus-within)')
+    expect(css).toContain('translate: 0 100%')
+  })
+
   it('becomes immediate under reduced motion', () => {
     expect(css).toContain('@media (prefers-reduced-motion: reduce)')
     expect(css).toContain('transition: none')

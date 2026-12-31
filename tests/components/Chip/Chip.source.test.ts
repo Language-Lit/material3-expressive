@@ -164,7 +164,10 @@ const sourceTokenLedger = {
     declarations: split(`
       AvatarShape AvatarSize ContainerElevation DisabledLabelTextColor
       DisabledLeadingIconColor DisabledTrailingIconColor DraggedContainerElevation
-      FocusedIndicatorColor Height LabelText LeadingIconSize PressedShape
+      FilterPaddingLeading FilterPaddingTrailing FocusedIndicatorColor GapHorizontal
+      Height InputPaddingLeading InputPaddingTrailing LabelText LeadingIconSize
+      PaddingBottom PaddingLeadingWithAvatar PaddingLeadingWithLeadingIcon
+      PaddingTop PaddingTrailing PressedShape PressedShapeMotion
       SelectedContainerColor SelectedDisabledContainerColor
       SelectedDisabledContainerOpacity SelectedLabelTextColor
       SelectedLeadingIconColor SelectedOutlineWidth SelectedShape
@@ -184,7 +187,7 @@ const expectedUnreadCounts = {
   FilterChip: 29,
   InputChip: 27,
   SuggestionChip: 11,
-  Chips: 25,
+  Chips: 36,
 } as const
 
 const sourceSurfaceLedger = [
@@ -321,7 +324,7 @@ describe('Chip pinned-source completeness ledger', () => {
     expect(componentSource).toContain("requestedKind === 'input'")
     expect(componentSource).toContain("requestedKind === 'suggestion'")
     expect(componentSource).toContain("requestedVariant === 'elevated'")
-    expect(componentSource).toContain("requestedShape = 'standard'")
+    expect(componentSource).toContain("requestedShape ?? 'expressive'")
     expect(componentSource).toContain('useControllableState')
     expect(componentSource).toContain('useRetainedSlot')
   })
@@ -347,9 +350,9 @@ describe('Chip pinned-source completeness ledger', () => {
     expect(registration?.task).toBe('T38')
     expect(registration?.source).toEqual({
       id: 'androidx-material3-chip',
-      url: 'https://android.googlesource.com/platform/frameworks/support/+/a90df2fc27e026b9ad2ed569f203a260c1041fab/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/Chip.kt',
-      revision: 'a90df2fc27e026b9ad2ed569f203a260c1041fab',
-      accessed: '2026-07-24',
+      url: 'https://android.googlesource.com/platform/frameworks/support/+/35c039a510f61d107b3d6d3abc110e730960613d/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/Chip.kt',
+      revision: '35c039a510f61d107b3d6d3abc110e730960613d',
+      accessed: '2026-12-31',
     })
     expect(registration?.tokens).not.toHaveProperty('assist-hover-label-color')
     expect(registration?.tokens).not.toHaveProperty('filter-selected-hover-label-color')
@@ -379,8 +382,11 @@ describe('Chip pinned-source completeness ledger', () => {
       '--m3e-comp-chip-compact-horizontal-spacing',
       '--m3e-comp-chip-input-padding-start',
       '--m3e-comp-chip-expressive-unselected-shape',
+      '--m3e-comp-chip-expressive-avatar-unselected-shape',
       '--m3e-comp-chip-expressive-selected-shape',
       '--m3e-comp-chip-expressive-pressed-shape',
+      '--m3e-comp-chip-expressive-disabled-unselected-outline-opacity',
+      '--m3e-comp-chip-input-expressive-selected-leading-icon-color',
       '[data-m3e-selected="true"]',
       '[data-m3e-dragged="true"]',
       '[data-m3e-visible="false"]',

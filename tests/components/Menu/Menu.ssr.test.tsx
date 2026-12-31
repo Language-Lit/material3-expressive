@@ -9,14 +9,20 @@ import type { MenuItem } from '../../../src/components/Menu'
 
 const items: MenuItem[] = [{ value: 'copy', label: 'Copy' }]
 
-function Anchored({ open }: { readonly open: boolean }) {
+function Anchored({ open, grouped }: { readonly open: boolean; readonly grouped?: boolean }) {
   const anchorRef = useRef<HTMLButtonElement>(null)
   return (
     <>
       <button type="button" ref={anchorRef}>
         Actions
       </button>
-      <Menu anchorRef={anchorRef} items={items} open={open} onOpenChange={() => undefined} />
+      <Menu
+        {...(grouped ? { groups: [{ label: 'Editing', items }] } : { items })}
+        anchorRef={anchorRef}
+        open={open}
+        colorStyle={grouped ? 'vibrant' : undefined}
+        onOpenChange={() => undefined}
+      />
     </>
   )
 }
@@ -32,8 +38,8 @@ describe('Menu server rendering', () => {
     expect(renderToString(<Anchored open={false} />)).not.toContain('role="menu"')
   })
 
-  it('hydrates without changing markup or injecting styles, then mounts the popover on the client', async () => {
-    const tree = <Anchored open />
+  it.each([false, true])('hydrates and mounts the popover on the client (grouped: %s)', async (grouped) => {
+    const tree = <Anchored open grouped={grouped} />
     const container = document.createElement('div')
     container.innerHTML = renderToString(tree)
     document.body.append(container)
@@ -49,7 +55,14 @@ describe('Menu server rendering', () => {
     expect(container.innerHTML).toBe(serverHtml)
     expect(document.querySelector('style')).toBeNull()
     // The post-hydration client effect performs the first mount imperatively.
-    expect(document.querySelector('[role="menu"]')).not.toBeNull()
+    const menu = document.querySelector('[role="menu"]')
+    expect(menu).not.toBeNull()
+    if (grouped) {
+      expect(menu?.getAttribute('data-m3e-color-style')).toBe('vibrant')
+      const group = menu?.querySelector('[role="group"]')
+      const label = document.getElementById(group?.getAttribute('aria-labelledby') ?? '')
+      expect(label?.textContent).toBe('Editing')
+    }
 
     await act(async () => root.unmount())
     container.remove()

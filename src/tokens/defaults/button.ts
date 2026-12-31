@@ -9,9 +9,9 @@ export const defaultButtonTokens = {
   task: 'T07',
   source: {
     id: 'androidx-material3-button',
-    url: 'https://android.googlesource.com/platform/frameworks/support/+/dd849e200f5046c2f2ca904e821fc9d42cbd0256/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/Button.kt',
-    revision: 'dd849e200f5046c2f2ca904e821fc9d42cbd0256',
-    accessed: '2026-07-19',
+    url: 'https://android.googlesource.com/platform/frameworks/support/+/35c039a510f61d107b3d6d3abc110e730960613d/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/Button.kt',
+    revision: '35c039a510f61d107b3d6d3abc110e730960613d',
+    accessed: '2026-12-31',
   },
   tokens: {
     'minimum-interactive-target': {
@@ -37,6 +37,11 @@ export const defaultButtonTokens = {
       kind: 'shape',
       value: { $ref: 'sys.shape.corners.cornerSmall' },
     },
+    'extra-small-selected-container-shape-round': {
+      kind: 'shape',
+      value: { $ref: 'sys.shape.corners.cornerMedium' },
+    },
+    'extra-small-selected-container-shape-square': { kind: 'shape', value: '16px' },
     'extra-small-outline-width': { kind: 'dimension', value: '1px' },
 
     'small-container-height': { kind: 'dimension', value: '40px' },
@@ -53,6 +58,11 @@ export const defaultButtonTokens = {
       kind: 'shape',
       value: { $ref: 'sys.shape.corners.cornerSmall' },
     },
+    'small-selected-container-shape-round': {
+      kind: 'shape',
+      value: { $ref: 'sys.shape.corners.cornerMedium' },
+    },
+    'small-selected-container-shape-square': { kind: 'shape', value: '20px' },
     'small-outline-width': { kind: 'dimension', value: '1px' },
 
     'medium-container-height': { kind: 'dimension', value: '56px' },
@@ -69,6 +79,11 @@ export const defaultButtonTokens = {
       kind: 'shape',
       value: { $ref: 'sys.shape.corners.cornerMedium' },
     },
+    'medium-selected-container-shape-round': {
+      kind: 'shape',
+      value: { $ref: 'sys.shape.corners.cornerLarge' },
+    },
+    'medium-selected-container-shape-square': { kind: 'shape', value: '28px' },
     'medium-outline-width': { kind: 'dimension', value: '1px' },
 
     'large-container-height': { kind: 'dimension', value: '96px' },
@@ -85,6 +100,11 @@ export const defaultButtonTokens = {
       kind: 'shape',
       value: { $ref: 'sys.shape.corners.cornerLarge' },
     },
+    'large-selected-container-shape-round': {
+      kind: 'shape',
+      value: { $ref: 'sys.shape.corners.cornerExtraLarge' },
+    },
+    'large-selected-container-shape-square': { kind: 'shape', value: '48px' },
     'large-outline-width': { kind: 'dimension', value: '2px' },
 
     'extra-large-container-height': { kind: 'dimension', value: '136px' },
@@ -101,6 +121,11 @@ export const defaultButtonTokens = {
       kind: 'shape',
       value: { $ref: 'sys.shape.corners.cornerLarge' },
     },
+    'extra-large-selected-container-shape-round': {
+      kind: 'shape',
+      value: { $ref: 'sys.shape.corners.cornerExtraLarge' },
+    },
+    'extra-large-selected-container-shape-square': { kind: 'shape', value: '68px' },
     'extra-large-outline-width': { kind: 'dimension', value: '3px' },
 
     'filled-container-color': { kind: 'color', value: { $ref: 'sys.color.primary' } },
@@ -109,9 +134,25 @@ export const defaultButtonTokens = {
       kind: 'color',
       value: { $ref: 'sys.color.onSurface' },
     },
-    'filled-disabled-content-color': {
+    'filled-unselected-container-color': {
+      kind: 'color',
+      value: { $ref: 'sys.color.surfaceContainer' },
+    },
+    'filled-unselected-content-color': {
       kind: 'color',
       value: { $ref: 'sys.color.onSurfaceVariant' },
+    },
+    'filled-selected-container-color': {
+      kind: 'color',
+      value: { $ref: 'sys.color.primary' },
+    },
+    'filled-selected-content-color': {
+      kind: 'color',
+      value: { $ref: 'sys.color.onPrimary' },
+    },
+    'filled-disabled-content-color': {
+      kind: 'color',
+      value: { $ref: 'sys.color.onSurface' },
     },
     'filled-disabled-container-opacity': { kind: 'opacity', value: 0.1 },
     'filled-disabled-content-opacity': { kind: 'opacity', value: 0.38 },
@@ -135,6 +176,22 @@ export const defaultButtonTokens = {
     'tonal-disabled-container-color': {
       kind: 'color',
       value: { $ref: 'sys.color.onSurface' },
+    },
+    'tonal-unselected-container-color': {
+      kind: 'color',
+      value: { $ref: 'sys.color.secondaryContainer' },
+    },
+    'tonal-unselected-content-color': {
+      kind: 'color',
+      value: { $ref: 'sys.color.onSecondaryContainer' },
+    },
+    'tonal-selected-container-color': {
+      kind: 'color',
+      value: { $ref: 'sys.color.secondary' },
+    },
+    'tonal-selected-content-color': {
+      kind: 'color',
+      value: { $ref: 'sys.color.onSecondary' },
     },
     'tonal-disabled-content-color': {
       kind: 'color',
@@ -160,9 +217,25 @@ export const defaultButtonTokens = {
       kind: 'color',
       value: { $ref: 'sys.color.onSurface' },
     },
+    'elevated-unselected-container-color': {
+      kind: 'color',
+      value: { $ref: 'sys.color.surfaceContainerLow' },
+    },
+    'elevated-unselected-content-color': {
+      kind: 'color',
+      value: { $ref: 'sys.color.primary' },
+    },
+    'elevated-selected-container-color': {
+      kind: 'color',
+      value: { $ref: 'sys.color.primary' },
+    },
+    'elevated-selected-content-color': {
+      kind: 'color',
+      value: { $ref: 'sys.color.onPrimary' },
+    },
     'elevated-disabled-content-color': {
       kind: 'color',
-      value: { $ref: 'sys.color.onSurfaceVariant' },
+      value: { $ref: 'sys.color.onSurface' },
     },
     'elevated-disabled-container-opacity': { kind: 'opacity', value: 0.1 },
     'elevated-disabled-content-opacity': { kind: 'opacity', value: 0.38 },
@@ -183,9 +256,28 @@ export const defaultButtonTokens = {
       kind: 'color',
       value: { $ref: 'sys.color.outlineVariant' },
     },
-    'outlined-disabled-content-color': {
+    // Transparent paints are CSS keywords. Color tokens carry opaque hex values or role references.
+    'outlined-unselected-container-color': { kind: 'string', value: 'transparent' },
+    'outlined-unselected-content-color': {
       kind: 'color',
       value: { $ref: 'sys.color.onSurfaceVariant' },
+    },
+    'outlined-selected-container-color': {
+      kind: 'color',
+      value: { $ref: 'sys.color.inverseSurface' },
+    },
+    'outlined-selected-content-color': {
+      kind: 'color',
+      value: { $ref: 'sys.color.inverseOnSurface' },
+    },
+    'outlined-unselected-outline-color': {
+      kind: 'color',
+      value: { $ref: 'sys.color.outlineVariant' },
+    },
+    'outlined-selected-outline-color': { kind: 'string', value: 'transparent' },
+    'outlined-disabled-content-color': {
+      kind: 'color',
+      value: { $ref: 'sys.color.onSurface' },
     },
     'outlined-disabled-outline-color': {
       kind: 'color',
@@ -196,11 +288,11 @@ export const defaultButtonTokens = {
 
     'text-content-color': {
       kind: 'color',
-      value: { $ref: 'sys.color.onSurfaceVariant' },
+      value: { $ref: 'sys.color.primary' },
     },
     'text-disabled-content-color': {
       kind: 'color',
-      value: { $ref: 'sys.color.onSurfaceVariant' },
+      value: { $ref: 'sys.color.onSurface' },
     },
     'text-disabled-content-opacity': { kind: 'opacity', value: 0.38 },
   },

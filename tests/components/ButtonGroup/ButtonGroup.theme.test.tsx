@@ -80,4 +80,23 @@ describe('ButtonGroup theme integration', () => {
       screen.getByTestId('inner').style.getPropertyValue('--m3e-comp-button-group-pressed-scale'),
     ).toBe('1.02')
   })
+
+  it('allows a theme to customize connected corners and reaches a portaled overflow menu', () => {
+    const theme = createTheme({
+      componentTokens: withButtonGroupToken('connected-large-inner-corner', '18px'),
+    })
+    render(
+      <Material3Provider data-testid="provider" theme={theme} colorMode="dark">
+        <ButtonGroup variant="connected" size="large" defaultOverflowExpanded overflowItems={[{ value: 'copy', label: 'Copy' }]}>
+          {null}
+        </ButtonGroup>
+      </Material3Provider>,
+    )
+    const provider = screen.getByTestId('provider')
+    const menu = screen.getByRole('menu')
+    expect(provider.style.getPropertyValue('--m3e-comp-button-group-connected-large-inner-corner')).toBe('18px')
+    expect(provider.contains(menu)).toBe(false)
+    expect(menu.dataset.m3eColorMode).toBe('dark')
+    expect(menu.style.getPropertyValue('--m3e-comp-button-group-connected-large-inner-corner')).toBe('18px')
+  })
 })

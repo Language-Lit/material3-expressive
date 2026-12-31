@@ -1,2 +1,2 @@
 export { NavigationSuite } from './NavigationSuite'
-export type { NavigationItem, NavigationSuiteProps } from './NavigationSuite.types'
+export type { NavigationItem, NavigationSuiteExpandedNavigation, NavigationSuiteProps } from './NavigationSuite.types'

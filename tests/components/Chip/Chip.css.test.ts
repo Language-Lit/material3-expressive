@@ -64,8 +64,14 @@ describe('Chip stylesheet contract', () => {
 
   it('uses source-specific shape and slot motion with an immediate reduced-motion result', () => {
     expect(css).toContain('var(--m3e-comp-chip-expressive-unselected-shape)')
+    expect(css).toContain('var(--m3e-comp-chip-expressive-avatar-unselected-shape)')
     expect(css).toContain('var(--m3e-comp-chip-expressive-selected-shape)')
     expect(css).toContain('var(--m3e-comp-chip-expressive-pressed-shape)')
+    expect(css).toContain('--m3e-comp-chip-expressive-disabled-unselected-outline-opacity')
+    expect(css).toContain('--m3e-comp-chip-expressive-disabled-selected-container-opacity')
+    expect(css).toContain('--m3e-comp-chip-expressive-focus-ring-width')
+    expect(css).toContain('--m3e-comp-chip-input-expressive-selected-leading-icon-color')
+    expect(css).toContain('var(--m3e-sys-state-dragged)')
     expect(css).toContain('var(--m3e-sys-motion-expressive-fast-spatial-duration)')
     expect(css).toContain('var(--m3e-sys-motion-expressive-default-effects-duration)')
     expect(css).toContain('var(--m3e-sys-motion-expressive-slow-effects-duration)')

@@ -1,9 +1,7 @@
 # Menu
 
-`Menu` renders a data-driven, portaled action menu anchored to a trigger you
-already render. It is the first component with no native top-layer
-primitive to lean on — positioning, outside-click/Escape dismissal, and
-focus restoration are all owned by the library.
+`Menu` renders a portaled action menu anchored to a trigger you render.
+Use a flat list of items or organize related actions into groups.
 
 ```tsx
 import { useRef, useState } from 'react'
@@ -13,16 +11,25 @@ import '@language-lit/material3-expressive/styles.css'
 const anchorRef = useRef<HTMLButtonElement>(null)
 const [open, setOpen] = useState(false)
 
-<Button ref={anchorRef} aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(true)}>
+<Button id="document-actions" ref={anchorRef} aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(true)}>
   Actions
 </Button>
 <Menu
   anchorRef={anchorRef}
+  aria-labelledby="document-actions"
   open={open}
   onOpenChange={setOpen}
-  items={[
-    { value: 'copy', label: 'Copy', leadingIcon: <Icon source="content_copy" />, onSelect: handleCopy },
-    { value: 'paste', label: 'Paste', onSelect: handlePaste },
+  colorStyle="vibrant"
+  groups={[
+    {
+      id: 'editing',
+      label: 'Editing',
+      items: [
+        { value: 'copy', label: 'Copy', leadingIcon: <Icon source="content_copy" />, onSelect: handleCopy },
+        { value: 'paste', label: 'Paste', supportingText: 'From the clipboard', onSelect: handlePaste },
+      ],
+    },
+    { id: 'sharing', label: 'Sharing', items: [{ value: 'share', label: 'Share', onSelect: handleShare }] },
   ]}
 />
 ```
@@ -35,24 +42,37 @@ const [open, setOpen] = useState(false)
   renders no trigger of its own. Your trigger is responsible for its own
   `aria-haspopup="menu"`/`aria-expanded`/click wiring, the same
   trigger-agnostic contract `Dialog` already uses for its own open state.
-- `items: readonly MenuItem[]` describes the menu's content:
-  `{ value, label, onSelect?, leadingIcon?, trailingIcon?, disabled?, checked?, onCheckedChange? }`.
-  Omitting `checked` renders a plain `role="menuitem"` that closes the menu
-  on activation. Defining `checked` (even `false`) renders
-  `role="menuitemcheckbox"` with `aria-checked` and keeps the menu open on
-  activation, so a consumer can toggle several settings in one visit.
+- Pass `items: readonly MenuItem[]` for a flat menu or
+  `groups: readonly MenuGroup[]` for sections. A group contains `items`, an
+  optional stable `id`, and an optional `label` that names its `role="group"`.
+- Items have a stable `value`, a `label`, and optional `supportingText`, icons,
+  and `disabled` state. Supporting text is announced as the item's
+  accessible description. `onSelect` runs on activation and closes the menu.
+  Setting `checked` renders a `menuitemcheckbox` and activation calls
+  `onCheckedChange` while the menu stays open.
+
+## Appearance and color
+
+- `appearance="expressive"` is the default. A flat menu is a rounded surface.
+  Groups form separate elevated cards, with larger corners at the top and
+  bottom of the stack. Items change shape on hover, press, and selection.
+- `appearance="standard"` uses baseline geometry, including 4px popup
+  corners and 8px block padding. Groups retain their accessible labels.
+- `colorStyle="standard"` is the default. Expressive surfaces use
+  `surfaceContainerLow`. Choose `colorStyle="vibrant"` for a
+  `tertiaryContainer` surface with `tertiary` checked items.
 
 ## Keyboard
 
 | Key | Behavior |
 | --- | --- |
 | Opening | Moves real focus to the first enabled item |
-| ArrowDown / ArrowUp | Move focus across enabled items, wrapping |
+| ArrowDown / ArrowUp | Move focus across enabled items in all groups, wrapping |
 | Home / End | Jump to the first/last enabled item |
 | Typing | Typeahead — jumps to the next item whose (string) label starts with that character |
 | Enter / Space | Activates the focused item |
 | Escape | Closes and restores focus to the anchor |
-| Tab | Closes without trapping focus — the browser's own tab order continues |
+| Tab / Shift+Tab | Closes and continues the browser's tab order from the anchor |
 
 Disabled items are skipped by keyboard navigation and inert to click. There
 is no focus trap and no inert background, matching the APG menu-button
@@ -68,8 +88,8 @@ resize while open.
 
 ## Tokens and boundaries
 
-All color, geometry, and motion values live in one `--m3e-comp-menu-*`
-registration, reused unchanged by `Select`'s own popup listbox. Theme
-overrides remain scoped to `Material3Provider`; `Menu` injects no runtime
-styles. It imports no Next.js, Vite, router, animation
-library, or private application code.
+Customize the `--m3e-comp-menu-expressive-*` and `--m3e-comp-menu-vibrant-*`
+roles through `Material3Provider`. Baseline `--m3e-comp-menu-*` roles also
+style the Select popup. Items use Label Large, supporting text uses Body
+Small, and group labels use Label Medium. Reduced motion removes shape and
+popup transitions. Forced colors provide system-colored boundaries and states.

@@ -226,9 +226,9 @@ describe('TimePicker pinned source ledger', () => {
   it('pins the token source identity', () => {
     expect(defaultTimePickerTokens.source).toEqual({
       id: 'androidx-material3-time-picker',
-      url: 'https://android.googlesource.com/platform/frameworks/support/+/8a0ee86845b2fb7c56fc5786971ecb687ad85527/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/TimePicker.kt',
-      revision: '8a0ee86845b2fb7c56fc5786971ecb687ad85527',
-      accessed: '2026-09-12',
+      url: 'https://android.googlesource.com/platform/frameworks/support/+/35c039a510f61d107b3d6d3abc110e730960613d/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/TimePicker.kt',
+      revision: '35c039a510f61d107b3d6d3abc110e730960613d',
+      accessed: '2026-12-31',
     })
   })
 })

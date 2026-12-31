@@ -89,11 +89,10 @@ input exposed with `role="switch"`.
   formulas subtract that consumed outline once. The resulting LTR starts are
   8px without content, 4px with content, 24px checked, 2px pressed-unchecked,
   and 22px pressed-checked; logical placement mirrors them in RTL.
-- The size/inset transition uses Expressive fast-spatial motion while
-  releasing a press, and snaps to zero duration while a press is active,
-  reproducing the source's own `if (isPressed) SnapSpec else animationSpec`
-  asymmetry: pressing down snaps instantly to the pressed size, releasing
-  animates back out.
+- Thumb size and inset animate in both directions with FastSpatial following
+  AndroidX change `fe454c7f8a`. Dragging moves the thumb's inset with the
+  pointer after 4px of horizontal slop. Releasing beyond the midpoint
+  activates the native input once. Logical travel follows the reading direction.
 - Track and thumb color transitions use Expressive default-effects motion.
 - Reduced motion removes every transition and preserves the resolved state
   immediately.

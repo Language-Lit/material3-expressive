@@ -1,2 +1,2 @@
 export { TextArea } from './TextArea'
-export type { TextAreaProps, TextAreaVariant } from './TextArea.types'
+export type { TextAreaAppearance, TextAreaProps, TextAreaVariant } from './TextArea.types'

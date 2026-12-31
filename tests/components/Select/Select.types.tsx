@@ -16,6 +16,7 @@ const options: SelectOption[] = [
   value="apple"
   onValueChange={(value) => value}
   variant="outlined"
+  appearance="standard"
   leadingIcon={<span />}
   supportingText="Choose one"
   error

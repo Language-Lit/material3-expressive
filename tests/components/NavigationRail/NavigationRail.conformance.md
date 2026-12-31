@@ -1,8 +1,8 @@
 # NavigationRail conformance
 
-Task: T20
+Task: T20, refreshed in T78 Batch 5
 Status: conformant
-Reviewed: 2026-07-20
+Reviewed: 2026-12-31
 
 ## Primary references
 
@@ -20,6 +20,11 @@ Reviewed: 2026-07-20
 Supported Material baseline: AndroidX Material 3 branch revision
 `225f50d42bf0adeb2abf4b6109befb5ab6ce4efc`.
 
+Expanded layouts follow `WideNavigationRail.kt` and the expanded, horizontal,
+and baseline item token files at `35c039a510f61d107b3d6d3abc110e730960613d`
+(v41.1.19). The start-icon label color uses the same
+[AndroidX contrast fix](https://github.com/androidx/androidx/commit/9ca726f7de) as the bar.
+
 ## Anatomy and content
 
 - Reuses `NavigationBar`'s own `NavigationItem` data type and shares its
@@ -30,9 +35,8 @@ Supported Material baseline: AndroidX Material 3 branch revision
   FAB or menu button).
 - `badge` on an item (added in T43) anchors a `Badge` to the icon, matching the
   pinned `NavigationRail.kt:541`, which applies `Modifier.badgeBounds()` for
-  exactly this case. The indicator is `aria-hidden` only while the item carries
-  no badge, for the reason recorded in `NavigationBar.conformance.md`. See
-  `Badge.conformance.md`.
+  exactly this case. The icon is decorative and the enclosing pill exposes the
+  label and badge when present. See `Badge.conformance.md`.
 
 ## Variants, shape, color, and size
 
@@ -48,6 +52,13 @@ Supported Material baseline: AndroidX Material 3 branch revision
 - Disabled items dim to the universal `onSurface`-at-`0.38`-opacity
   treatment, the same web addition `NavigationBar`'s own registration
   already makes (no disabled color axis in the source).
+- Expanded rails fit content between 220px and 360px. Each full-width
+  56px pill uses a 16px inline inset, 8px gap, and `labelLarge` typography.
+  The header is start-aligned. The selected label uses `onSecondaryContainer`.
+- A modal rail keeps a collapsed-width space in flow. Its expanded dialog
+  uses `surfaceContainer`, a Level 2 shadow, large end corners, and a 32% scrim.
+  `showModal()` establishes modality after hydration. Escape and clicks on the
+  scrim request collapse by default, with independent dismissal flags.
 
 ## States and motion
 
@@ -56,6 +67,9 @@ Supported Material baseline: AndroidX Material 3 branch revision
   pinned layout, each 24×24px icon stays fixed while only a separate,
   centered indicator background fades and expands from zero width to 56×32px;
   the full-size interaction layer and item footprint do not scale.
+- Inline expansion and modal entry at logical start use FastSpatial.
+  Reduced motion switches geometry immediately, and forced colors retain the
+  selected indicator and visible focus.
 
 ## Web-specific deviations
 

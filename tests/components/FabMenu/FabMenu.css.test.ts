@@ -16,10 +16,12 @@ describe('FabMenu stylesheet contract', () => {
     expect(css).not.toMatch(/#[0-9a-f]{3,8}/i)
   })
 
-  it('does not animate the trigger size between collapsed and expanded, only shape/color/icon-size', () => {
-    expect(css).not.toMatch(/\.m3e-fab-menu__trigger\s*\{[^}]*\btransition:[^}]*\b(width|height|inline-size|block-size)\b/)
-    expect(css).toContain('transition:')
-    expect(css).toContain('border-radius')
+  it('animates the trigger size and shape with spatial motion and its colors with effects motion', () => {
+    for (const property of ['inline-size', 'block-size', 'border-radius']) {
+      expect(css).toContain(`${property} var(--m3e-sys-motion-expressive-fast-spatial-duration)`)
+    }
+    expect(css).toContain('background-color var(--m3e-sys-motion-expressive-fast-effects-duration)')
+    expect(css).toContain('--m3e-fab-menu-trigger-size: var(--m3e-comp-fab-menu-trigger-size-expanded)')
   })
 
   it('stages each item slot with a per-item transition-delay set from the component', () => {
@@ -27,15 +29,12 @@ describe('FabMenu stylesheet contract', () => {
     expect(css).toContain('transition-delay')
   })
 
-  it('does not clip the item slot, which would cut the item elevation shadow to a rectangle', () => {
-    // The slot is exactly the size of the item it wraps, and the item carries
-    // `--m3e-comp-fab-menu-item-elevation`, which paints outside its border box
-    // by definition. Any clipping here removes everything but the shadow's
-    // corners, so a rounded item reads as a square halo. The reveal is scaleY
-    // plus opacity on the slot itself, and the item scales with it, so no clip
-    // is needed to stage the animation.
-    const slotRule = css.match(/\.m3e-fab-menu__item-slot\s*\{([^}]*)\}/)?.[1] ?? ''
-    expect(slotRule).not.toMatch(/overflow\s*:\s*(hidden|clip|auto|scroll)/)
+  it('contains the state paint within the corners while keeping the trigger shadow visible', () => {
+    expect(css).toMatch(/\.m3e-fab-menu__trigger::before,\s*\.m3e-fab-menu-item::before\s*\{[^}]*background: currentColor;[^}]*border-radius: inherit/)
+    expect(css).not.toMatch(/\.m3e-fab-menu__trigger\s*\{[^}]*overflow\s*:/)
+    for (const state of ['hover', 'focus', 'pressed']) {
+      expect(css).toContain(`opacity: var(--m3e-sys-state-${state})`)
+    }
   })
 
   it('cross-fades the trigger icon between collapsed and expanded state', () => {

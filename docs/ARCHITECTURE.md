@@ -165,8 +165,9 @@ controls. ADR 0008 records the web toggle semantics and API.
 `FloatingActionButton` establishes the promoted-action boundary. One native
 button API statically separates icon-only momentary, label-driven extended, and
 icon-only toggle modes. Its visual container owns current 56/80/96px geometry,
-extended expansion, size-aware typography/spacing, state elevation, and the
-Expressive toggle transition to a 56px round primary close control. The native
+extended expansion, size-aware typography/spacing, state elevation, six color
+treatments, and the Expressive toggle transition to a 56px round close
+control in the same color family. The native
 root preserves forms and stable naming; shared event/state primitives preserve
 cancelable controlled/uncontrolled selection. ADR 0009 records the public mode,
 accessibility, motion, and elevation decisions.
@@ -343,6 +344,11 @@ native form-associated element can render Material's option rows. ADR 0017
 records the shared overlay primitives, the per-component focus-model
 divergence, and the token-reuse chain.
 
+Menu's Expressive groups retain one roving focus sequence over their items.
+The group cards and vibrant palette are scoped through Menu attributes.
+Select's popup matches the shared baseline rules. ADR 0047 records the
+visual and accessibility contracts.
+
 `Tooltip` and `Snackbar` are transient-feedback components built on top of
 T17's overlay infrastructure. `useAnchoredOverlay` gained an optional
 `computePosition` override — used only by `Tooltip`, whose center-aligned,
@@ -399,9 +405,12 @@ composes `NavigationBar`/`NavigationRail`/`NavigationDrawer` directly,
 switching between them with a new `window.matchMedia`-driven hook using
 the pinned source's own real Compact/Medium/Expanded width breakpoints —
 a deliberate 3-tier mapping that diverges from the pinned source's own
-2-tier `calculateFromAdaptiveInfo` (see ADR 0020 for why). Server
-rendering and pre-hydration always reflect the compact tier, corrected by
-a client effect once a real viewport exists to measure. Bar and rail item
+2-tier `calculateFromAdaptiveInfo` (see ADR 0020 for why). The expanded tier
+can also retain and widen the medium rail. Server rendering and pre-hydration
+reflect the compact tier until a client effect measures the viewport. The bar
+can place labels inside the pill at logical end. The wide rail uses that same
+item layout and can open in a native modal dialog. ADR 0047 records the
+adaptive item breakpoint and modal expansion lifecycle. Bar and rail item
 icons retain their sourced 24×24px geometry in every state; a separate
 centered background layer alone expands from zero width to the 56×32px active
 pill, while the full-size state-layer target and item layout remain stable.
@@ -418,6 +427,11 @@ offline `RoundedPolygon`/`Morph` port established by `LoadingIndicator`.
 Amplitude changes interpolate path geometry so stroke width remains constant.
 ADR 0021 records the progress-specific geometry and motion decisions; ADR
 0022 records the shared offline geometry provenance.
+
+`LoadingIndicator` shares its determinate and indeterminate polygon morphs
+across both visual variants. The contained treatment centers a smaller SVG
+viewport on a circular background and adjusts its viewBox to preserve the
+scale baked into the shared paths. ADR 0047 records the theme and geometry.
 
 `Chip` establishes the compact-action/selection boundary. One required
 `kind` discriminant maps the pinned source's assist, filter, input, and
@@ -648,7 +662,7 @@ token registry the missing `CarouselTokens.kt` forced.
 The date and time picker families add one composition boundary without adding a
 shared picker service. `DatePicker` and `DateRangePicker` own calendar selection
 and localized date entry in one family directory and token domain; `TimePicker`
-owns wall-clock input and dial selection in a second. `DateTimePicker` imports
+owns wall-clock input, dial selection, and scroll selection in a second. `DateTimePicker` imports
 only those public component barrels and coordinates their string values. It
 does not reach into either implementation, copy a panel, or own a third visual
 token family.

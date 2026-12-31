@@ -7,7 +7,7 @@ import { LoadingIndicator } from '@language-lit/material3-expressive'
 import '@language-lit/material3-expressive/styles.css'
 
 <LoadingIndicator aria-label="Loading" value={0.4} />
-<LoadingIndicator aria-label="Loading" />
+<LoadingIndicator aria-label="Loading" variant="contained" />
 ```
 
 ## 仕様 {#contract}
@@ -15,7 +15,8 @@ import '@language-lit/material3-expressive/styles.css'
 - `[0, max]`の数値である`value`を指定すると、正確な`aria-valuenow`を持つ確定進捗を表示し、進捗に応じて円と柔らかな放射形の間で変形します。`value`を省略すると不確定モードになり、`aria-valuenow`を出力せずに7種類のシェイプを連続して変形・回転します。これにより支援技術に処理中または不確定な状態を伝えます。
 - `max`の既定値は`1`です。`aria-label`または`aria-labelledby`で必須のアクセシブルネームを指定します。`LoadingIndicator`自体に表示ラベルはありません。
 - 固有サイズは`48px`です。`--m3e-comp-loading-indicator-container-width`と`-container-height`を上書きするとサイズを変更できます。
-- コンテナーなしの表示のみをサポートします。色付きコンテナーのバリアントはありません。
+- `variant`は`uncontained`（既定値）または`contained`です。どちらも確定・不確定の進捗に対応します。`contained`では、`primaryContainer`色の直径48pxの円の中央に38pxのSVGを置き、シェイプを`onPrimaryContainer`で塗りつぶします。型は`LoadingIndicatorVariant`です。
+- 強制カラー表示では、`contained`の背景に`Canvas`、枠線とシェイプに`CanvasText`を使います。
 
 ## トークンと境界 {#tokens-and-boundaries}
 

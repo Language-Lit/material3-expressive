@@ -55,13 +55,6 @@ const smallTargetExemptions = [
       '40px container height still clears WCAG 2.2 SC 2.5.8 (24px). Recorded in the component conformance file.',
   },
   {
-    selector: 'm3e-split-button__trailing',
-    reason:
-      'Width is the sum of the pinned trailing-leading-space, icon size, and trailing-trailing-space ' +
-      'tokens per size tier, so it is spec geometry rather than a layout choice. 48px tall and at least ' +
-      '32px wide, which clears WCAG 2.2 SC 2.5.8 (24px).',
-  },
-  {
     selector: 'm3e-time-picker__period-option',
     reason:
       'Pinned TimePicker/TimeInput tokens split 52x80 and 216x38 period containers into two items, ' +
@@ -201,6 +194,47 @@ if (trigger) {
 }
 
 const findings = []
+
+const splitButtonGeometry = await page.evaluate(() => {
+  const sizes = {
+    'extra-small': [32, 48, 4],
+    small: [40, 48, 8],
+    medium: [56, 56, 8],
+    large: [96, 96, 12],
+    'extra-large': [136, 136, 16],
+  }
+  const results = []
+  const examples = document.querySelector('[aria-label="Split button sizes"]')
+  for (const [size, [height, width, gap]] of Object.entries(sizes)) {
+    const root = examples?.querySelector(`.m3e-split-button[data-m3e-size="${size}"]`)
+    const leading = root?.querySelector('.m3e-split-button__leading-container')
+    const trailing = root?.querySelector('.m3e-split-button__trailing-container')
+    const icon = leading?.querySelector('.m3e-split-button__icon')
+    const label = leading?.querySelector('.m3e-split-button__label')
+    if (!leading || !trailing || !icon || !label) {
+      results.push(`missing ${size} size example or visual slots`)
+      continue
+    }
+    for (const part of [leading, trailing]) {
+      const visual = part.getBoundingClientRect()
+      const target = part.parentElement.getBoundingClientRect()
+      if (Math.abs(visual.height - height) > 0.5 || target.height < Math.max(48, height) - 0.5
+        || target.width < Math.max(48, visual.width) - 0.5) {
+        results.push(`${size} ${part.className} paints ${visual.height}px in a ${target.width}×${target.height}px target`)
+      }
+    }
+    const trailingWidth = trailing.getBoundingClientRect().width
+    if (Math.abs(trailingWidth - width) > 0.5) {
+      results.push(`${size} trailing width is ${trailingWidth}px, expected ${width}px`)
+    }
+    const iconGap = label.getBoundingClientRect().left - icon.getBoundingClientRect().right
+    if (Math.abs(iconGap - gap) > 0.5) {
+      results.push(`${size} icon gap is ${iconGap}px, expected ${gap}px`)
+    }
+  }
+  return results
+})
+for (const finding of splitButtonGeometry) findings.push(`Split Button geometry: ${finding}`)
 
 // --- Elevation shadows clipped by an ancestor -------------------------------
 const clipped = await page.evaluate(() => {
@@ -2239,6 +2273,6 @@ if (findings.length > 0) {
 process.stdout.write(
   'Rendering audit passed: no clipped elevation shadows, undersized interactive targets outside ' +
     'the recorded exemptions, painted pixels outside an overlay input\'s hit surface, or ' +
-    'Chip/List Item/Slider/Divider/Badge/Bottom Sheet/App Bar/Search/Carousel/Tabs '  +
+    'Split Button/Chip/List Item/Slider/Divider/Badge/Bottom Sheet/App Bar/Search/Carousel/Tabs '  +
     'source-geometry defects\n',
 )

@@ -50,21 +50,42 @@ describe('FloatingActionButton theme integration', () => {
     })
   })
 
+  it('ships the Material container and content role for each color treatment', () => {
+    const tokens = defaultTheme.componentTokens.find(
+      (registration) => registration.component === 'floating-action-button',
+    )?.tokens
+    const roles = [
+      ['', 'primaryContainer', 'onPrimaryContainer'],
+      ['secondary-container-', 'secondaryContainer', 'onSecondaryContainer'],
+      ['tertiary-container-', 'tertiaryContainer', 'onTertiaryContainer'],
+      ['primary-', 'primary', 'onPrimary'],
+      ['secondary-', 'secondary', 'onSecondary'],
+      ['tertiary-', 'tertiary', 'onTertiary'],
+      ['toggle-selected-', 'primary', 'onPrimary'],
+      ['toggle-secondary-selected-', 'secondary', 'onSecondary'],
+      ['toggle-tertiary-selected-', 'tertiary', 'onTertiary'],
+    ]
+    for (const [prefix, container, content] of roles) {
+      expect(tokens?.[`${prefix}container-color`].value).toEqual({ $ref: `sys.color.${container}` })
+      expect(tokens?.[`${prefix}content-color`].value).toEqual({ $ref: `sys.color.${content}` })
+    }
+  })
+
   it('supports scoped FAB token overrides without style injection', () => {
     const theme = createTheme({
-      componentTokens: withFloatingActionButtonToken('medium-container-size', '84px'),
+      componentTokens: withFloatingActionButtonToken('toggle-secondary-selected-container-color', '#123456'),
     })
     render(
       <Material3Provider data-testid="provider" theme={theme} colorMode="dark">
-        <FloatingActionButton aria-label="Custom" icon={<Icon source="tune" />} size="medium" />
+        <FloatingActionButton aria-label="Custom" icon={<Icon source="tune" />} toggle defaultSelected colorStyle="secondaryContainer" />
       </Material3Provider>,
     )
 
     expect(
       screen
         .getByTestId('provider')
-        .style.getPropertyValue('--m3e-comp-floating-action-button-medium-container-size'),
-    ).toBe('84px')
+        .style.getPropertyValue('--m3e-comp-floating-action-button-toggle-secondary-selected-container-color'),
+    ).toBe('#123456')
     expect(document.querySelector('style')).toBeNull()
   })
 

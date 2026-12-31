@@ -87,16 +87,24 @@ four original symbol axes. Font files, subsetting, and network delivery remain
 consumer-owned. SVG sources consume only Icon size and inherited `currentColor`.
 
 `Button` registers current AndroidX Material 3 revision
-`dd849e200f5046c2f2ca904e821fc9d42cbd0256`. The five generated size token files
+`35c039a510f61d107b3d6d3abc110e730960613d`. The five generated size token files
 supply visual heights 32/40/56/96/136px, padding, icon metrics, outline widths,
 and size-aware resting/pressed corner roles. Filled, filled-tonal, elevated,
 outlined, and text generated tokens supply enabled/disabled color roles,
-opacities, and elevation. The source Button implementation supplies the 58px
+opacities, and elevation. At v41.1.19, text content uses primary and all
+disabled content uses onSurface. The source Button implementation supplies the 58px
 minimum width, label type selection, content-padding corrections, and its
 intentional no-bounce default-effects shape spring. Round CSS radii are exact
 half-heights so the sourced pill geometry interpolates rather than transitioning
 from an arbitrary 9999px value. The web root consumes the existing 48px density
 target independently from the visual height.
+
+T78 Batch 2 adds selected round and square radii from the five generated size
+tokens and [`3dba9d2e51`](https://github.com/androidx/androidx/commit/3dba9d2e51).
+The pinned [ToggleButton.kt](https://android.googlesource.com/platform/frameworks/support/+/35c039a510f61d107b3d6d3abc110e730960613d/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/ToggleButton.kt)
+and generated filled, filled-tonal, elevated, and outlined tokens supply
+selected and unselected container/content roles and the outlined stroke states.
+Accessed 2026-12-31.
 
 `IconButton` registers current AndroidX Material 3 revision
 `f0793303999c933a40c10d79212e0580d21bdc68`. `IconButtonDefaults.kt`, the four
@@ -111,18 +119,22 @@ web adaptation uses the recommended vibrant system roles where Compose also
 offers inherited-local-content overloads, and uses `aria-pressed` for native
 toggle-button semantics.
 
-`FloatingActionButton` registers current AndroidX Material 3 revision
-`b0ef6d36c141931a051272e39ad3f4783dcb28e0`. `FabBaselineTokens`,
+`FloatingActionButton` (T09, refreshed in T78 Batch 3) registers AndroidX
+Material 3 revision `35c039a510f61d107b3d6d3abc110e730960613d`, accessed
+2026-12-31. The v41.1.19 `Fab*Tokens` and `ExtendedFab*Tokens` color files
+supply the three container and three vibrant color pairs. The original
+`container-color` and `content-color` tokens still supply the default
+primary-container treatment. `FabBaselineTokens`,
 `FabMediumTokens`, `FabLargeTokens`, their extended counterparts, and the
-current implementations supply 56/80/96px containers; 24/28/36px icons;
-16/20/28px corners; size-aware label type and spacing; primary-container color;
-and Level 3/4 normal plus Level 1/2 lowered elevation. The 36px large icon and
+current implementations supply 56/80/96px containers, 24/28/36px icons,
+16/20/28px corners, size-aware label type and spacing, and Level 3/4 normal plus
+Level 1/2 lowered elevation. The 36px large icon and
 12/16px medium/large icon-label gaps follow explicit source corrections while
 the generated token files retain upstream TODO values. The paired toggle FAB
 source supplies its 56px final container, 28px corner, 20px icon,
-primary/on-primary selected colors, logical top-end alignment, and
-fast-spatial progress. The web API keeps its native button name stable and uses
-`aria-pressed` rather than importing menu semantics before T24.
+logical top-end alignment, and fast-spatial progress. Selected colors use the
+vibrant role pair in the same color family. The web API keeps the native button
+name stable and exposes toggle state through `aria-pressed`.
 
 `Card` registers current AndroidX Material 3 revision
 `0be207d91046b7376beeef5544d331a02d6fa87c`. `Card.kt` plus generated
@@ -246,6 +258,24 @@ text-field color as true alpha (`fromToken(...).copy(alpha = ...)`), not
 semantics exactly rather than correcting away from a baked-backdrop
 assumption.
 
+In T77 (2026-12-31), both `TextField`/`TextArea` and `Chip` were re-pinned to
+AndroidX `35c039a510f61d107b3d6d3abc110e730960613d` (token version `41.1.19`)
+and reconciled with the published Material 3 Expressive specifications on
+`m3.material.io` (accessed 2026-12-31). `text-field` adds fourteen Expressive
+and anatomy tokens (`16px` `cornerLarge` container shape per `m3.material.io`,
+`surfaceContainer` / `errorContainer` filled containers, `0.1` disabled
+container opacity over `onSurface`, `0.38` Expressive disabled outline opacity,
+`outlineVariant` outlined border, `3px` inset `primary` focus outline,
+`onSurface` / `onError` state layers, `onSurface` Expressive and
+`onSurfaceVariant` baseline affix colors, `2px` supporting-text top gap, and
+`16px` supporting-text/counter horizontal gap). `chip` adds
+`expressive-avatar-unselected-shape` (`cornerFull` for people chips in
+unselected state), `expressive-disabled-unselected-outline-opacity` (`0.1`),
+`expressive-disabled-selected-container-opacity` (`0.1`),
+`expressive-focus-ring-width` (`3px`), and
+`input-expressive-selected-leading-icon-color` (`onSecondaryContainer`), and
+paints the `0.16` dragged state layer alongside Level 4 elevation. See ADR 0046.
+
 `SegmentedButtonGroup` registers the same AndroidX Material 3 branch
 revision `225f50d42bf0adeb2abf4b6109befb5ab6ce4efc`, `SegmentedButton.kt`
 blob `295bc3889b25193473d4e4670b98c1d33aaa2663`, and generated
@@ -307,7 +337,7 @@ project's foundation-token authority, here corroborating a component-level
 value for the first time because the pinned Compose source has none of its
 own for this role.
 
-`Menu` registers the same AndroidX Material 3 branch revision
+`Menu` originally registered the AndroidX Material 3 branch revision
 `225f50d42bf0adeb2abf4b6109befb5ab6ce4efc`, `MenuTokens.kt` blob
 `512d25472ad549b911ca61641e1b5fa87eded5dc` at `VERSION: v0_210`,
 `ListTokens.kt` blob `9c1823f65873878d6b3e746cf0393522c0b980c2` at
@@ -318,10 +348,7 @@ surfaceContainer, `ContainerShape` cornerExtraSmall, `ContainerElevation`
 level2). Plain item color comes from `ListTokens` (`ItemLabelTextColor`
 onSurface, `ItemLeadingIconColor`/`ItemTrailingIconColor` onSurfaceVariant,
 disabled-0.38 pair) — the values `defaultMenuItemColors` actually reads for
-the plain, non-selectable `DropdownMenuItemContent` this component ports,
-not the separate Expressive per-item hover/press shape-morph roles
-(`ItemHoveredContainerExpressiveShape`, etc.) that belong to the
-out-of-scope grouped/segmented-menu rendering path. Checked-item color
+the baseline `DropdownMenuItemContent`. Checked-item color
 comes from `StandardMenuTokens` (`ItemSelectedContainerColor`
 tertiaryContainer, `ItemSelected*Color` onTertiaryContainer, disabled-0.38
 pair) — the values `defaultMenuSelectableItemColors` actually reads, not
@@ -343,6 +370,15 @@ same accessibility-driven registration Checkbox/Radio already made for an
 upstream-unread role. Label typography reuses the theme's own
 `label-large` typescale role directly, the same unread-typography-role
 precedent every prior task established.
+
+T78 pins the Menu registration to `35c039a510f61d107b3d6d3abc110e730960613d`
+(`MenuTokens.kt` v41.1.19) and retains the baseline values. Expressive surface
+and supporting text colors come from `StandardMenuTokens`. The palette roles
+in `VibrantMenuTokens` cover the surface, label, icons, disabled, and checked
+states. `SegmentedMenuTokens` supplies the 16px outer and 8px group corners,
+4px padding, 12px hover and press corners, and the full selected corner.
+The stack takes its 2px gap from `MenuDefaults.GroupSpacing`, which reads
+`SegmentedMenuTokens.SegmentedGap`. See ADR 0047.
 
 `Select` registers no component tokens of its own. Its field chrome reuses
 `text-field`'s registration unchanged — the pinned `ExposedDropdownMenuBox`
@@ -458,7 +494,7 @@ typography reuses the theme's own `title-small` typescale role directly
 (`LabelTextFont`, unread by name for the same reason as every prior
 component's typography roles).
 
-`NavigationBar` registers the same pinned revision,
+`NavigationBar` originally registered the same T20 revision,
 `NavigationBarTokens.kt` blob `352fe47c0f6d4a1cd90a3ae670cb45446adc5c5d`
 and `NavigationBarVerticalItemTokens.kt` blob
 `c901af76dc7832de7279cdb50d569951f2a50bf4`, both at `VERSION: v0_11_0`.
@@ -474,8 +510,14 @@ simplification. Inactive icon/label both tint `onSurfaceVariant`. `4px`
 icon-label gap (`ItemActiveIndicatorIconLabelSpace`), `24px` icon size,
 `labelMedium` typography. `disabled-*` (onSurface at 0.38 opacity) has no
 source — the pinned `enabled` param removes interactivity only.
+T78 retains those values and registers the v41.1.19 horizontal additions
+at `35c039a510f61d107b3d6d3abc110e730960613d` (accessed 2026-12-31).
+`NavigationBarHorizontalItemTokens.kt` supplies the 40px height, 16px leading
+and trailing space, and 4px icon-label gap. `ShortNavigationBar.kt` uses
+`onSecondaryContainer` for the selected start-icon label following
+[`9ca726f7de`](https://github.com/androidx/androidx/commit/9ca726f7de).
 
-`NavigationRail` registers the same pinned revision,
+`NavigationRail` originally registered the same T20 revision,
 `NavigationRailColorTokens.kt` blob
 `68a5be19f8abe4004509360421f597fd0a6f6e94`,
 `NavigationRailVerticalItemTokens.kt` blob
@@ -491,6 +533,14 @@ icon/label split unchanged. Container color/width come from
 `8px` header-to-items gap (`NavigationRailHeaderPadding`) comes straight
 from `NavigationRail.kt` itself, the same plain-layout-constant status
 Tabs'/Tooltip's own sizing constants have.
+T78 retains those collapsed values and registers expanded values from
+`NavigationRailExpandedTokens.kt` and `NavigationRailHorizontalItemTokens.kt`
+at the same v41.1.19 snapshot as the bar. Expanded dimensions are 220–360px
+for the container and 56px for the item, with 16px inline padding and an 8px
+icon-label gap. The label uses `labelLarge` and follows the same selected
+color rule as the horizontal bar. The standard surface uses `surface` and
+the modal uses `surfaceContainer` and Level 2 elevation. The web modal maps
+the large shape to `cornerLargeEnd` and uses the shared 0.32 scrim treatment.
 
 `NavigationDrawer` registers the same pinned revision,
 `NavigationDrawerTokens.kt` blob
@@ -572,7 +622,13 @@ easing` maps its decreasing `EasingEmphasizedAccelerateCubicBezier`, both
 with `DurationLong2`. See ADR 0021 for the full "three progress components,
 not two plus a `variant` prop" rationale and other T21 web-specific choices.
 
-`LoadingIndicator` (T22) registers the same pinned revision,
+`LoadingIndicator` (T22, refreshed in T78 Batch 3) registers AndroidX Material
+3 revision `35c039a510f61d107b3d6d3abc110e730960613d`, accessed 2026-12-31.
+The v41.1.19 `LoadingIndicatorTokens.kt` supplies `ContainedContainerColor`
+(`primaryContainer`), `ContainedActiveColor` (`onPrimaryContainer`),
+`ContainerShape` (`cornerFull`), and the 38px `ActiveSize`.
+The original T22 geometry and motion were sourced from revision
+`225f50d42bf0adeb2abf4b6109befb5ab6ce4efc`,
 `LoadingIndicator.kt` blob `edf7825aa2fa1f4654c7db50db813ddfa6b9273f`,
 `MaterialShapes.kt` blob `acb31bd3937f0fde35e169f3a47d1ec8f8a4360f` (the
 eight named shapes' exact vertex/rounding data), and generated
@@ -611,20 +667,16 @@ same spring→`linear()` sampling technique `src/tokens/css.ts` already
 applies to the shared `--m3e-sys-motion-expressive-*` tokens. See ADR 0022
 for the full geometry-port, CSS-authoring, and verification methodology.
 
-`ButtonGroup` (T23) registers the same pinned revision, `ButtonGroup.kt`
-blob `38c1a786d0337173cc7ed565927d3d6932372278`, and generated
-`ButtonGroupSmallTokens.kt` blob `ec51dcd1e1ba99d66865ec6d3554e97cf3a82a88`
-for `BetweenSpace`. `ConnectedButtonGroupSmallTokens.kt` blob
-`cf528a8557bf393c8bd30964818914d61caa24e3` was read but is not registered
-by this project's `ButtonGroup` — its `InnerCornerCornerSize`/
-`SelectedInnerCornerCornerSizePercent` values back the source's
-"connected" asymmetric-shape variant, which is out of scope here (see ADR
-0023). `pressed-scale`/`neighbor-scale` are this project's own CSS-
-transform values, not sourced token values — there is no CSS equivalent
-of the source's measured-width `ExpandedRatio` (`0.15`) to cite directly;
-ADR 0023 documents the substitution.
+`ButtonGroup` (T23, refreshed in T78 Batch 2) pins
+`35c039a510f61d107b3d6d3abc110e730960613d`, accessed 2026-12-31.
+`StandardButtonGroupSmallTokens` supplies the 12px standard gap.
+`ConnectedButtonGroupSmallTokens` supplies the 2px connected gap and the
+small-tier inner, pressed-inner, and selected corners. The web size scale
+extends the inner corners through system shape roles, and uses `CornerFull`
+for outer and selected edges. `pressed-scale` and `neighbor-scale` are the
+visual CSS replacements for `ExpandedRatio` recorded in ADR 0023.
 
-`SplitButton` (T23) registers the same pinned revision, `SplitButton.kt`
+`SplitButton` (T23) originally registered the T23 revision, `SplitButton.kt`
 blob `443d0c0c74ff00bdd9fc5fea7faad255ffca0e4a`, `Button`'s own variant
 color values (registered independently here rather than shared, the same
 duplication precedent `WavyProgress`/`CircularProgress` already used), and
@@ -637,23 +689,23 @@ blob `1d76713a341c4030b17a9bdc0ee7e656eea22720`,
 — all cross-verified against Gitiles' own tree-listing `id` field via `git
 hash-object`. `leading-icon-size` per size deviates from the sourced
 (single, non-scaling) `SplitButtonDefaults.LeadingIconSize`, instead
-reusing `Button`'s own per-size icon scale — see ADR 0023 for why.
+reusing `Button`'s own per-size icon scale. T78 pins v41.1.19 at
+`35c039a510f61d107b3d6d3abc110e730960613d`, adds the Button size ladder's
+icon gaps and the density minimum, and moves disabled content to
+`onSurface`. See ADR 0023 and ADR 0047.
 
-`FloatingToolbar` (T24) registers the same pinned revision,
-`FloatingToolbar.kt` blob `41a86d779b71db88b812117312f5e151af58efe7`, and
-generated `FloatingToolbarTokens.kt` blob
-`59bfee49e6fce309167337d1e51f6896267ec707` for `ContainerHeight`/
-`ContainerShape`/`ContainerLeadingSpace`/`ContainerTrailingSpace`/
-`ContainerBetweenSpace`/`ContainerExternalPadding`/
-`StandardContainerColor`/`VibrantContainerColor`. Content colors
-(`standard-content-color`/`vibrant-content-color`) are not in the
-generated token file — the source resolves `FloatingToolbarColors` from a
-`ColorScheme` extension property this project didn't fetch — so this
-project pairs each container color with Material's own conventional
-on-container role instead (`onSurface`/`onPrimaryContainer`). Only the
-plain (non-FAB-integrated) treatment is covered; see ADR 0024.
+`FloatingToolbar` (T24, refreshed in T78) uses v41.1.19 at
+`35c039a510f61d107b3d6d3abc110e730960613d`, accessed 2026-12-31.
+`FloatingToolbarTokens.kt` supplies floating geometry and external
+offsets. `FloatingToolbarFabTokens.kt` supplies the gap, and
+`FloatingToolbarDefaults` supplies the expanded pill's Level 1 elevation
+when paired with a FAB. `DockedToolbarTokens.kt` supplies the 64px height,
+16px inline padding, and square corners. The palette continues to use
+the standard `surfaceContainer`/`onSurface` and vibrant
+`primaryContainer`/`onPrimaryContainer` roles from the corresponding
+toolbar token families. See ADR 0024 and ADR 0047.
 
-`FabMenu` (T24) registers the same pinned revision,
+`FabMenu` (T24) originally registered the T24 revision,
 `FloatingActionButtonMenu.kt` blob
 `8fc5e45ec2d9d0623233026b4688b2a9c1529aca`, and two generated token
 files: `FabBaselineTokens.kt` blob `f4f350619e0c1210aea78817a832de5a255a914b`
@@ -666,9 +718,9 @@ collapsed` (`16dp`) is not in either generated token file — it is
 `FloatingActionButtonMenu.kt`'s own internal `FabInitialCornerRadius`
 constant (`private val FabInitialCornerRadius get() = 16.dp`), read
 directly from the composable source since the pinned revision hasn't yet
-promoted it to a generated token. See ADR 0024 for the full "trigger size
-never changes, only shape/color/icon-size" analysis and every other
-T24 web-specific deviation.
+promoted it to a generated token. T78 pins v41.1.19, adds medium and large
+collapsed trigger tokens, adds secondary and tertiary palettes, and reads
+Level 0 item elevation from `FabMenuBaselineTokens`. See ADR 0024 and ADR 0047.
 
 `Chip` (T38) registers AndroidX Material 3 revision
 `225f50d42bf0adeb2abf4b6109befb5ab6ce4efc`, accessed 2026-07-23,
@@ -939,14 +991,17 @@ for in the executable date source ledger rather than being assigned to an
 unrelated web element.
 
 The time-picker domain is pinned to AndroidX Material 3 revision
-`8a0ee86845b2fb7c56fc5786971ecb687ad85527`, accessed 2026-09-12. Its primary
+`35c039a510f61d107b3d6d3abc110e730960613d`, accessed 2026-12-31. Its primary
 implementation source is
-[`TimePicker.kt`](https://android.googlesource.com/platform/frameworks/support/+/8a0ee86845b2fb7c56fc5786971ecb687ad85527/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/TimePicker.kt),
+[`TimePicker.kt`](https://android.googlesource.com/platform/frameworks/support/+/35c039a510f61d107b3d6d3abc110e730960613d/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/TimePicker.kt),
 with generated `TimePickerTokens` and `TimeInputTokens` contributing to one web
 domain. Direct implementation geometry such as the clock radii stays in the
 same attributable registration. The source's 24-hour dial places 00–11 on the
 outer ring and 12–23 on the inner ring; the web component retains that observed
 mapping.
+The scroll mode uses `ScrollField.kt` for the 120px viewport and 16px visual
+gap. The 40px visual row, 48px interactive target, selected color roles, and
+medium corners define the web treatment. See ADR 0047.
 
 Both registrations identify web-only viewport, focus-ring, and hidden
 form-control values explicitly. `DateTimePicker` adds no third domain: it uses

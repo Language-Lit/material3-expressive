@@ -1,24 +1,16 @@
 # Chip
 
 `Chip` is the compact Material action and selection control. One discriminated
-API covers assist, filter, input, and suggestion purposes without allowing
-source-invalid prop combinations.
+API covers Material 3 Expressive filter and input chips (including fully
+rounded people chips) alongside baseline assist and suggestion chips without
+allowing source-invalid prop combinations.
 
 ```tsx
 import { Chip, Icon } from '@language-lit/material3-expressive'
 import '@language-lit/material3-expressive/styles.css'
 
 <Chip
-  kind="assist"
-  variant="elevated"
-  leadingIcon={<Icon source="translate" />}
->
-  Translate
-</Chip>
-
-<Chip
   kind="filter"
-  shape="expressive"
   selected={grammar}
   onSelectedChange={setGrammar}
   leadingIcon={grammar ? <Icon source="check" /> : null}
@@ -33,19 +25,33 @@ import '@language-lit/material3-expressive/styles.css'
 >
   Aiko
 </Chip>
+
+<Chip
+  kind="assist"
+  variant="elevated"
+  leadingIcon={<Icon source="translate" />}
+>
+  Translate
+</Chip>
 ```
 
 ## Contract
 
-- `kind` is required: `assist`, `filter`, `input`, or `suggestion`.
-- Assist and suggestion chips are momentary actions. They accept normal native
-  button props but no selection props.
-- Filter and input chips are selectable. Use either controlled
-  `selected`/`onSelectedChange` or uncontrolled `defaultSelected`.
+- `kind` is required: `filter`, `input`, `assist`, or `suggestion`.
+- Filter and input chips are selectable Material 3 Expressive chips. Use
+  either controlled `selected`/`onSelectedChange` or uncontrolled
+  `defaultSelected`.
+- Assist and suggestion chips are baseline momentary actions retained for M3
+  compatibility; Material 3 Expressive recommends replacing single-action
+  assist and suggestion chips with extra-small `Button`s (`size="xSmall"`).
+  They accept normal native button props but no selection props.
 - `variant` is `flat` by default. Assist, filter, and suggestion also support
   `elevated`; the first-party source has no elevated input chip.
-- `shape="expressive"` enables the sourced state shape morph for filter and
-  input chips. The default `standard` treatment keeps the small corner.
+- `shape` defaults to `expressive` on filter and input chips, enabling the
+  sourced state shape morph (`cornerMedium` 12px unselected → `cornerFull`
+  selected → `cornerSmall` 8px pressed; people input chips with an `avatar`
+  stay `cornerFull` in both unselected and selected states). Pass
+  `shape="standard"` to opt into baseline 8px corners.
 - `leadingIcon` is available to every purpose. `trailingIcon` is available to
   assist, filter, and input; the source exposes only a leading icon for
   suggestion.
@@ -65,10 +71,10 @@ label, and trailing slot. Missing slots collapse to zero width but retain their
 adjacent arrangement gap, matching the pinned source rather than treating
 missing content as a two-child row.
 
-Standard spacing is 8px. Expressive filter/input spacing becomes 4px next to
-present slots, including the source's trailing-only rule that leaves 4px before
-the label and trailing icon. Input edge padding is 4px normally, 8px before a
-leading icon, 4px before an avatar, and 8px after a trailing icon.
+Standard spacing is 8px. Expressive filter/input chips use a 4px horizontal gap
+next to present slots while keeping absent edges at 16px (filter) and 12px
+(input), 8px next to icons, and 4px before an input avatar (`ChipsTokens`
+`41.1.19`).
 
 Icons occupy 18×18px. Input avatars occupy and clip to a 24×24px full corner.
 Selectable chips cap at the source's 1000px maximum width. Labels may wrap and
@@ -78,17 +84,20 @@ instead of being squeezed out by a long label.
 ## Variants, state, and motion
 
 Flat assist/suggestion chips and unselected filter/input chips are outlined.
-Selected filter/input chips use secondary-container and remove the outline.
+Selected filter/input chips use secondary-container and remove the outline;
+Expressive selected filter and input content roles use on-secondary-container.
 Elevated assist/suggestion and unselected filter chips use
 surface-container-low. Filter elevation is Level 0/1 for flat rest/hover and
 Level 1/2 for elevated rest/hover. Assist and suggestion elevated chips use
 Level 1/2; their flat treatment stays Level 0. Every supported draggable chip
-uses Level 4 while dragged. Disabled elevation is Level 0.
+uses Level 4 and the 0.16 dragged state layer while dragged. Disabled elevation
+is Level 0.
 
-Hover, focus, and press paint Material state layers. Keyboard focus adds the
-token-backed secondary ring. Standard chips keep the small shape; Expressive
-filter/input chips use medium when unselected, full when selected, and small
-while pressed.
+Hover, focus, press, and drag paint Material state layers. Keyboard focus adds
+the token-backed secondary ring (3px on Expressive chips, 2px on baseline).
+Standard chips keep the small shape; Expressive filter/input chips use medium
+when unselected (full for people chips with an `avatar`), full when selected,
+and small while pressed.
 
 Selectable slot insertion/removal reproduces the source's
 `AnimatedVisibility`, including retaining the departing node until its exit
@@ -120,17 +129,19 @@ Chip registers searchable `--m3e-comp-chip-*` variables for:
 
 - 32px visual height, minimum target, maximum width, slot sizes and shapes;
 - standard/compact spacing and input-specific logical edge padding;
-- standard and Expressive unselected/selected/pressed shapes;
+- standard and Expressive unselected (including people-chip full-round),
+  selected, and pressed shapes;
 - each purpose's enabled, selected, disabled, outline, and elevated colors;
 - rest, hover, focus, press, drag, and disabled shadows;
 - focus ring geometry/color.
 
 The registration pins AndroidX revision
-`225f50d42bf0adeb2abf4b6109befb5ab6ce4efc`. Generated roles that `Chip.kt`
-never reads are recorded as unread instead of becoming fictitious component
-states. The source's cross-family elevated-suggestion disabled reads remain
-explicit: its icon and container opacity use assist-chip roles with the same
-current values, while flat suggestion keeps the suggestion icon roles.
+`35c039a510f61d107b3d6d3abc110e730960613d` (`ChipsTokens` `41.1.19`) and
+`m3.material.io/components/chips` (accessed 2026-12-31). Generated roles that
+`Chip.kt` never reads are recorded as unread instead of becoming fictitious
+component states. The source's cross-family elevated-suggestion disabled reads
+remain explicit: its icon and container opacity use assist-chip roles with the
+same current values, while flat suggestion keeps the suggestion icon roles.
 
 Per-instance Compose color/elevation/border objects are not React props;
 customization uses scoped `Material3Provider` component tokens. Deprecated

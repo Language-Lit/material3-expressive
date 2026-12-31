@@ -15,6 +15,7 @@ describe('LoadingIndicator', () => {
     expect(bar.getAttribute('aria-valuemax')).toBe('1')
     expect(bar.getAttribute('aria-valuenow')).toBe('0.4')
     expect(bar.getAttribute('data-m3e-determinate')).toBe('true')
+    expect(bar.getAttribute('data-m3e-variant')).toBe('uncontained')
   })
 
   it('omits aria-valuenow when indeterminate (value omitted)', () => {
@@ -30,6 +31,23 @@ describe('LoadingIndicator', () => {
 
     rerender(<LoadingIndicator aria-label="Loading" value={5} />)
     expect(screen.getByRole('progressbar').getAttribute('aria-valuenow')).toBe('1')
+  })
+
+  it('keeps both progress modes available in the contained variant', () => {
+    const { rerender } = render(<LoadingIndicator variant="contained" aria-label="Loading" value={0.4} />)
+    const bar = screen.getByRole('progressbar', { name: 'Loading' })
+    const [x, y, width, height] = bar.querySelector('svg')!.getAttribute('viewBox')!.split(' ').map(Number)
+    expect(bar.getAttribute('data-m3e-variant')).toBe('contained')
+    expect(bar.getAttribute('aria-valuenow')).toBe('0.4')
+    expect(bar.querySelectorAll('path')).toHaveLength(1)
+    expect(width).toBeCloseTo(100 * 38 / 48)
+    expect(height).toBe(width)
+    expect(x + width / 2).toBe(50)
+    expect(y + height / 2).toBe(50)
+
+    rerender(<LoadingIndicator variant="contained" aria-label="Loading" />)
+    expect(bar.hasAttribute('aria-valuenow')).toBe(false)
+    expect(bar.querySelectorAll('path')).toHaveLength(7)
   })
 
   it('supports a custom max', () => {

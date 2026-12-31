@@ -9,7 +9,7 @@ describe('FabMenu server rendering', () => {
   it('renders deterministic collapsed markup with no inline styles injected as <style> tags', () => {
     const render = () =>
       renderToString(
-        <FabMenu triggerLabel="Create" icon={<svg />} closeIcon={<svg />}>
+        <FabMenu triggerLabel="Create" icon={<svg />} closeIcon={<svg />} size="medium" colorStyle="secondary">
           <FabMenuItem icon={<svg />}>Edit</FabMenuItem>
         </FabMenu>,
       )
@@ -17,6 +17,8 @@ describe('FabMenu server rendering', () => {
     expect(first).toBe(render())
     expect(first).toContain('aria-expanded="false"')
     expect(first).toContain('inert=""')
+    expect(first).toContain('data-m3e-size="medium"')
+    expect(first).toContain('data-m3e-color-style="secondary"')
     expect(first).not.toContain('<style')
   })
 

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 
 import { createRef, useState } from 'react'
-import { cleanup, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeAll, vi } from 'vitest'
 import { BottomSheet } from '../../../src/components/BottomSheet'
@@ -44,6 +44,33 @@ describe('BottomSheet', () => {
       <BottomSheet {...NAME} data-testid="sheet" value="expanded" onValueChange={() => {}} />,
     )
     expect(screen.getByTestId('sheet').hasAttribute('open')).toBe(true)
+  })
+
+  it('reveals half the modal content height up to half the viewport and remeasures on resize', () => {
+    const sheetWithState = (value: BottomSheetState) => (
+      <BottomSheet {...NAME} value={value} onValueChange={() => {}} dragHandle={false}>
+        Short content
+      </BottomSheet>
+    )
+    const { container, rerender } = render(sheetWithState('hidden'))
+    const sheet = container.querySelector<HTMLElement>('.m3e-bottom-sheet__container')!
+    const content = container.querySelector<HTMLElement>('.m3e-bottom-sheet__content-body')!
+    const measure = vi.spyOn(content, 'scrollHeight', 'get').mockReturnValue(120)
+    const partialHeight = '--m3e-bottom-sheet-partial-height'
+    try {
+      rerender(sheetWithState('partiallyExpanded'))
+      expect(sheet.style.getPropertyValue(partialHeight)).toBe('min(50dvh, 60px)')
+      measure.mockReturnValue(240)
+      fireEvent(window, new Event('resize'))
+      expect(sheet.style.getPropertyValue(partialHeight)).toBe('min(50dvh, 120px)')
+      rerender(sheetWithState('expanded'))
+      expect(sheet.style.getPropertyValue(partialHeight)).toBe('')
+      rerender(sheetWithState('partiallyExpanded'))
+      rerender(sheetWithState('hidden'))
+      expect(sheet.style.getPropertyValue(partialHeight)).toBe('')
+    } finally {
+      measure.mockRestore()
+    }
   })
 
   it('never opens the standard variant as a dialog', () => {
@@ -282,8 +309,8 @@ describe('BottomSheet', () => {
       </BottomSheet>,
     )
 
-    const content = screen.getByText('Sheet body').parentElement
-    expect(content?.className).toBe('m3e-bottom-sheet__content')
+    const content = screen.getByText('Sheet body').closest('.m3e-bottom-sheet__content')
+    expect(content).not.toBeNull()
   })
 
   it('passes native attributes through to the root', () => {

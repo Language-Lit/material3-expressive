@@ -16,7 +16,8 @@ export function TextAreaExample() {
         Text areas
       </Text>
       <Text as="p" variant="bodyMedium">
-        The same field chrome as TextField around a native multiline control.
+        The same Expressive (or baseline standard) field chrome as TextField
+        around a native multiline control.
       </Text>
 
       <div className="text-area-example__row">
@@ -28,6 +29,13 @@ export function TextAreaExample() {
           supportingText="Tell us what worked and what didn't"
         />
         <TextArea variant="outlined" label="Notes" rows={4} error supportingText="Required" />
+        <TextArea
+          variant="outlined"
+          appearance="standard"
+          label="Baseline notes"
+          rows={4}
+          defaultValue="Cutout notch"
+        />
       </div>
 
       <div className="text-area-example__row">

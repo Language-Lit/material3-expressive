@@ -36,15 +36,21 @@ describe('Button server rendering', () => {
   it('hydrates without changing markup or injecting styles', async () => {
     const tree = (
       <Button
+        toggle
+        defaultSelected
         variant="tonal"
         size="medium"
         trailingIcon={<Icon source="arrow_forward" mirrored />}
+        selectedTrailingIcon={<Icon source="check" />}
         aria-describedby="continue-help"
       >
         Continue
       </Button>
     )
     const serverHtml = renderToString(tree)
+    expect(serverHtml).toContain('aria-pressed="true"')
+    expect(serverHtml).toContain('data-m3e-selected="true"')
+    expect(serverHtml).toContain('>check<')
     const container = document.createElement('div')
     container.innerHTML = serverHtml
     document.body.append(container)

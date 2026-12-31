@@ -9,15 +9,15 @@ Reviewed: 2026-07-20
 - Material Design split button component guide, accessed 2026-07-20:
   <https://m3.material.io/components/split-buttons/overview>
 - Pinned current AndroidX `SplitButton.kt`, accessed 2026-07-20:
-  <https://android.googlesource.com/platform/frameworks/support/+/225f50d42bf0adeb2abf4b6109befb5ab6ce4efc/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/SplitButton.kt>
+  <https://android.googlesource.com/platform/frameworks/support/+/35c039a510f61d107b3d6d3abc110e730960613d/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/SplitButton.kt>
 - Pinned generated AndroidX `SplitButtonXSmallTokens` through
   `SplitButtonXLargeTokens`, accessed 2026-07-20:
-  <https://android.googlesource.com/platform/frameworks/support/+/225f50d42bf0adeb2abf4b6109befb5ab6ce4efc/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/SplitButtonSmallTokens.kt>
+  <https://android.googlesource.com/platform/frameworks/support/+/35c039a510f61d107b3d6d3abc110e730960613d/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/SplitButtonSmallTokens.kt>
 - WAI-ARIA APG button guidance, accessed 2026-07-20:
   <https://www.w3.org/WAI/ARIA/apg/patterns/button/>
 
 Supported Material baseline: AndroidX Material 3 branch revision
-`225f50d42bf0adeb2abf4b6109befb5ab6ce4efc`.
+`35c039a510f61d107b3d6d3abc110e730960613d`.
 
 ## Anatomy and content
 
@@ -35,6 +35,10 @@ Supported Material baseline: AndroidX Material 3 branch revision
   (a text-only split button isn't offered).
 - Five sizes (`extra-small`, `small`, `medium`, `large`, `extra-large`),
   matching `SplitButtonXSmallTokens` through `SplitButtonXLargeTokens`.
+  The visual heights are 32/40/56/96/136px and both native buttons reserve at
+  least 48×48px. Leading icon gaps are 4/8/8/12/16px. The trailing icon and
+  padding produce widths of 48/48/56/96/136px across the five sizes.
+- Disabled content uses `onSurface` at 38% across the four variants.
 - The leading button's trailing corners and the trailing button's leading
   corners share a small "inner corner" radius that visibly *expands* on
   hover/press (the opposite of `Button`'s own round-to-square press morph

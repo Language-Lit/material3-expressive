@@ -79,7 +79,7 @@ function warnForInvalidProps({
   }
   if (variant === 'modal' && peekHeight !== undefined) {
     warn(
-      'peekHeight applies to the standard variant only; a modal sheet anchors its partially expanded state at half its container.',
+      'peekHeight applies to the standard variant only; a partially expanded modal reveals half its natural height, capped at half the viewport.',
     )
   }
   if (!hasAccessibleName) {
@@ -154,6 +154,8 @@ function BottomSheetRender(
 ) {
   const rootRef = useRef<HTMLElement | null>(null)
   const containerRef = useRef<HTMLDivElement | null>(null)
+  const contentRef = useRef<HTMLDivElement | null>(null)
+  const handleRef = useRef<HTMLButtonElement | null>(null)
   const sessionRef = useRef<DragSession | null>(null)
   // Suppresses the settle transition while a finger is down, so the sheet
   // tracks the pointer instead of easing toward each intermediate offset.
@@ -199,6 +201,40 @@ function BottomSheetRender(
     if (isOpen && !dialogEl.open) dialogEl.showModal()
     else if (!isOpen && dialogEl.open) dialogEl.close()
   }, [isModal, isOpen])
+
+  useEffect(() => {
+    const container = containerRef.current
+    const content = contentRef.current
+    if (!isModal || resolvedValue !== 'partiallyExpanded' || !container || !content) return
+
+    const view = container.ownerDocument.defaultView
+    const handle = handleRef.current
+    const property = '--m3e-bottom-sheet-partial-height'
+    const measure = () => {
+      // Observe the natural-height child, which keeps its size inside the capped scroller.
+      const contentHeight = content.scrollHeight
+      const styles = view?.getComputedStyle(container)
+      const inset = ['padding-block-start', 'padding-block-end', 'border-block-start-width', 'border-block-end-width']
+        .reduce((total, name) => total + (parseFloat(styles?.getPropertyValue(name) ?? '') || 0), 0)
+      const sheetHeight = contentHeight + (handle?.offsetHeight ?? 0) + inset
+      if (sheetHeight > 0) {
+        container.style.setProperty(property, `min(50dvh, ${sheetHeight / 2}px)`)
+      } else {
+        container.style.removeProperty(property)
+      }
+    }
+    measure()
+
+    const observer = typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(measure)
+    observer?.observe(content)
+    if (handle) observer?.observe(handle)
+    view?.addEventListener('resize', measure)
+    return () => {
+      observer?.disconnect()
+      view?.removeEventListener('resize', measure)
+      container.style.removeProperty(property)
+    }
+  }, [isModal, resolvedValue, dragHandle])
 
   // The native `close` event is the single path back to the controlled value,
   // firing for Escape and for the scrim handler's own `close()` call alike.
@@ -337,6 +373,7 @@ function BottomSheetRender(
     >
       {dragHandle && (
         <button
+          ref={handleRef}
           type="button"
           className="m3e-bottom-sheet__drag-handle"
           aria-label={activationLabel(resolvedValue, variant)}
@@ -352,7 +389,7 @@ function BottomSheetRender(
         </button>
       )}
       <div className="m3e-bottom-sheet__content" id={`${sheetId}-content`}>
-        {children}
+        {isModal ? <div ref={contentRef} className="m3e-bottom-sheet__content-body">{children}</div> : children}
       </div>
     </div>
   )

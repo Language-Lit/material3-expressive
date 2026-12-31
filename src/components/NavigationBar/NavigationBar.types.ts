@@ -25,8 +25,12 @@ export interface NavigationItem {
   readonly badge?: ReactNode
 }
 
+export type NavigationBarItemLayout = 'vertical' | 'horizontal' | 'adaptive'
+
 interface NavigationBarOwnProps {
   readonly items: readonly NavigationItem[]
+  /** Defaults to vertical. Adaptive uses horizontal items from 600px. */
+  readonly itemLayout?: NavigationBarItemLayout
   /** Controlled selected value. Omit for uncontrolled `defaultValue`. */
   readonly value?: string
   /** Initial selected value when uncontrolled. Defaults to the first item's value. */

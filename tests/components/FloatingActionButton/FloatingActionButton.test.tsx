@@ -7,6 +7,7 @@ import { afterEach, vi } from 'vitest'
 import {
   FloatingActionButton,
   Icon,
+  type FloatingActionButtonColorStyle,
   type FloatingActionButtonProps,
   type FloatingActionButtonSize,
 } from '../../../src'
@@ -26,6 +27,7 @@ describe('FloatingActionButton', () => {
     expect(button.getAttribute('class')).toBe('m3e-fab')
     expect(button.getAttribute('data-m3e-size')).toBe('standard')
     expect(button.getAttribute('data-m3e-elevation')).toBe('default')
+    expect(button.getAttribute('data-m3e-color-style')).toBe('primaryContainer')
     expect(button.getAttribute('data-m3e-extended')).toBe('false')
     expect(button.getAttribute('data-m3e-toggle')).toBe('false')
     expect(button.hasAttribute('data-m3e-selected')).toBe(false)
@@ -47,6 +49,22 @@ describe('FloatingActionButton', () => {
     },
   )
 
+  it.each([
+    'primaryContainer', 'secondaryContainer', 'tertiaryContainer', 'primary', 'secondary', 'tertiary',
+  ] satisfies readonly FloatingActionButtonColorStyle[])(
+    'keeps the %s color style during toggle selection',
+    async (colorStyle) => {
+      const user = userEvent.setup()
+      render(<FloatingActionButton aria-label="Open actions" icon={<Icon source="add" />} toggle colorStyle={colorStyle} />)
+      const button = screen.getByRole('button', { name: 'Open actions' })
+      expect(button.getAttribute('data-m3e-color-style')).toBe(colorStyle)
+      expect(button.getAttribute('data-m3e-selected')).toBe('false')
+      await user.click(button)
+      expect(button.getAttribute('data-m3e-color-style')).toBe(colorStyle)
+      expect(button.getAttribute('data-m3e-selected')).toBe('true')
+    },
+  )
+
   it('creates an extended layout from a label and supports visual collapse', () => {
     const { rerender } = render(
       <FloatingActionButton icon={<Icon source="edit" />} label="Compose" size="medium" />,
@@ -62,9 +80,11 @@ describe('FloatingActionButton', () => {
         label="Compose"
         size="medium"
         expanded={false}
+        colorStyle="secondary"
       />,
     )
     expect(button.getAttribute('data-m3e-expanded')).toBe('false')
+    expect(button.getAttribute('data-m3e-color-style')).toBe('secondary')
     expect(screen.getByRole('button', { name: 'Compose' })).toBe(button)
   })
 

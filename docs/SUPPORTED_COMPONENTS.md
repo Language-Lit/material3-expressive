@@ -25,7 +25,7 @@ This release contains **41 conformant components**. Only rows with
 | [`Switch`](components/Switch.md) | input | `conformant` | `T13` | — |
 | [`Slider`](components/Slider.md) | input | `conformant` | `T39` | — |
 | [`DatePicker`](components/DatePicker.md) | input | `experimental` | `T66` | `TextField` |
-| [`TimePicker`](components/TimePicker.md) | input | `experimental` | `T66` | `Button`, `Dialog`, `TextField` |
+| [`TimePicker`](components/TimePicker.md) | input | `experimental` | `T66` | `Button`, `Dialog`, `IconButton`, `Text`, `TextField` |
 | [`DateTimePicker`](components/DateTimePicker.md) | input | `experimental` | `T66` | `DatePicker`, `TimePicker` |
 | [`TextField`](components/TextField.md) | input | `conformant` | `T14` | — |
 | [`TextArea`](components/TextArea.md) | input | `conformant` | `T14` | `TextField` |
@@ -47,10 +47,10 @@ This release contains **41 conformant components**. Only rows with
 | [`CircularProgress`](components/CircularProgress.md) | feedback | `conformant` | `T21` | — |
 | [`WavyProgress`](components/WavyProgress.md) | feedback | `conformant` | `T21` | — |
 | [`LoadingIndicator`](components/LoadingIndicator.md) | feedback | `conformant` | `T22` | — |
-| [`ButtonGroup`](components/ButtonGroup.md) | action | `conformant` | `T23` | — |
+| [`ButtonGroup`](components/ButtonGroup.md) | action | `conformant` | `T23` | `IconButton`, `Menu` |
 | [`SplitButton`](components/SplitButton.md) | action | `conformant` | `T23` | — |
 | [`FloatingToolbar`](components/FloatingToolbar.md) | navigation | `conformant` | `T24` | — |
-| [`FabMenu`](components/FabMenu.md) | navigation | `conformant` | `T24` | — |
+| [`FabMenu`](components/FabMenu.md) | navigation | `conformant` | `T24` | `Text` |
 
 The machine-readable source also records ownership paths and public exports:
 [`component-inventory.json`](component-inventory.json). Detailed Material sources,

@@ -1,10 +1,21 @@
-import { useState } from 'react'
-import { Icon, Surface, Text, TextField } from '@language-lit/material3-expressive'
+import { useState, type CSSProperties } from 'react'
+import { Icon, IconButton, Surface, Text, TextField } from '@language-lit/material3-expressive'
+
+const connectedTopStyle = {
+  '--m3e-comp-text-field-expressive-container-shape': '16px 16px 4px 4px',
+} as CSSProperties
+
+const connectedBottomStyle = {
+  '--m3e-comp-text-field-expressive-container-shape': '4px 4px 16px 16px',
+} as CSSProperties
 
 export function TextFieldExample() {
   const [name, setName] = useState('')
   const [email, setEmail] = useState('ada@example.com')
-  const [query, setQuery] = useState('')
+  const [query, setQuery] = useState('Material 3')
+  const [firstName, setFirstName] = useState('')
+  const [lastName, setLastName] = useState('')
+  const [budget, setBudget] = useState('1200')
 
   return (
     <Surface
@@ -18,8 +29,10 @@ export function TextFieldExample() {
         Text fields
       </Text>
       <Text as="p" variant="bodyMedium">
-        Native inputs with a floating label driven by true focus and value
-        state, in both the filled and outlined variants.
+        Material 3 Expressive filled and outlined inputs with rounded 16px
+        containers, inside floating labels, inset focus outlines, affixes,
+        counters, interactive trailing buttons, connected grouping, and
+        baseline opt-in.
       </Text>
 
       <div className="text-field-example__row">
@@ -28,6 +41,8 @@ export function TextFieldExample() {
           value={name}
           onChange={(event) => setName(event.currentTarget.value)}
           supportingText="As it appears on your ticket"
+          counter={`${name.length} / 40`}
+          maxLength={40}
         />
         <TextField
           variant="outlined"
@@ -46,13 +61,60 @@ export function TextFieldExample() {
           type="search"
           value={query}
           onChange={(event) => setQuery(event.currentTarget.value)}
-          trailingIcon={<Icon source="search" />}
+          leadingIcon={<Icon source="search" />}
+          trailingIcon={
+            query ? (
+              <IconButton
+                aria-label="Clear search"
+                size="small"
+                onClick={() => setQuery('')}
+              >
+                <Icon source="close" />
+              </IconButton>
+            ) : null
+          }
+        />
+        <TextField
+          label="Budget"
+          prefix="$"
+          suffix="USD"
+          value={budget}
+          onChange={(event) => setBudget(event.currentTarget.value)}
+          supportingText="Monthly limit"
         />
         <TextField
           label="Promo code"
           error
           defaultValue="EXPIRED10"
           supportingText="This code has expired"
+        />
+      </div>
+
+      <div className="text-field-example__row">
+        <div style={{ display: 'grid', gap: '2px' }}>
+          <TextField
+            label="First name"
+            value={firstName}
+            onChange={(event) => setFirstName(event.currentTarget.value)}
+            style={connectedTopStyle}
+          />
+          <TextField
+            label="Last name"
+            value={lastName}
+            onChange={(event) => setLastName(event.currentTarget.value)}
+            style={connectedBottomStyle}
+          />
+        </div>
+        <TextField
+          appearance="standard"
+          label="Baseline filled"
+          defaultValue="Indicator line"
+        />
+        <TextField
+          variant="outlined"
+          appearance="standard"
+          label="Baseline outlined"
+          defaultValue="Cutout notch"
         />
       </div>
 

@@ -30,9 +30,10 @@ import '@language-lit/material3-expressive/styles.css'
   — `label` is a plain string, not a node, since it also becomes the
   trigger's own displayed value, the same way a native `<select>`'s
   `<option>` text is inherently plain text too.
-- `label`, `variant` (`"filled"` default, or `"outlined"`), `leadingIcon`,
-  `supportingText`, `error`, `disabled` all mirror `TextField`'s own prop
-  names and defaults exactly.
+- `label`, `variant` (`"filled"` default, or `"outlined"`), `appearance`
+  (`"expressive"` default, or `"standard"`), `leadingIcon`, `supportingText`,
+  `error`, `disabled` all mirror `TextField`'s own prop names and defaults
+  exactly.
 - `open`/`defaultOpen`/`onOpenChange` control the popup listbox, following
   the same shape, if you need to observe or drive it directly.
 - The forwarded ref points at the visible trigger `input` — read-only, not

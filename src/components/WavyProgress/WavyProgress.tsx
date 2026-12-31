@@ -1,4 +1,4 @@
-import { forwardRef, type CSSProperties, type ForwardedRef, type ReactElement } from 'react'
+import { forwardRef, useState, type CSSProperties, type ForwardedRef, type ReactElement } from 'react'
 import type { WavyProgressProps } from './WavyProgress.types'
 import {
   CIRCULAR_CIRCLE_PATH,
@@ -46,6 +46,10 @@ function WavyProgressRender(
   const determinate = value != null
   const coercedValue = determinate ? Math.min(Math.max(value as number, 0), max) : 0
   const progressFraction = max > 0 ? coercedValue / max : 0
+  const [lastProgress, setLastProgress] = useState(progressFraction)
+  if (determinate && !Object.is(lastProgress, progressFraction)) setLastProgress(progressFraction)
+  // Preserve the determinate geometry until its layer has faded out.
+  const visualProgress = determinate ? progressFraction : lastProgress
   const amplitudeFraction = amplitudeFractionFor(progressFraction)
   const renderedAmplitudeFraction = determinate ? amplitudeFraction : 1
 
@@ -64,11 +68,9 @@ function WavyProgressRender(
   }
 
   if (shape === 'circular') {
-    const sweepPct = progressFraction * 100
-    const trackSpacingPct = circularTrackSpacingPct(progressFraction)
+    const sweepPct = visualProgress * 100
+    const trackSpacingPct = circularTrackSpacingPct(visualProgress)
     const trackOnLenPct = Math.max(0, 100 - sweepPct - 2 * trackSpacingPct)
-    const showIndicator = !determinate || sweepPct > 0
-    const showTrack = determinate && trackOnLenPct > 0
     return (
       <div {...rootProps}>
         <svg
@@ -78,7 +80,7 @@ function WavyProgressRender(
           height={CIRCULAR_DIAMETER}
           aria-hidden="true"
         >
-          {showTrack && (
+          <g className="m3e-wavy-progress__determinate">
             <path
               className="m3e-wavy-progress__track"
               d={CIRCULAR_CIRCLE_PATH}
@@ -86,36 +88,37 @@ function WavyProgressRender(
               style={{
                 strokeDasharray: `${trackOnLenPct} ${100 - trackOnLenPct}`,
                 strokeDashoffset: -(sweepPct + trackSpacingPct),
+                opacity: trackOnLenPct > 0 ? undefined : 0,
               }}
             />
-          )}
-          <g className="m3e-wavy-progress__global-rotate">
+            <g className="m3e-wavy-progress__wave-rotate">
+              <path
+                className="m3e-wavy-progress__indicator m3e-wavy-progress__sweep m3e-wavy-progress__wave"
+                d={renderedAmplitudeFraction === 0 ? CIRCULAR_CIRCLE_PATH : CIRCULAR_WAVE_PATH}
+                pathLength={100}
+                vectorEffect="non-scaling-stroke"
+                style={{
+                  strokeDasharray: `${sweepPct} ${100 - sweepPct}`,
+                  opacity: sweepPct > 0 ? undefined : 0,
+                }}
+              />
+            </g>
+          </g>
+          <g className="m3e-wavy-progress__indeterminate m3e-wavy-progress__global-rotate">
             <g className="m3e-wavy-progress__additional-rotate">
-              {!determinate && (
+              <path
+                className="m3e-wavy-progress__track m3e-wavy-progress__track-sweep"
+                d={CIRCULAR_CIRCLE_PATH}
+                pathLength={100}
+              />
+              <g className="m3e-wavy-progress__wave-rotate">
                 <path
-                  className="m3e-wavy-progress__track m3e-wavy-progress__track-sweep"
-                  d={CIRCULAR_CIRCLE_PATH}
+                  className="m3e-wavy-progress__indicator m3e-wavy-progress__sweep m3e-wavy-progress__wave"
+                  d={CIRCULAR_WAVE_PATH}
                   pathLength={100}
+                  vectorEffect="non-scaling-stroke"
                 />
-              )}
-              {showIndicator && (
-                <g className="m3e-wavy-progress__wave-rotate">
-                  <path
-                    className="m3e-wavy-progress__indicator m3e-wavy-progress__sweep m3e-wavy-progress__wave"
-                    d={renderedAmplitudeFraction === 0 ? CIRCULAR_CIRCLE_PATH : CIRCULAR_WAVE_PATH}
-                    pathLength={100}
-                    vectorEffect="non-scaling-stroke"
-                    style={
-                      determinate
-                        ? {
-                            strokeDasharray: `${sweepPct} ${100 - sweepPct}`,
-                            strokeDashoffset: 0,
-                          }
-                        : undefined
-                    }
-                  />
-                </g>
-              )}
+              </g>
             </g>
           </g>
         </svg>
@@ -123,7 +126,7 @@ function WavyProgressRender(
     )
   }
 
-  const pct = progressFraction * 100
+  const pct = visualProgress * 100
 
   const wave = (path: string) => (
     <svg
@@ -139,36 +142,34 @@ function WavyProgressRender(
 
   return (
     <div {...rootProps}>
-      {determinate ? (
-        <>
-          <div
-            className="m3e-wavy-progress__track"
-            style={{
-              insetInlineStart: `calc(${pct}% + var(--m3e-comp-wavy-progress-linear-track-gap))`,
-            }}
-          />
-          <div className="m3e-wavy-progress__wave-clip" style={{ inlineSize: `${pct}%` }}>
-            {wave(
-              amplitudeFraction === 0 ? LINEAR_FLAT_PATH_DETERMINATE : LINEAR_WAVE_PATH_DETERMINATE,
-            )}
+      <div
+        className="m3e-wavy-progress__track"
+        style={{
+          insetInlineStart: determinate
+            ? `calc(${pct}% + var(--m3e-comp-wavy-progress-linear-track-gap))`
+            : '0%',
+        }}
+      />
+      <div className="m3e-wavy-progress__determinate">
+        <div className="m3e-wavy-progress__wave-clip" style={{ inlineSize: `${pct}%` }}>
+          {wave(
+            renderedAmplitudeFraction === 0 ? LINEAR_FLAT_PATH_DETERMINATE : LINEAR_WAVE_PATH_DETERMINATE,
+          )}
+        </div>
+        <span className="m3e-wavy-progress__stop" />
+      </div>
+      <div className="m3e-wavy-progress__indeterminate">
+        <div className="m3e-wavy-progress__indeterminate-bar1">
+          <div className="m3e-wavy-progress__wave-clip">
+            {wave(LINEAR_WAVE_PATH_INDETERMINATE)}
           </div>
-          <span className="m3e-wavy-progress__stop" />
-        </>
-      ) : (
-        <>
-          <div className="m3e-wavy-progress__track" />
-          <div className="m3e-wavy-progress__indeterminate-bar1">
-            <div className="m3e-wavy-progress__wave-clip">
-              {wave(LINEAR_WAVE_PATH_INDETERMINATE)}
-            </div>
+        </div>
+        <div className="m3e-wavy-progress__indeterminate-bar2">
+          <div className="m3e-wavy-progress__wave-clip">
+            {wave(LINEAR_WAVE_PATH_INDETERMINATE)}
           </div>
-          <div className="m3e-wavy-progress__indeterminate-bar2">
-            <div className="m3e-wavy-progress__wave-clip">
-              {wave(LINEAR_WAVE_PATH_INDETERMINATE)}
-            </div>
-          </div>
-        </>
-      )}
+        </div>
+      </div>
     </div>
   )
 }

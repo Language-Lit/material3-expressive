@@ -314,3 +314,20 @@ component-token registration is re-pinned from `225f50d42bf0adeb2abf4b6109befb5a
 snapshot, giving the primitive tranche one comparable source snapshot; the
 original T38 audit stands unchanged, because the two revisions carry identical
 bytes for every file this record cites.
+
+## Expressive refresh (T77 — 2026-12-31)
+
+Re-pinned to `androidx-main` `35c039a510f61d107b3d6d3abc110e730960613d`
+(`ChipsTokens` `VERSION: 41.1.19`, 40 generated declarations: 4 read / 36
+unread) and `https://m3.material.io/components/chips/specs` (accessed
+2026-12-31). Defaulted selectable `filter` and `input` chips to
+`shape="expressive"` (retaining `shape="standard"` for baseline and baseline
+`assist`/`suggestion` compatibility), made people chips (`kind="input"` with
+`avatar` under `shape="expressive"`) fully rounded (`cornerFull`) in both
+unselected and selected states, resolved Expressive selected `input` leading
+icons to `onSecondaryContainer`, applied `0.1` opacity to both Expressive flat
+unselected disabled outlines and Expressive selected disabled containers,
+set the Expressive keyboard focus ring to `3px` (`2px` offset), painted the
+`0.16` dragged state layer alongside Level 4 elevation, and aligned
+trailing-only Expressive filter leading padding to `16px`
+(`FilterPaddingLeading`). See ADR 0046.

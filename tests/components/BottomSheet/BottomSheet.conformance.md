@@ -122,11 +122,10 @@ and the sheet still renders.
 `hidden`, `partiallyExpanded`, and `expanded`, mapping `SheetValue` one to one.
 
 The partial anchor is variant-specific in the source and is reproduced as such.
-A modal sheet anchors at `fullHeight - min(fullHeight / 2, sheetHeight)`, so it
-reveals the lesser of half the container and its own content; `max-block-size:
-50%` expresses that minimum exactly, because a shorter sheet keeps its content
-height. A standard sheet anchors at `layoutHeight - peekHeightPx`, a fixed
-visible band, so it is a `block-size` rather than a maximum.
+Following AndroidX change `02b1dbcaeb`, a modal sheet reveals the lesser of
+half the viewport and half its natural height, including the drag handle.
+Before measurement it uses a 50% CSS cap. A standard sheet anchors at
+`layoutHeight - peekHeightPx` and uses a fixed `block-size`.
 
 A standard sheet has no hidden anchor by default: the source's
 `rememberBottomSheetScaffoldState` builds its state with

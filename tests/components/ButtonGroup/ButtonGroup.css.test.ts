@@ -24,6 +24,27 @@ describe('ButtonGroup stylesheet contract', () => {
     expect(css).toContain('var(--m3e-sys-motion-expressive-fast-spatial-easing)')
   })
 
+  it('scopes press and neighbor scaling to standard groups', () => {
+    for (const match of css.matchAll(/([^{}]+)\{[^{}]*transform: scale\(/g)) {
+      expect(match[1]).toContain('[data-m3e-variant="standard"]')
+    }
+  })
+
+  it('uses connected spacing and lets only supported direct children morph', () => {
+    expect(css).toContain('gap: var(--m3e-comp-button-group-connected-between-space)')
+    expect(css).toContain('> button:is(.m3e-button, .m3e-icon-button)')
+    expect(css).toContain('> :is(.m3e-button__container, .m3e-icon-button__container)')
+    for (const size of ['extra-small', 'small', 'medium', 'large', 'extra-large']) {
+      expect(css).toContain(`var(--m3e-comp-button-group-connected-${size}-inner-corner)`)
+      expect(css).toContain(`var(--m3e-comp-button-group-connected-${size}-pressed-inner-corner)`)
+    }
+    expect(css).toMatch(/:first-child[^{}]+\{\s*border-start-start-radius: var\(--m3e-button-group-outer-corner\)/)
+    expect(css).toMatch(/:last-child[^{}]+\{\s*border-start-end-radius: var\(--m3e-button-group-outer-corner\)/)
+    expect(css).toMatch(/:active:not\(:disabled\)[^{}]*\{\s*--m3e-button-group-current-inner-corner: var\(--m3e-button-group-pressed-inner-corner\)/)
+    expect(css).toContain(':is([data-m3e-selected="true"], [aria-pressed="true"])')
+    expect(css).toContain('border-radius: min(var(--m3e-comp-button-group-connected-selected-corner)')
+  })
+
   it('becomes immediate under reduced motion', () => {
     expect(css).toContain('@media (prefers-reduced-motion: reduce)')
     expect(css).toContain('transition: none')

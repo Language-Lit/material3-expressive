@@ -1,13 +1,13 @@
 # TimePicker conformance
 
 Status: experimental
-Task: T66
+Task: T66, refreshed in T78
 
 Promotion gate: claim conformance only after the repository-wide verifier and
 browser matrix pass against the integrated picker family and canonical
 playground examples.
 
-## Pinned sources
+## Original dial and input source ledger
 
 AndroidX Material 3 revision
 `8a0ee86845b2fb7c56fc5786971ecb687ad85527`, accessed 2026-09-12:
@@ -28,19 +28,34 @@ The implementation source is [TimePicker.kt](https://android.googlesource.com/pl
 declarations, 36 input token declarations, all 37 named behavior tests, and all
 eight screenshot cases. There are no omitted source tests in the ledger.
 
+## Source refresh
+
+T78 uses AndroidX Material 3 revision
+`35c039a510f61d107b3d6d3abc110e730960613d`, accessed 2026-12-31.
+`ClockDisplayNumbers` groups the hour and minute selectors
+([`5e7904ae97`](https://github.com/androidx/androidx/commit/5e7904ae97)).
+Scrollable selection follows `TimeScrollImpl` and `ScrollField`
+([`TimePicker.kt`](https://android.googlesource.com/platform/frameworks/support/+/35c039a510f61d107b3d6d3abc110e730960613d/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/TimePicker.kt),
+[`ScrollField.kt`](https://android.googlesource.com/platform/frameworks/support/+/35c039a510f61d107b3d6d3abc110e730960613d/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/ScrollField.kt)).
+The web uses finite native scroll columns, with the 120px viewport and
+16px visual gap, 40px selected item treatment, and 48px interactive targets.
+The scroll mode inherits the component's value, bounds, locale, disabled,
+read-only, and form behavior.
+
 ## Public source-surface disposition
 
 | Pinned source surface | Web disposition |
 | --- | --- |
 | `TimePicker(state)` and default overload | `TimePicker` in `dial` mode |
 | `TimeInput(state)` | The same component in `input` mode |
+| `TimeScrollImpl` / `ScrollField` | The same component in `scroll` mode |
 | `TimePickerState` / `rememberTimePickerState` | Controlled and uncontrolled `HH:mm` props |
 | `TimePickerLayoutType.Vertical` | Default `layout="vertical"` dial stack |
 | `TimePickerLayoutType.Horizontal` | Explicit `layout="horizontal"` clock-and-dial row with horizontal period control |
 | `TimePickerColors` / `TimePickerDefaults.colors` | Default registration and scoped component-token overrides |
 | `TimePickerDefaults.periodToggle` | Localized two-state Button composition |
 | `TimePickerDefaults.layoutType` | Deterministic vertical default; callers choose horizontal for landscape containers |
-| `ClockDisplay` / `TimeSelector` | Two real selector Buttons with pressed state |
+| `ClockDisplay` / `TimeSelector` | Two radio Buttons in a named group with a roving tab stop |
 | `ClockFace` / `ClockDial` | Pointer-aware radio group and sourced selector geometry |
 | `PeriodToggle` | Real AM/PM Buttons with bounded availability |
 | `TimePickerSelectionMode` | Internal hour/minute selection with focus transfer |
@@ -64,6 +79,17 @@ not an Android source entry.
   Period changes choose the nearest allowed time in the target period.
 - Controlled props remain prop-owned. Uncontrolled values initialize once,
   emit exact changes, and restore on an uncancelled form reset.
+
+## Scroll columns
+
+- The hour and minute groups center the selected value and expose one tab
+  stop each. Click, ArrowUp, ArrowDown, Home, End, and native scroll snap
+  all use the same candidates. Disabled rows cannot be committed.
+- The mode control switches between keyboard input and the previous picker
+  surface. Modal edits stage across the mode switch and commit on Confirm.
+- The selected pill uses `primaryContainer` and `onPrimaryContainer`.
+  Forced colors use Highlight and HighlightText. Centering after keyboard
+  interaction or controlled updates is immediate.
 
 ## Dial, pointer, and keyboard
 

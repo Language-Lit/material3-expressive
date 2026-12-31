@@ -37,7 +37,7 @@ describe('Chip theme integration', () => {
 
     expect(registration?.task).toBe('T38')
     expect(registration?.source.revision).toBe(
-      'a90df2fc27e026b9ad2ed569f203a260c1041fab',
+      '35c039a510f61d107b3d6d3abc110e730960613d',
     )
     expect(tokens?.['container-height'].value).toBe('32px')
     expect(tokens?.['minimum-interactive-target'].value).toEqual({
@@ -51,8 +51,17 @@ describe('Chip theme integration', () => {
     expect(tokens?.['expressive-unselected-shape'].value).toEqual({
       $ref: 'sys.shape.corners.cornerMedium',
     })
+    expect(tokens?.['expressive-avatar-unselected-shape'].value).toEqual({
+      $ref: 'sys.shape.corners.cornerFull',
+    })
     expect(tokens?.['expressive-selected-shape'].value).toEqual({
       $ref: 'sys.shape.corners.cornerFull',
+    })
+    expect(tokens?.['expressive-disabled-unselected-outline-opacity'].value).toBe(0.1)
+    expect(tokens?.['expressive-disabled-selected-container-opacity'].value).toBe(0.1)
+    expect(tokens?.['expressive-focus-ring-width'].value).toBe('3px')
+    expect(tokens?.['input-expressive-selected-leading-icon-color'].value).toEqual({
+      $ref: 'sys.color.onSecondaryContainer',
     })
     expect(tokens?.['filter-flat-selected-container-color'].value).toEqual({
       $ref: 'sys.color.secondaryContainer',

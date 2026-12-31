@@ -1,2 +1,2 @@
 export { Menu } from './Menu'
-export type { MenuItem, MenuProps } from './Menu.types'
+export type { MenuAppearance, MenuColorStyle, MenuGroup, MenuItem, MenuProps } from './Menu.types'

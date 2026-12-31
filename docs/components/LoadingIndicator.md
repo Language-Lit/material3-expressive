@@ -11,7 +11,7 @@ import { LoadingIndicator } from '@language-lit/material3-expressive'
 import '@language-lit/material3-expressive/styles.css'
 
 <LoadingIndicator aria-label="Loading" value={0.4} />
-<LoadingIndicator aria-label="Loading" />
+<LoadingIndicator aria-label="Loading" variant="contained" />
 ```
 
 ## Contract
@@ -28,8 +28,13 @@ import '@language-lit/material3-expressive/styles.css'
 - Fixed `48px` intrinsic size; override
   `--m3e-comp-loading-indicator-container-width`/`-container-height` to
   resize.
-- Only the uncontained treatment is covered — there is no colored-container
-  variant.
+- `variant` accepts `uncontained` (default) or `contained`. Both support
+  determinate and indeterminate progress. The contained treatment centers
+  the 38px active SVG on a 48px circular `primaryContainer` background
+  and fills the shape with `onPrimaryContainer`. The exported type is
+  `LoadingIndicatorVariant`.
+- In forced-colors mode the contained treatment uses a `Canvas` background,
+  a `CanvasText` border, and a `CanvasText` active shape.
 
 ## Tokens and boundaries
 

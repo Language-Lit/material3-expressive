@@ -29,12 +29,73 @@ export function ChipExample() {
         Material chips
       </Text>
       <Text as="p" variant="bodyMedium">
-        Assist and suggestion actions plus selectable filter and input chips,
-        including flat, elevated, and Expressive shape treatments.
+        Material 3 Expressive filter and input chips (including fully rounded
+        people chips), plus baseline assist, suggestion, and standard-shape
+        compatibility variants.
       </Text>
 
       <Text as="h3" variant="titleMedium" emphasis="emphasized">
-        Assist and suggestion
+        Filter selection
+      </Text>
+      <div className="chip-example__row">
+        {['Grammar', 'Listening', 'Reading'].map((topic, index) => {
+          const selected = selectedTopics.includes(topic)
+          return (
+            <Chip
+              key={topic}
+              kind="filter"
+              variant={index === 1 ? 'elevated' : 'flat'}
+              selected={selected}
+              onSelectedChange={(nextSelected) => toggleTopic(topic, nextSelected)}
+              leadingIcon={selected ? <Icon source="check" /> : null}
+              trailingIcon={topic === 'Reading' ? <Icon source="description" /> : null}
+            >
+              {topic}
+            </Chip>
+          )
+        })}
+        <Chip kind="filter" defaultSelected>
+          Uncontrolled
+        </Chip>
+        <Chip kind="filter" shape="standard" defaultSelected>
+          Baseline shape
+        </Chip>
+      </div>
+
+      <Text as="h3" variant="titleMedium" emphasis="emphasized">
+        Input and people chips
+      </Text>
+      <div className="chip-example__row">
+        <Chip
+          kind="input"
+          selected={personSelected}
+          onSelectedChange={setPersonSelected}
+          avatar={<span className="chip-example__avatar">A</span>}
+          leadingIcon={<Icon source="person" />}
+          trailingIcon={<Icon source="close" />}
+        >
+          Aiko
+        </Chip>
+        <Chip
+          kind="input"
+          defaultSelected={false}
+          avatar={<span className="chip-example__avatar">K</span>}
+          trailingIcon={<Icon source="close" />}
+        >
+          Kenji
+        </Chip>
+        <Chip
+          kind="input"
+          defaultSelected
+          leadingIcon={<Icon source="bookmark" />}
+          trailingIcon={<Icon source="close" />}
+        >
+          Japanese
+        </Chip>
+      </div>
+
+      <Text as="h3" variant="titleMedium" emphasis="emphasized">
+        Assist and suggestion (baseline compatibility)
       </Text>
       <div className="chip-example__row">
         <Chip
@@ -66,57 +127,6 @@ export function ChipExample() {
           onClick={() => setLastAction('Review vocabulary')}
         >
           Review vocabulary
-        </Chip>
-      </div>
-
-      <Text as="h3" variant="titleMedium" emphasis="emphasized">
-        Filter selection
-      </Text>
-      <div className="chip-example__row">
-        {['Grammar', 'Listening', 'Reading'].map((topic, index) => {
-          const selected = selectedTopics.includes(topic)
-          return (
-            <Chip
-              key={topic}
-              kind="filter"
-              variant={index === 1 ? 'elevated' : 'flat'}
-              shape={index === 2 ? 'expressive' : 'standard'}
-              selected={selected}
-              onSelectedChange={(nextSelected) => toggleTopic(topic, nextSelected)}
-              leadingIcon={selected ? <Icon source="check" /> : null}
-              trailingIcon={topic === 'Reading' ? <Icon source="description" /> : null}
-            >
-              {topic}
-            </Chip>
-          )
-        })}
-        <Chip kind="filter" defaultSelected shape="expressive">
-          Uncontrolled
-        </Chip>
-      </div>
-
-      <Text as="h3" variant="titleMedium" emphasis="emphasized">
-        Input chips
-      </Text>
-      <div className="chip-example__row">
-        <Chip
-          kind="input"
-          selected={personSelected}
-          onSelectedChange={setPersonSelected}
-          avatar={<span className="chip-example__avatar">A</span>}
-          leadingIcon={<Icon source="person" />}
-          trailingIcon={<Icon source="close" />}
-        >
-          Aiko
-        </Chip>
-        <Chip
-          kind="input"
-          shape="expressive"
-          defaultSelected
-          leadingIcon={<Icon source="bookmark" />}
-          trailingIcon={<Icon source="close" />}
-        >
-          Japanese
         </Chip>
       </div>
 

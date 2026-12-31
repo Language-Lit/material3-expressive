@@ -1,15 +1,14 @@
 import {
   forwardRef,
   useEffect,
+  useId,
   useMemo,
   useRef,
   useState,
   type CSSProperties,
   type ForwardedRef,
-  type HTMLAttributes,
   type KeyboardEventHandler,
   type ReactElement,
-  type RefObject,
 } from 'react'
 import { createPortal } from 'react-dom'
 import { composeRefs } from '../../internal/composeRefs'
@@ -17,14 +16,6 @@ import { useAnchoredOverlay } from '../../internal/useAnchoredOverlay'
 import { useControllableState } from '../../internal/useControllableState'
 import { usePortalThemeScope } from '../../theme/contexts'
 import type { MenuItem, MenuProps } from './Menu.types'
-
-interface MenuImplementationProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
-  readonly open?: boolean
-  readonly defaultOpen?: boolean
-  readonly onOpenChange?: (open: boolean) => void
-  readonly anchorRef: RefObject<HTMLElement | null>
-  readonly items: readonly MenuItem[]
-}
 
 interface MenuComponent {
   (props: MenuProps): ReactElement | null
@@ -47,12 +38,15 @@ function MenuRender(
     defaultOpen = false,
     onOpenChange,
     anchorRef,
-    items,
+    items: flatItems,
+    groups,
+    appearance = 'expressive',
+    colorStyle = 'standard',
     className,
     style,
     id: idProp,
     ...divProps
-  }: MenuImplementationProps,
+  }: MenuProps,
   forwardedRef: ForwardedRef<HTMLDivElement>,
 ) {
   const [resolvedOpen, setOpen] = useControllableState({
@@ -75,28 +69,37 @@ function MenuRender(
   })
 
   const itemRefs = useRef<(HTMLDivElement | null)[]>([])
-  const [activeIndex, setActiveIndex] = useState(0)
+  const rootRef = useRef<HTMLDivElement>(null)
+  const contentId = useId()
+  const [focusedIndex, setActiveIndex] = useState(0)
   const typeaheadRef = useRef<{ buffer: string; timeout: ReturnType<typeof setTimeout> | undefined }>({
     buffer: '',
     timeout: undefined,
   })
 
+  const items = useMemo(() => groups?.flatMap((group) => group.items) ?? flatItems ?? [], [flatItems, groups])
   const enabledIndices = useMemo(() => enabledIndicesOf(items), [items])
+  const firstEnabledIndex = enabledIndices[0]
+  const activeIndex = enabledIndices.includes(focusedIndex) ? focusedIndex : firstEnabledIndex
   const themeScope = usePortalThemeScope()
 
-  // Move real DOM focus to the first enabled item once the menu mounts,
-  // matching the APG menu-button pattern's own real-focus-movement model
-  // (roving tabindex, not aria-activedescendant).
+  // Reset focus and typeahead for each open session, including a reopen during exit.
   useEffect(() => {
-    if (!mounted) return
-    const first = enabledIndices[0]
-    if (first === undefined) return
-    setActiveIndex(first)
-    itemRefs.current[first]?.focus()
-    // Intentionally mount-only: re-focusing on every items-array identity
-    // change would steal focus back from a user already navigating.
+    if (!mounted || !resolvedOpen) return
+    if (firstEnabledIndex === undefined) {
+      rootRef.current?.focus()
+    } else {
+      setActiveIndex(firstEnabledIndex)
+      itemRefs.current[firstEnabledIndex]?.focus()
+    }
+    const state = typeaheadRef.current
+    return () => {
+      clearTimeout(state.timeout)
+      state.buffer = ''
+    }
+    // Item updates should not steal focus during an open session.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mounted])
+  }, [mounted, resolvedOpen])
 
   if (!mounted) return null
 
@@ -107,9 +110,8 @@ function MenuRender(
 
   const focusRelative = (step: 1 | -1) => {
     if (enabledIndices.length === 0) return
-    const position = enabledIndices.indexOf(activeIndex)
-    const nextPosition =
-      position === -1 ? 0 : (position + step + enabledIndices.length) % enabledIndices.length
+    const position = activeIndex === undefined ? -1 : enabledIndices.indexOf(activeIndex)
+    const nextPosition = (position + step + enabledIndices.length) % enabledIndices.length
     moveFocus(enabledIndices[nextPosition])
   }
 
@@ -125,6 +127,7 @@ function MenuRender(
   }
 
   const handleKeyDown: KeyboardEventHandler<HTMLDivElement> = (event) => {
+    if (!resolvedOpen) return
     switch (event.key) {
       case 'ArrowDown':
         event.preventDefault()
@@ -145,13 +148,11 @@ function MenuRender(
       case 'Enter':
       case ' ':
         event.preventDefault()
-        if (items[activeIndex]) activate(items[activeIndex])
+        if (activeIndex !== undefined) activate(items[activeIndex])
         return
       case 'Tab':
-        // Do not preventDefault: the browser's own default tab-order
-        // change should proceed uninterrupted, matching the APG
-        // menu-button pattern's own "Tab moves focus on and closes the
-        // menu" behavior — no focus trap here, unlike Dialog.
+        // Resume native tab order from the trigger instead of the portal.
+        restoreFocus()
         setOpen(false)
         return
       default:
@@ -162,7 +163,7 @@ function MenuRender(
           state.timeout = setTimeout(() => {
             state.buffer = ''
           }, TYPEAHEAD_RESET_MS)
-          const position = enabledIndices.indexOf(activeIndex)
+          const position = activeIndex === undefined ? -1 : enabledIndices.indexOf(activeIndex)
           const ordered = [...enabledIndices.slice(position + 1), ...enabledIndices.slice(0, position + 1)]
           const match = ordered.find((index) => {
             const { label } = items[index]
@@ -173,56 +174,83 @@ function MenuRender(
     }
   }
 
+  const renderItem = (item: MenuItem, index: number) => {
+    const isCheckable = item.checked !== undefined
+    const hasSupportingText = item.supportingText != null
+    const itemId = `${contentId}-item-${index}`
+    const labelId = hasSupportingText ? `${itemId}-label` : undefined
+    const descriptionId = hasSupportingText ? `${itemId}-description` : undefined
+    const label = <span id={labelId} className="m3e-menu__item-label">{item.label}</span>
+    return (
+      <div
+        key={item.value}
+        ref={(node) => {
+          itemRefs.current[index] = node
+        }}
+        role={isCheckable ? 'menuitemcheckbox' : 'menuitem'}
+        aria-checked={isCheckable ? item.checked : undefined}
+        aria-disabled={item.disabled || undefined}
+        aria-labelledby={labelId}
+        aria-describedby={descriptionId}
+        tabIndex={resolvedOpen && index === activeIndex ? 0 : -1}
+        className="m3e-menu__item"
+        data-m3e-checked={isCheckable ? item.checked : undefined}
+        onClick={() => activate(item)}
+        onFocus={() => setActiveIndex(index)}
+      >
+        {item.leadingIcon != null && (
+          <span className="m3e-menu__item-icon" data-m3e-position="leading" aria-hidden="true">
+            {item.leadingIcon}
+          </span>
+        )}
+        {hasSupportingText ? (
+          <span className="m3e-menu__item-content">
+            {label}
+            <span id={descriptionId} className="m3e-menu__supporting-text">{item.supportingText}</span>
+          </span>
+        ) : label}
+        {item.trailingIcon != null && (
+          <span className="m3e-menu__item-icon" data-m3e-position="trailing" aria-hidden="true">
+            {item.trailingIcon}
+          </span>
+        )}
+      </div>
+    )
+  }
+
+  let itemIndex = 0
   return createPortal(
     <div
       {...divProps}
-      ref={composeRefs(forwardedRef, popoverRef)}
+      ref={composeRefs(forwardedRef, popoverRef, rootRef)}
       id={idProp}
       role="menu"
       className={[themeScope?.className, 'm3e-menu', className].filter(Boolean).join(' ')}
       data-m3e-color-mode={themeScope?.colorMode}
       data-m3e-open={entered}
+      data-m3e-appearance={appearance}
+      data-m3e-color-style={colorStyle}
+      data-m3e-grouped={groups?.length ? 'true' : undefined}
+      tabIndex={divProps.tabIndex ?? (activeIndex === undefined ? -1 : undefined)}
       style={{ ...themeScope?.style, ...overlayStyle, ...(style as CSSProperties) }}
       onTransitionEnd={handleTransitionEnd}
       onKeyDown={handleKeyDown}
     >
-      {items.map((item, index) => {
-        const isCheckable = item.checked !== undefined
+      {groups ? groups.map((group, index) => {
+        const labelId = group.label != null ? `${contentId}-group-${index}` : undefined
         return (
-          <div
-            key={item.value}
-            ref={(node) => {
-              itemRefs.current[index] = node
-            }}
-            role={isCheckable ? 'menuitemcheckbox' : 'menuitem'}
-            aria-checked={isCheckable ? item.checked : undefined}
-            aria-disabled={item.disabled || undefined}
-            tabIndex={index === activeIndex ? 0 : -1}
-            className="m3e-menu__item"
-            data-m3e-checked={isCheckable ? item.checked : undefined}
-            onClick={() => activate(item)}
-            onFocus={() => setActiveIndex(index)}
-          >
-            {item.leadingIcon != null && (
-              <span className="m3e-menu__item-icon" data-m3e-position="leading" aria-hidden="true">
-                {item.leadingIcon}
-              </span>
-            )}
-            <span className="m3e-menu__item-label">{item.label}</span>
-            {item.trailingIcon != null && (
-              <span className="m3e-menu__item-icon" data-m3e-position="trailing" aria-hidden="true">
-                {item.trailingIcon}
-              </span>
-            )}
+          <div key={group.id ?? index} role="group" aria-labelledby={labelId} className="m3e-menu__group">
+            {labelId && <div id={labelId} className="m3e-menu__group-label">{group.label}</div>}
+            {group.items.map((item) => renderItem(item, itemIndex++))}
           </div>
         )
-      })}
+      }) : items.map(renderItem)}
     </div>,
     document.body,
   )
 }
 
-const ForwardedMenu = forwardRef<HTMLDivElement, MenuImplementationProps>(MenuRender)
+const ForwardedMenu = forwardRef<HTMLDivElement, MenuProps>(MenuRender)
 ForwardedMenu.displayName = 'Menu'
 
 export const Menu = ForwardedMenu as MenuComponent

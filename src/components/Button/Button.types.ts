@@ -22,6 +22,35 @@ interface ButtonOwnProps {
   readonly trailingIcon?: ReactNode
 }
 
+interface MomentaryButtonProps {
+  readonly toggle?: false
+  readonly selected?: never
+  readonly defaultSelected?: never
+  readonly onSelectedChange?: never
+  readonly selectedLeadingIcon?: never
+  readonly selectedTrailingIcon?: never
+}
+
+type ToggleButtonProps = {
+  readonly toggle: true
+  /** Decorative replacement for the leading icon while selected. */
+  readonly selectedLeadingIcon?: ReactNode
+  /** Decorative replacement for the trailing icon while selected. */
+  readonly selectedTrailingIcon?: ReactNode
+} & (
+  | {
+      readonly selected: boolean
+      readonly onSelectedChange: (selected: boolean) => void
+      readonly defaultSelected?: never
+    }
+  | {
+      readonly selected?: never
+      readonly defaultSelected?: boolean
+      readonly onSelectedChange?: (selected: boolean) => void
+    }
+)
+
 /** Props for a native, form-capable Material 3 Expressive button. */
 export type ButtonProps = ButtonOwnProps &
-  Omit<ComponentPropsWithRef<'button'>, keyof ButtonOwnProps>
+  Omit<ComponentPropsWithRef<'button'>, keyof ButtonOwnProps> &
+  (MomentaryButtonProps | ToggleButtonProps)

@@ -69,9 +69,9 @@ export const defaultTextFieldTokens = {
   task: 'T14',
   source: {
     id: 'androidx-material3-text-field',
-    url: 'https://android.googlesource.com/platform/frameworks/support/+/a90df2fc27e026b9ad2ed569f203a260c1041fab/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/FilledTextFieldTokens.kt',
-    revision: 'a90df2fc27e026b9ad2ed569f203a260c1041fab',
-    accessed: '2026-07-24',
+    url: 'https://android.googlesource.com/platform/frameworks/support/+/35c039a510f61d107b3d6d3abc110e730960613d/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/FilledTextFieldTokens.kt',
+    revision: '35c039a510f61d107b3d6d3abc110e730960613d',
+    accessed: '2026-12-31',
   },
   tokens: {
     'minimum-interactive-target': {
@@ -83,6 +83,7 @@ export const defaultTextFieldTokens = {
     'content-padding': { kind: 'dimension', value: '16px' },
     'icon-content-gap': { kind: 'dimension', value: '4px' },
     'supporting-text-top-gap': { kind: 'dimension', value: '4px' },
+    'supporting-text-gap': { kind: 'dimension', value: '16px' },
 
     // Shared content roles — identical across both token files.
     'input-color': { kind: 'color', value: { $ref: 'sys.color.onSurface' } },
@@ -91,6 +92,7 @@ export const defaultTextFieldTokens = {
     'disabled-input-color': { kind: 'color', value: { $ref: 'sys.color.onSurface' } },
     'disabled-input-opacity': { kind: 'opacity', value: 0.38 },
     'placeholder-color': { kind: 'color', value: { $ref: 'sys.color.onSurfaceVariant' } },
+    'prefix-color': { kind: 'color', value: { $ref: 'sys.color.onSurfaceVariant' } },
     'label-color': { kind: 'color', value: { $ref: 'sys.color.onSurfaceVariant' } },
     'focus-label-color': { kind: 'color', value: { $ref: 'sys.color.primary' } },
     'error-label-color': { kind: 'color', value: { $ref: 'sys.color.error' } },
@@ -108,7 +110,38 @@ export const defaultTextFieldTokens = {
     'disabled-supporting-color': { kind: 'color', value: { $ref: 'sys.color.onSurface' } },
     'disabled-supporting-opacity': { kind: 'opacity', value: 0.38 },
 
-    // Filled — container fill and bottom indicator line.
+    // Expressive (T77) — sourced from m3.material.io/components/text-fields/specs
+    // (accessed 2026-12-31) and aligned with AndroidX tonalColors().
+    'expressive-container-shape': {
+      kind: 'shape', value: { $ref: 'sys.shape.corners.cornerLarge' },
+    },
+    'expressive-filled-container-color': {
+      kind: 'color', value: { $ref: 'sys.color.surfaceContainer' },
+    },
+    'expressive-filled-error-container-color': {
+      kind: 'color', value: { $ref: 'sys.color.errorContainer' },
+    },
+    'expressive-disabled-container-opacity': { kind: 'opacity', value: 0.1 },
+    'expressive-disabled-outline-opacity': { kind: 'opacity', value: 0.38 },
+    'expressive-outlined-outline-color': {
+      kind: 'color', value: { $ref: 'sys.color.outlineVariant' },
+    },
+    'expressive-focus-outline-color': {
+      kind: 'color', value: { $ref: 'sys.color.primary' },
+    },
+    'expressive-focus-outline-width': { kind: 'dimension', value: '3px' },
+    'expressive-state-layer-color': {
+      kind: 'color', value: { $ref: 'sys.color.onSurface' },
+    },
+    'expressive-error-state-layer-color': {
+      kind: 'color', value: { $ref: 'sys.color.onError' },
+    },
+    'expressive-affix-color': {
+      kind: 'color', value: { $ref: 'sys.color.onSurface' },
+    },
+    'expressive-supporting-text-top-gap': { kind: 'dimension', value: '2px' },
+
+    // Baseline filled — container fill and bottom indicator line.
     'filled-container-color': {
       kind: 'color', value: { $ref: 'sys.color.surfaceContainerHighest' },
     },
@@ -125,7 +158,7 @@ export const defaultTextFieldTokens = {
     'filled-indicator-height': { kind: 'dimension', value: '1px' },
     'filled-focus-indicator-height': { kind: 'dimension', value: '2px' },
 
-    // Outlined — no container fill token in the pinned source; only the
+    // Baseline outlined — no container fill token in the pinned source; only the
     // border and content roles above are resolved.
     'outlined-container-shape': {
       kind: 'shape', value: { $ref: 'sys.shape.corners.cornerExtraSmall' },

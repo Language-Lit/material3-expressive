@@ -1,38 +1,30 @@
 import type { ComponentPropsWithRef, ReactNode } from 'react'
 
 export type TextAreaVariant = 'filled' | 'outlined'
+export type TextAreaAppearance = 'expressive' | 'standard'
 
 interface TextAreaOwnProps {
-  /** Rendered inside a native `label` associated with the control via `htmlFor`. */
+  /** Native `label` content associated with the control via `htmlFor`. */
   readonly label: ReactNode
-  /**
-   * `filled` reproduces the pinned `TextField`'s inside-container label and
-   * bottom indicator line. `outlined` reproduces `OutlinedTextField`'s
-   * bordered container notched around the floating label. The pinned source
-   * has no distinct multiline composable — both reuse this exact decoration
-   * for `singleLine=false`.
-   */
+  /** `filled` (default) or `outlined`. */
   readonly variant?: TextAreaVariant
+  /** `expressive` (default) or `standard` baseline chrome. */
+  readonly appearance?: TextAreaAppearance
+  /** Static text or symbol before the value (shown once label floats). */
+  readonly prefix?: ReactNode
+  /** Static text or symbol after the value (shown once label floats). */
+  readonly suffix?: ReactNode
   readonly leadingIcon?: ReactNode
   readonly trailingIcon?: ReactNode
-  /** Rendered below the field; recolored and associated via `aria-describedby`. */
+  /** Helper or error text below the field, linked via `aria-describedby`. */
   readonly supportingText?: ReactNode
-  /**
-   * Recolors the label, indicator/outline, and supporting text, and sets
-   * `aria-invalid`, reproducing the pinned source's generic
-   * `defaultErrorSemantics` affordance. Does not alter `supportingText`
-   * content; callers own the message.
-   */
+  /** Character/word counter aligned to the trailing edge below the field. */
+  readonly counter?: ReactNode
+  /** Applies error styling and sets `aria-invalid` unless already specified. */
   readonly error?: boolean
 }
 
-type TextAreaNativeProps = Omit<ComponentPropsWithRef<'textarea'>, 'children'>
+type TextAreaNativeProps = Omit<ComponentPropsWithRef<'textarea'>, 'children' | 'prefix'>
 
-/**
- * Props for a native Material multiline text field. `className` and `style`
- * describe the field root; every other prop and the forwarded ref belong to
- * the native `textarea`. Height follows the native `rows` attribute and the
- * browser's own vertical resize handle, clamped to the shared Material field
- * minimum; auto-growing height is out of scope.
- */
+/** Props for a native Material multiline text field. */
 export type TextAreaProps = TextAreaNativeProps & TextAreaOwnProps

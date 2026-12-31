@@ -31,7 +31,16 @@ describe('SplitButton stylesheet contract', () => {
   it('defines all five sizes', () => {
     for (const size of ['extra-small', 'small', 'medium', 'large', 'extra-large']) {
       expect(css).toContain(`[data-m3e-size="${size}"]`)
+      expect(css).toContain(`--m3e-split-button-icon-spacing: var(--m3e-comp-split-button-${size}-icon-spacing)`)
     }
+  })
+
+  it('sizes visual containers separately from native hit targets and includes padding in trailing geometry', () => {
+    expect(css).toContain('min-block-size: var(--m3e-comp-split-button-minimum-interactive-target)')
+    expect(css).toContain('min-inline-size: var(--m3e-comp-split-button-minimum-interactive-target)')
+    expect(css).toMatch(/__trailing-container\s*\{[^}]*block-size: var\(--m3e-split-button-container-height\)[^}]*box-sizing: border-box/)
+    expect(css).toMatch(/__trailing-container\s*\{[^}]*min-inline-size: var\(--m3e-split-button-container-height\)[^}]*padding-inline: var\(--m3e-split-button-trailing-start-space\) var\(--m3e-split-button-trailing-end-space\)/)
+    expect(css).toMatch(/__leading-container\s*\{[^}]*gap: var\(--m3e-split-button-icon-spacing\)/)
   })
 
   it('defines all four variants', () => {

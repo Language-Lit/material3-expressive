@@ -2,6 +2,13 @@ import type { ComponentPropsWithRef, ReactNode } from 'react'
 
 export type FloatingActionButtonSize = 'standard' | 'medium' | 'large'
 export type FloatingActionButtonElevation = 'default' | 'lowered' | 'none'
+export type FloatingActionButtonColorStyle =
+  | 'primaryContainer'
+  | 'secondaryContainer'
+  | 'tertiaryContainer'
+  | 'primary'
+  | 'secondary'
+  | 'tertiary'
 
 interface FloatingActionButtonOwnProps {
   /** Decorative FAB artwork, normally an Icon. */
@@ -10,6 +17,8 @@ interface FloatingActionButtonOwnProps {
   readonly size?: FloatingActionButtonSize
   /** Material shadow emphasis for momentary and extended FABs. */
   readonly elevation?: FloatingActionButtonElevation
+  /** Material color treatment. Defaults to primaryContainer. */
+  readonly colorStyle?: FloatingActionButtonColorStyle
 }
 
 interface MomentaryIconFloatingActionButtonProps {

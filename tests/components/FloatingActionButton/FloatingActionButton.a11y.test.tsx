@@ -36,6 +36,7 @@ describe('FloatingActionButton accessibility', () => {
         <FloatingActionButton
           aria-labelledby="actions-label"
           icon={<Icon source="add" decorative={false} label="Add" />}
+          colorStyle="tertiaryContainer"
           toggle
           defaultSelected
           selectedIcon={<Icon source="close" decorative={false} label="Close" />}

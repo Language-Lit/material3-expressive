@@ -1,11 +1,12 @@
 // @vitest-environment jsdom
 
-import { cleanup, render, screen } from '@testing-library/react'
+import { act, cleanup, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createRef } from 'react'
 import { afterEach, vi } from 'vitest'
 import { NavigationBar } from '../../../src/components/NavigationBar'
 import type { NavigationItem } from '../../../src/components/NavigationBar'
+import { installWidthMatchMedia } from '../NavigationSuite/navigation-suite-native-polyfill'
 
 afterEach(() => {
   cleanup()
@@ -21,9 +22,38 @@ const items: NavigationItem[] = [
 describe('NavigationBar', () => {
   it('renders each item as a labeled navigation control, selecting the first by default', () => {
     render(<NavigationBar items={items} />)
+    expect(screen.getByRole('navigation').dataset.m3eItemLayout).toBe('vertical')
     const home = screen.getByRole('button', { name: 'Home' })
     expect(home.getAttribute('aria-current')).toBe('page')
     expect(screen.getByRole('button', { name: 'Search' }).getAttribute('aria-current')).toBeNull()
+  })
+
+  it('places a horizontal link label and icon anchor inside the same pill', () => {
+    render(<NavigationBar itemLayout="horizontal" items={[{
+      value: 'home', label: 'Home', icon: <span />, href: '/home', badge: <span>3 new</span>,
+    }]} />)
+    expect(screen.getByRole('navigation').dataset.m3eItemLayout).toBe('horizontal')
+    const item = screen.getByRole('link', { name: /Home/ })
+    expect(item.getAttribute('aria-current')).toBe('page')
+    const pill = item.querySelector<HTMLElement>('.m3e-navigation-bar__indicator')!
+    expect(within(pill).getByText('Home')).not.toBeNull()
+    expect(pill.querySelector('.m3e-badge-anchor > .m3e-navigation-bar__icon')).not.toBeNull()
+    expect(within(pill.querySelector<HTMLElement>('.m3e-badge-anchor')!).getByText('3 new')).not.toBeNull()
+  })
+
+  it('resolves adaptive items at 600px and keeps focus and selection on resize', () => {
+    const viewport = installWidthMatchMedia(599)
+    render(<NavigationBar items={items} itemLayout="adaptive" defaultValue="search" />)
+    const nav = screen.getByRole('navigation')
+    const selected = screen.getByRole('button', { name: 'Search' })
+    selected.focus()
+    expect(nav.dataset.m3eItemLayout).toBe('vertical')
+    act(() => viewport.setWidth(600))
+    expect(nav.dataset.m3eItemLayout).toBe('horizontal')
+    expect(document.activeElement).toBe(selected)
+    expect(selected.getAttribute('aria-current')).toBe('page')
+    act(() => viewport.setWidth(599))
+    expect(nav.dataset.m3eItemLayout).toBe('vertical')
   })
 
   it('clicking an item selects it (uncontrolled)', async () => {

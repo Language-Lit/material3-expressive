@@ -12,7 +12,7 @@ afterEach(() => {
 })
 
 describe('TextField', () => {
-  it('renders one native text input associated with its label', () => {
+  it('renders one native text input associated with its label in Expressive appearance by default', () => {
     render(<TextField label="Full name" />)
     const input = screen.getByLabelText('Full name')
     const root = input.closest('.m3e-text-field')
@@ -20,18 +20,38 @@ describe('TextField', () => {
     expect(input).toBeInstanceOf(HTMLInputElement)
     expect(input.getAttribute('type')).toBe('text')
     expect(root?.getAttribute('data-m3e-variant')).toBe('filled')
+    expect(root?.getAttribute('data-m3e-appearance')).toBe('expressive')
     expect(root?.getAttribute('data-m3e-error')).toBe('false')
     expect(root?.getAttribute('data-m3e-disabled')).toBe('false')
-    expect(root?.querySelector('.m3e-text-field__indicator')).not.toBeNull()
+    expect(root?.querySelector('.m3e-text-field__frame')).not.toBeNull()
+    expect(root?.querySelector('.m3e-text-field__indicator')).toBeNull()
     expect(root?.querySelector('.m3e-text-field__outline')).toBeNull()
   })
 
-  it('renders the outlined variant with a notched border and no indicator', () => {
+  it('renders Expressive outlined with an inside-label frame and no cutout notch', () => {
     render(<TextField variant="outlined" label="Email" />)
     const root = screen.getByLabelText('Email').closest('.m3e-text-field')
+
+    expect(root?.getAttribute('data-m3e-variant')).toBe('outlined')
+    expect(root?.getAttribute('data-m3e-appearance')).toBe('expressive')
+    expect(root?.querySelector('.m3e-text-field__frame')).not.toBeNull()
+    expect(root?.querySelector('.m3e-text-field__outline')).toBeNull()
+    expect(root?.querySelector('.m3e-text-field__indicator')).toBeNull()
+  })
+
+  it('supports baseline standard filled indicator and outlined notched border chrome', () => {
+    const { rerender } = render(<TextField appearance="standard" label="Name" />)
+    let root = screen.getByLabelText('Name').closest('.m3e-text-field')
+    expect(root?.getAttribute('data-m3e-appearance')).toBe('standard')
+    expect(root?.querySelector('.m3e-text-field__indicator')).not.toBeNull()
+    expect(root?.querySelector('.m3e-text-field__frame')).toBeNull()
+
+    rerender(<TextField variant="outlined" appearance="standard" label="Email" />)
+    root = screen.getByLabelText('Email').closest('.m3e-text-field')
     const outline = root?.querySelector('.m3e-text-field__outline')
 
     expect(root?.getAttribute('data-m3e-variant')).toBe('outlined')
+    expect(root?.getAttribute('data-m3e-appearance')).toBe('standard')
     expect(outline?.tagName).toBe('SPAN')
     expect(outline?.getAttribute('aria-hidden')).toBe('true')
     expect(Array.from(outline?.children ?? [], (child) => child.className)).toEqual([
@@ -41,6 +61,7 @@ describe('TextField', () => {
     ])
     expect(root?.querySelector('.m3e-text-field__notch')?.textContent).toBe('Email')
     expect(root?.querySelector('.m3e-text-field__indicator')).toBeNull()
+    expect(root?.querySelector('.m3e-text-field__frame')).toBeNull()
   })
 
   it('defaults its native placeholder to a single space so :placeholder-shown stays reliable', () => {
@@ -156,6 +177,40 @@ describe('TextField', () => {
 
     expect(supporting.className).toBe('m3e-text-field__supporting-text')
     expect(input.getAttribute('aria-describedby')).toBe(supporting.id)
+  })
+
+  it('renders prefix, suffix, counter, and interactive trailing icon controls', async () => {
+    const user = userEvent.setup()
+    const onClear = vi.fn()
+    render(
+      <TextField
+        label="Budget"
+        prefix="$"
+        suffix="USD"
+        supportingText="Monthly cap"
+        counter="4 / 10"
+        defaultValue="1200"
+        trailingIcon={
+          <button type="button" aria-label="Clear budget" onClick={onClear}>
+            x
+          </button>
+        }
+      />,
+    )
+    const input = screen.getByLabelText('Budget')
+    const field = input.closest('.m3e-text-field__field')
+    const prefix = screen.getByText('$')
+    const suffix = screen.getByText('USD')
+    const counter = screen.getByText('4 / 10')
+
+    expect(field?.getAttribute('data-m3e-has-affix')).toBe('true')
+    expect(prefix.getAttribute('data-m3e-position')).toBe('prefix')
+    expect(suffix.getAttribute('data-m3e-position')).toBe('suffix')
+    expect(counter.className).toBe('m3e-text-field__counter')
+    expect(input.getAttribute('aria-describedby')?.split(' ')).toContain(counter.id)
+
+    await user.click(screen.getByRole('button', { name: 'Clear budget' }))
+    expect(onClear).toHaveBeenCalledTimes(1)
   })
 
   it('composes a caller-supplied aria-describedby with the supporting text id', () => {

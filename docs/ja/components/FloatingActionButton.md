@@ -19,12 +19,24 @@ import '@language-lit/material3-expressive/styles.css'
 
 - ルートは常にネイティブの`<button>`で、refは`HTMLButtonElement`です。既定の`type`は`"button"`です。submit/reset、フォーム所有者、name、value、無効状態、ネイティブのイベントハンドラーは引き続き機能します。
 - `size`は`standard`（既定値）、`medium`、`large`から選択します。
+- `colorStyle`は通常、extended、トグルの各FABに適用できます。型は`FloatingActionButtonColorStyle`、既定値は`primaryContainer`です。
 - 通常のFABとextended FABでは、`elevation`に`default`、`lowered`、`none`を指定します。
 - `icon`は必須の装飾用コンテンツで、通常は`Icon`またはSVGを渡します。
 - `label`を追加すると、サイズに応じたextended FABになります。`expanded`の既定値はtrueです。アクセシブルな名前を変えずに、ラベルを視覚的に折りたたむこともできます。
 - `toggle={true}`はアイコンだけのトグルFABになります。このとき`label`、`expanded`、独自のエレベーションは型で指定できません。
 
 画面で最も重要なアクションにFABを使います。配置、安全領域、スクロール時の表示、ツールチップ、今後の`FabMenu`との組み合わせは、利用側または専用コンポーネントが管理します。
+
+## カラースタイル {#color-styles}
+
+| `colorStyle` | コンテナー色とコンテンツ色のロール |
+| --- | --- |
+| `primaryContainer` | `primaryContainer`と`onPrimaryContainer` |
+| `secondaryContainer` | `secondaryContainer`と`onSecondaryContainer` |
+| `tertiaryContainer` | `tertiaryContainer`と`onTertiaryContainer` |
+| `primary` | `primary`と`onPrimary` |
+| `secondary` | `secondary`と`onSecondary` |
+| `tertiary` | `tertiary`と`onTertiary` |
 
 ## Extended FAB {#extended-fabs}
 
@@ -33,6 +45,7 @@ import '@language-lit/material3-expressive/styles.css'
   icon={<Icon source="edit" />}
   label="Compose"
   size="medium"
+  colorStyle="tertiaryContainer"
   expanded={isExpanded}
   elevation="lowered"
 />
@@ -50,7 +63,7 @@ mediumとlargeのラベル間隔12px、16pxは、生成トークンファイル�
 
 ## トグルFAB {#toggle-fabs}
 
-トグルモードは、FABメニューで使う現行Expressiveの閉じるボタンへの遷移を実装します。`FabMenu`の公開前でも独立して利用できます。
+トグルモードは、Expressiveの閉じるボタンへの遷移に対応します。
 
 ```tsx
 const [open, setOpen] = useState(false)
@@ -60,6 +73,7 @@ const [open, setOpen] = useState(false)
   icon={<Icon source="add" />}
   selectedIcon={<Icon source="close" />}
   size="large"
+  colorStyle="secondaryContainer"
   toggle
   selected={open}
   onSelectedChange={setOpen}
@@ -68,7 +82,7 @@ const [open, setOpen] = useState(false)
 
 制御状態には`selected`と`onSelectedChange`を使い、非制御状態には`defaultSelected`を使います。単発のFABは`aria-pressed`を省略し、トグルFABは真偽値を公開します。利用側の`onClick`を先に実行し、`preventDefault()`で内部の状態変更を取り消せます。
 
-選択時は、色がprimary-container／on-primary-containerからprimary／on-primaryへ変わります。サイズを問わず、すべてのボタンでコンテナーを56pxの完全な円形、アイコンを20pxにします。mediumとlargeは元の占有領域である80pxまたは96pxを保ちながら、選択時の表示を論理方向の右上に合わせます。これによりレイアウトを維持し、RTLでは水平方向の端が自動で反転します。
+選択時は、同じ色系統の鮮やかなロールを使います。たとえば`secondaryContainer`と`secondary`はいずれも、選択時に`secondary`と`onSecondary`を使います。サイズを問わず、コンテナーは直径56pxの円形、アイコンは20pxになります。mediumとlargeは元の占有領域である80pxまたは96pxを保ち、選択時の表示を論理方向の上端とインライン末尾に揃えます。RTLでは水平方向の端が自動で反転します。
 
 ## エレベーションと状態 {#elevation-and-state}
 

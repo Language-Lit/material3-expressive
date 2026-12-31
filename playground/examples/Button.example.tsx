@@ -65,6 +65,14 @@ export function ButtonExample() {
           </Button>
         ))}
       </div>
+      <div className="button-example__row" aria-label="Toggle button variants">
+        <Button toggle leadingIcon={<Icon source="bookmark" />} selectedLeadingIcon={<Icon source="bookmark" fill={1} />}>
+          Bookmark
+        </Button>
+        <Button toggle variant="tonal" shape="square" defaultSelected>Notifications</Button>
+        <Button toggle variant="elevated">Pin</Button>
+        <Button toggle variant="outlined" defaultSelected>Show archived</Button>
+      </div>
       <div className="button-example__row" aria-label="Disabled button variants">
         {variants.map((variant) => (
           <Button key={variant} variant={variant} disabled>

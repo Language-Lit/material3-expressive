@@ -2,7 +2,7 @@
 
 Task: T09
 Status: conformant
-Reviewed: 2026-07-19
+Reviewed: 2026-12-31 (T78 Batch 3)
 
 ## Primary references
 
@@ -18,9 +18,9 @@ Reviewed: 2026-07-19
   size, shape, color, icon, alignment, semantics, and spatial motion, accessed
   2026-07-19:
   <https://android.googlesource.com/platform/frameworks/support/+/b0ef6d36c141931a051272e39ad3f4783dcb28e0/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/FloatingActionButtonMenu.kt>
-- Pinned generated AndroidX FAB and extended-FAB token directory, accessed
-  2026-07-19:
-  <https://android.googlesource.com/platform/frameworks/support/+/b0ef6d36c141931a051272e39ad3f4783dcb28e0/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/>
+- Pinned v41.1.19 `Fab*Tokens` and `ExtendedFab*Tokens` color files,
+  accessed 2026-12-31:
+  <https://android.googlesource.com/platform/frameworks/support/+/35c039a510f61d107b3d6d3abc110e730960613d/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/>
 - WAI-ARIA APG Button Pattern, including toggle-button `aria-pressed`, stable
   names, Enter, and Space interaction, accessed 2026-07-19:
   <https://www.w3.org/WAI/ARIA/apg/patterns/button/>
@@ -31,7 +31,7 @@ Reviewed: 2026-07-19
   reduced motion, accessed 2026-07-19:
   <https://www.w3.org/TR/WCAG22/>
 
-Supported Material baseline: AndroidX Material 3 revision
+Original anatomy and behavior baseline: AndroidX Material 3 revision
 `b0ef6d36c141931a051272e39ad3f4783dcb28e0`, including experimental Expressive
 medium, size-aware extended, and toggle surfaces, adapted to native HTML and
 ARIA toggle-button semantics.
@@ -40,7 +40,7 @@ ARIA toggle-button semantics.
 
 - One native button owns form behavior, name, activation, focus, disabled,
   optional `aria-pressed`, native props, stable data state, and forwarded ref.
-- One visual container owns primary-container color, state layer, sourced
+- One visual container owns color treatment, state layer, sourced
   shape, dimensions, shadow, clipping, and size transitions.
 - `icon` is required visual artwork and always hidden from the accessibility
   tree. `selectedIcon` is an optional alternate decorative toggle artwork.
@@ -56,10 +56,14 @@ ARIA toggle-button semantics.
 - Extended layouts preserve each height and use title-medium/title-large/
   headline-small typography. Leading/trailing spaces are 16/16, 26/26, and
   28/28px; icon-label spaces are current source-corrected 8/12/16px.
-- Ordinary and extended FABs use primary-container/on-primary-container.
-- Selected toggles interpolate to primary/on-primary, a 56px container, 28px
-  full corner, and 20px icon. Medium/large retain an 80/96px initial footprint,
-  with the selected visual logically aligned top-end.
+- All FAB modes support `primaryContainer` (default), `secondaryContainer`,
+  `tertiaryContainer`, `primary`, `secondary`, and `tertiary`. The component
+  exposes the resolved style via `data-m3e-color-style`.
+- A selected toggle uses `primary`/`onPrimary`, `secondary`/`onSecondary`,
+  or `tertiary`/`onTertiary` according to its style's color family. It
+  interpolates to a 56px container, 28px full corner, and 20px icon.
+  Medium/large retain an 80/96px initial footprint, with the selected visual
+  logically aligned top-end.
 - Small 40px FAB is omitted from T09's approved stable surface.
 
 ## States, elevation, and motion
@@ -152,4 +156,5 @@ only change from the pinned `b0ef6d36c141931a051272e39ad3f4783dcb28e0` is the
 same experimental→stable graduation (`MediumIconSize`) and an internal
 shadow-inset precision refactor (`16.dp.toPx()` to `.toInt().toFloat()`). No
 variant, token, state, or behavior this record describes changed, and the token
-files are byte-identical. The pin is retained.
+files were byte-identical at that review. T78 Batch 3 repins the color
+tokens to the v41.1.19 revision above. ADR 0047 records the public contract.

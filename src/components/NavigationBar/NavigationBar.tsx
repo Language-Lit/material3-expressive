@@ -1,4 +1,4 @@
-import { forwardRef, type CSSProperties, type ForwardedRef, type ReactElement } from 'react'
+import { forwardRef, useEffect, useState, type CSSProperties, type ForwardedRef, type ReactElement } from 'react'
 import { useControllableState } from '../../internal/useControllableState'
 import { BadgeAnchor } from '../Badge'
 import type { NavigationBarProps } from './NavigationBar.types'
@@ -9,7 +9,7 @@ interface NavigationBarComponent {
 }
 
 function NavigationBarRender(
-  { items, value, defaultValue, onValueChange, className, style, ...navProps }: NavigationBarProps,
+  { items, itemLayout = 'vertical', value, defaultValue, onValueChange, className, style, ...navProps }: NavigationBarProps,
   forwardedRef: ForwardedRef<HTMLElement>,
 ) {
   const [resolvedValue, setValue] = useControllableState({
@@ -17,6 +17,18 @@ function NavigationBarRender(
     defaultValue: defaultValue ?? items[0]?.value ?? '',
     onChange: onValueChange,
   })
+  const [wide, setWide] = useState(false)
+  useEffect(() => {
+    if (itemLayout !== 'adaptive' || typeof window.matchMedia !== 'function') return
+    const query = window.matchMedia('(min-width: 600px)')
+    const update = () => setWide(query.matches)
+    update()
+    query.addEventListener('change', update)
+    return () => query.removeEventListener('change', update)
+  }, [itemLayout])
+
+  const resolvedLayout = itemLayout === 'adaptive' ? (wide ? 'horizontal' : 'vertical') : itemLayout
+  const horizontal = resolvedLayout === 'horizontal'
 
   return (
     <nav
@@ -24,6 +36,7 @@ function NavigationBarRender(
       ref={forwardedRef}
       className={className ? `m3e-navigation-bar ${className}` : 'm3e-navigation-bar'}
       style={style as CSSProperties}
+      data-m3e-item-layout={resolvedLayout}
     >
       {items.map((item) => {
         const selected = item.value === resolvedValue
@@ -42,26 +55,22 @@ function NavigationBarRender(
             {selected && item.selectedIcon != null ? item.selectedIcon : item.icon}
           </span>
         )
+        const label = <span className="m3e-navigation-bar__label">{item.label}</span>
         const content = (
           <>
-            {/*
-             * The indicator is decoration, but a badge inside it is not, and
-             * `aria-hidden` on an ancestor removes a subtree unconditionally.
-             * Hiding it only while there is no badge keeps the pill silent and
-             * still lets the badge's own name reach the accessibility tree,
-             * where it is announced after this destination's label.
-             */}
+            {/* The icon is hidden separately so the label and badge can carry names. */}
             <span
               className="m3e-navigation-bar__indicator"
-              aria-hidden={item.badge == null ? true : undefined}
+              aria-hidden={!horizontal && item.badge == null ? true : undefined}
             >
               {item.badge == null ? (
                 icon
               ) : (
                 <BadgeAnchor badge={item.badge}>{icon}</BadgeAnchor>
               )}
+              {horizontal && label}
             </span>
-            <span className="m3e-navigation-bar__label">{item.label}</span>
+            {!horizontal && label}
           </>
         )
         return item.href != null ? (

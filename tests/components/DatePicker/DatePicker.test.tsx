@@ -15,6 +15,19 @@ afterEach(() => {
 })
 
 describe('DatePicker', () => {
+  it('renders a navigation-colored decorative chevron on the year menu toggle', async () => {
+    const user = userEvent.setup()
+    render(<DatePicker label="Date" today="2026-09-12" defaultOpen />)
+    const toggle = await screen.findByRole('button', { name: /Choose year: September 2026/ })
+    expect(toggle.classList.contains('m3e-date-picker__year-toggle')).toBe(true)
+    const chevron = toggle.querySelector('.m3e-date-picker__year-chevron')
+    expect(chevron?.getAttribute('aria-hidden')).toBe('true')
+    expect(chevron?.querySelector('path')?.getAttribute('fill')).toBe('currentColor')
+    expect(toggle.getAttribute('aria-expanded')).toBe('false')
+    await user.click(toggle)
+    expect(toggle.getAttribute('aria-expanded')).toBe('true')
+  })
+
   it('opens a docked calendar from its labelled field and commits an ISO civil date', async () => {
     const user = userEvent.setup()
     const onValueChange = vi.fn()

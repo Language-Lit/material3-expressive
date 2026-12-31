@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { useState } from 'react'
 import { afterEach, beforeAll, vi } from 'vitest'
@@ -12,6 +12,121 @@ beforeAll(installDialogPolyfill)
 afterEach(() => {
   cleanup()
   vi.restoreAllMocks()
+})
+
+describe('TimePicker scroll selection', () => {
+  it('keeps one tab stop per column and skips unavailable choices by click or keyboard', async () => {
+    const user = userEvent.setup()
+    render(
+      <TimePicker
+        label="Scroll time"
+        defaultMode="scroll"
+        defaultValue="07:50"
+        hour12={false}
+        min="07:30"
+        max="09:15"
+      />,
+    )
+    const hours = within(screen.getByRole('radiogroup', { name: 'Hour' }))
+    const minutes = within(screen.getByRole('radiogroup', { name: 'Minute' }))
+    const field = screen.getByRole('textbox', { name: 'Scroll time' })
+    expect(hours.getAllByRole('radio')).toHaveLength(24)
+    expect(minutes.getAllByRole('radio')).toHaveLength(60)
+    expect(hours.getByRole('radio', { name: '06' })).toHaveProperty('disabled', true)
+    expect(minutes.getByRole('radio', { name: '29' })).toHaveProperty('disabled', true)
+    expect(screen.queryByRole('group', { name: 'Day period' })).toBeNull()
+
+    await user.tab()
+    expect(document.activeElement).toBe(field)
+    await user.tab()
+    expect(document.activeElement).toBe(hours.getByRole('radio', { name: '07', checked: true }))
+    await user.keyboard('{ArrowDown}')
+    expect(document.activeElement).toBe(hours.getByRole('radio', { name: '08', checked: true }))
+    expect(field).toHaveProperty('value', '08:50')
+    await user.keyboard('{End}')
+    expect(field).toHaveProperty('value', '09:15')
+    await user.tab()
+    expect(document.activeElement).toBe(minutes.getByRole('radio', { name: '15', checked: true }))
+    await user.keyboard('{ArrowUp}{Home}')
+    expect(field).toHaveProperty('value', '09:00')
+    await user.click(minutes.getByRole('radio', { name: '12' }))
+    expect(field).toHaveProperty('value', '09:12')
+  })
+
+  it('commits the closest enabled option when a native scroll snap settles', () => {
+    const onValueChange = vi.fn()
+    render(
+      <TimePicker label="Scroll event" defaultMode="scroll" defaultValue="07:32"
+        hour12={false} min="07:30" onValueChange={onValueChange} />,
+    )
+    const column = screen.getByRole('radiogroup', { name: 'Minute' })
+    vi.spyOn(column.children[1], 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 56))
+    column.scrollTop = 27 * 56
+    fireEvent(column, new Event('scrollend'))
+    expect(onValueChange).toHaveBeenCalledExactlyOnceWith('07:30')
+    expect(within(column).getByRole('radio', { name: '30', checked: true })).not.toBeNull()
+    expect(column.scrollTop).toBe(30 * 56)
+    fireEvent(column, new Event('scrollend'))
+    expect(onValueChange).toHaveBeenCalledTimes(1)
+  })
+
+  it('localizes 12-hour numbers and keeps controlled display and form state until the owner accepts', async () => {
+    const user = userEvent.setup()
+    const onValueChange = vi.fn()
+    const props = { label: 'Controlled scroll', defaultMode: 'scroll', hour12: true,
+      locale: 'ar-EG', name: 'time', onValueChange } as const
+    const { rerender } = render(<form><TimePicker value="14:32" {...props} /></form>)
+    const hours = within(screen.getByRole('radiogroup', { name: 'Hour' }))
+    expect(hours.getAllByRole('radio')).toHaveLength(12)
+    expect(hours.getByRole('radio', { name: '٢', checked: true })).not.toBeNull()
+    await user.click(hours.getByRole('radio', { name: '٣' }))
+    expect(onValueChange).toHaveBeenCalledExactlyOnceWith('15:32')
+    const field = screen.getByRole('textbox', { name: 'Controlled scroll' }) as HTMLInputElement
+    expect(field.value).toBe('١٤:٣٢')
+    expect(new FormData(field.form!).get('time')).toBe('14:32')
+    rerender(<form><TimePicker value="15:32" {...props} /></form>)
+    expect(hours.getByRole('radio', { name: '٣', checked: true })).not.toBeNull()
+    await user.click(within(screen.getByRole('group', { name: 'Day period' }))
+      .getByRole('button', { pressed: false }))
+    expect(onValueChange).toHaveBeenLastCalledWith('03:32')
+  })
+
+  it.each([{ readOnly: true }, { disabled: true }])('blocks scroll selection with %o', (state) => {
+    const onValueChange = vi.fn()
+    render(<TimePicker label="Locked scroll" defaultMode="scroll" onValueChange={onValueChange} {...state} />)
+    const hours = screen.getByRole('radiogroup', { name: 'Hour' })
+    expect(within(hours).getAllByRole('radio').every((radio) => (radio as HTMLButtonElement).disabled)).toBe(true)
+    fireEvent(hours, new Event('scrollend'))
+    expect(onValueChange).not.toHaveBeenCalled()
+  })
+
+  it('retains a modal draft when switching to input and back to scroll and commits on confirmation', async () => {
+    const user = userEvent.setup()
+    const onValueChange = vi.fn()
+    render(
+      <TimePicker label="Modal scroll" presentation="modal" defaultMode="scroll"
+        defaultValue="09:05" hour12={false} onValueChange={onValueChange} />,
+    )
+    await user.click(screen.getByRole('button', { name: 'Open Modal scroll' }))
+    await user.click(within(screen.getByRole('radiogroup', { name: 'Hour' })).getByRole('radio', { name: '10' }))
+    expect(onValueChange).not.toHaveBeenCalled()
+    await user.click(screen.getByRole('button', { name: 'Use keyboard input' }))
+    expect(screen.getByRole('textbox', { name: 'Hour' })).toHaveProperty('value', '10')
+    await user.click(screen.getByRole('button', { name: 'Use scroll picker' }))
+    const hours = within(screen.getByRole('radiogroup', { name: 'Hour' }))
+    expect(hours.getByRole('radio', { name: '10', checked: true })).not.toBeNull()
+    await user.click(screen.getByRole('button', { name: 'OK' }))
+    expect(onValueChange).toHaveBeenCalledExactlyOnceWith('10:05')
+  })
+
+  it('continues to toggle between the docked dial and keyboard input', async () => {
+    const user = userEvent.setup()
+    render(<TimePicker label="Dial time" />)
+    await user.click(screen.getByRole('button', { name: 'Use keyboard input' }))
+    expect(screen.getByRole('textbox', { name: 'Hour' })).not.toBeNull()
+    await user.click(screen.getByRole('button', { name: 'Use clock dial' }))
+    expect(screen.getByRole('radiogroup', { name: 'Select hour' })).not.toBeNull()
+  })
 })
 
 describe('TimePicker value and form behavior', () => {

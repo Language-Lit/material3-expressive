@@ -1,6 +1,6 @@
 # FabMenu
 
-`FabMenu` renders a trigger FAB that morphs shape, color, and icon size
+`FabMenu` renders a trigger FAB that morphs size, shape, color, and icon
 when toggled, revealing a staggered column of `FabMenuItem`s above it.
 
 ```tsx
@@ -11,6 +11,8 @@ import '@language-lit/material3-expressive/styles.css'
   triggerLabel="Create"
   icon={<AddIcon />}
   closeIcon={<CloseIcon />}
+  size="medium"
+  colorStyle="secondary"
   expanded={open}
   onExpandedChange={setOpen}
 >
@@ -30,6 +32,10 @@ import '@language-lit/material3-expressive/styles.css'
   `expanded`/`defaultExpanded`/`onExpandedChange` follow the same
   controlled/uncontrolled toggle contract as `IconButton`'s own
   `selected`/`onSelectedChange`.
+- `size` sets the collapsed trigger to 56px (`standard`, the default),
+  80px (`medium`), or 96px (`large`). The expanded close button is 56px.
+- `colorStyle` sets the trigger and item palette to `primary` (default),
+  `secondary`, or `tertiary`. Item labels use `TitleMedium`.
 - `children` are `FabMenuItem`s (`icon`, `children` as the label,
   `onClick`, `disabled`). Collapsed items are `inert` — removed from both
   the accessibility tree and tab order, but kept in the DOM for the

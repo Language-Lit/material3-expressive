@@ -256,3 +256,24 @@ component-token registration is re-pinned from `225f50d42bf0adeb2abf4b6109befb5a
 snapshot, giving the primitive tranche one comparable source snapshot; the
 original T14 audit stands unchanged, because the two revisions carry identical
 bytes for every file this record cites.
+
+## Expressive refresh (T77 — 2026-12-31)
+
+Re-pinned to `androidx-main` `35c039a510f61d107b3d6d3abc110e730960613d`
+(`FilledTextFieldTokens` / `OutlinedTextFieldTokens` `VERSION: 41.1.19`) and
+`https://m3.material.io/components/text-fields/specs` (accessed 2026-12-31).
+Added `appearance?: 'expressive' | 'standard'` (default `'expressive'`) to
+`TextField`, `TextArea`, and `Select` via `TextFieldChrome`, plus optional
+`prefix`, `suffix`, `counter`, and clickable icon-button support in
+`leadingIcon`/`trailingIcon`. Registered fourteen Expressive/anatomy tokens
+(`16px` `cornerLarge` container shape per `m3.material.io`, `surfaceContainer`
+/ `errorContainer` filled containers, `0.1` disabled container opacity over
+`onSurface`, `0.38` Expressive disabled outline opacity, `outlineVariant`
+outlined border, `3px` inset `primary` focus border, `onSurface` / `onError`
+state layers, `onSurface` Expressive / `onSurfaceVariant` baseline affix
+colors, `2px` supporting-text top gap, and `16px` supporting/counter gap).
+Expressive filled removes the bottom active indicator line, Expressive
+outlined places the floating label inside the container without a cutout
+notch, and connected text fields are documented as a token-override
+composition. Baseline `appearance="standard"` retains the T14 filled
+indicator and outlined notch behavior. See ADR 0046.

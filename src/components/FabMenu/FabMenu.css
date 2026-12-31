@@ -1,8 +1,48 @@
 @layer m3e.components {
   .m3e-fab-menu {
+    --m3e-fab-menu-trigger-container-color-collapsed: var(--m3e-comp-fab-menu-trigger-container-color-collapsed);
+    --m3e-fab-menu-trigger-content-color-collapsed: var(--m3e-comp-fab-menu-trigger-content-color-collapsed);
+    --m3e-fab-menu-trigger-container-color-expanded: var(--m3e-comp-fab-menu-trigger-container-color-expanded);
+    --m3e-fab-menu-trigger-content-color-expanded: var(--m3e-comp-fab-menu-trigger-content-color-expanded);
+    --m3e-fab-menu-item-container-color: var(--m3e-comp-fab-menu-item-container-color);
+    --m3e-fab-menu-item-content-color: var(--m3e-fab-menu-item-content-color, var(--m3e-comp-fab-menu-item-content-color));
+    --m3e-fab-menu-trigger-size-collapsed: var(--m3e-comp-fab-menu-trigger-size);
+    --m3e-fab-menu-trigger-shape-collapsed: var(--m3e-comp-fab-menu-trigger-shape-collapsed);
+    --m3e-fab-menu-trigger-icon-size-collapsed: var(--m3e-comp-fab-menu-trigger-icon-size-collapsed);
+
     display: inline-flex;
     flex-direction: column;
     gap: var(--m3e-comp-fab-menu-button-gap);
+  }
+
+  .m3e-fab-menu[data-m3e-size="medium"] {
+    --m3e-fab-menu-trigger-size-collapsed: var(--m3e-comp-fab-menu-trigger-size-medium);
+    --m3e-fab-menu-trigger-shape-collapsed: var(--m3e-comp-fab-menu-trigger-shape-medium);
+    --m3e-fab-menu-trigger-icon-size-collapsed: var(--m3e-comp-fab-menu-trigger-icon-size-medium);
+  }
+
+  .m3e-fab-menu[data-m3e-size="large"] {
+    --m3e-fab-menu-trigger-size-collapsed: var(--m3e-comp-fab-menu-trigger-size-large);
+    --m3e-fab-menu-trigger-shape-collapsed: var(--m3e-comp-fab-menu-trigger-shape-large);
+    --m3e-fab-menu-trigger-icon-size-collapsed: var(--m3e-comp-fab-menu-trigger-icon-size-large);
+  }
+
+  .m3e-fab-menu[data-m3e-color-style="secondary"] {
+    --m3e-fab-menu-trigger-container-color-collapsed: var(--m3e-comp-fab-menu-secondary-trigger-container-color-collapsed);
+    --m3e-fab-menu-trigger-content-color-collapsed: var(--m3e-comp-fab-menu-secondary-trigger-content-color-collapsed);
+    --m3e-fab-menu-trigger-container-color-expanded: var(--m3e-comp-fab-menu-secondary-trigger-container-color-expanded);
+    --m3e-fab-menu-trigger-content-color-expanded: var(--m3e-comp-fab-menu-secondary-trigger-content-color-expanded);
+    --m3e-fab-menu-item-container-color: var(--m3e-comp-fab-menu-secondary-item-container-color);
+    --m3e-fab-menu-item-content-color: var(--m3e-comp-fab-menu-secondary-item-content-color);
+  }
+
+  .m3e-fab-menu[data-m3e-color-style="tertiary"] {
+    --m3e-fab-menu-trigger-container-color-collapsed: var(--m3e-comp-fab-menu-tertiary-trigger-container-color-collapsed);
+    --m3e-fab-menu-trigger-content-color-collapsed: var(--m3e-comp-fab-menu-tertiary-trigger-content-color-collapsed);
+    --m3e-fab-menu-trigger-container-color-expanded: var(--m3e-comp-fab-menu-tertiary-trigger-container-color-expanded);
+    --m3e-fab-menu-trigger-content-color-expanded: var(--m3e-comp-fab-menu-tertiary-trigger-content-color-expanded);
+    --m3e-fab-menu-item-container-color: var(--m3e-comp-fab-menu-tertiary-item-container-color);
+    --m3e-fab-menu-item-content-color: var(--m3e-comp-fab-menu-tertiary-item-content-color);
   }
 
   .m3e-fab-menu__items {
@@ -12,13 +52,6 @@
   }
 
   .m3e-fab-menu__item-slot {
-    /*
-     * Deliberately unclipped. The slot is exactly the size of the item it
-     * wraps, and the item's elevation shadow paints outside its border box, so
-     * clipping here leaves only the shadow's corners and a rounded item reads
-     * as a square halo. The staged reveal is `scaleY` plus opacity on this
-     * element, and the item scales with it, so the animation needs no clip.
-     */
     transition:
       opacity var(--m3e-sys-motion-expressive-fast-effects-duration)
         var(--m3e-sys-motion-expressive-fast-effects-easing),
@@ -41,12 +74,12 @@
   .m3e-fab-menu-item {
     align-items: center;
     appearance: none;
-    background-color: var(--m3e-comp-fab-menu-item-container-color);
+    background-color: var(--m3e-fab-menu-item-container-color, var(--m3e-comp-fab-menu-item-container-color));
     block-size: var(--m3e-comp-fab-menu-item-height);
     border: 0;
     border-radius: var(--m3e-comp-fab-menu-item-shape);
     box-shadow: var(--m3e-comp-fab-menu-item-elevation);
-    color: var(--m3e-comp-fab-menu-item-content-color);
+    color: var(--m3e-fab-menu-item-content-color, var(--m3e-comp-fab-menu-item-content-color));
     cursor: pointer;
     display: inline-flex;
     font: inherit;
@@ -54,6 +87,8 @@
     inline-size: 100%;
     justify-content: center;
     margin: 0;
+    overflow: clip;
+    position: relative;
     padding-inline: var(--m3e-comp-fab-menu-item-leading-space) var(--m3e-comp-fab-menu-item-trailing-space);
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
@@ -69,6 +104,11 @@
     outline-offset: 2px;
     outline-style: solid;
     outline-width: 2px;
+  }
+
+  .m3e-fab-menu-item__icon,
+  .m3e-fab-menu-item__label {
+    position: relative;
   }
 
   .m3e-fab-menu-item__icon {
@@ -91,25 +131,29 @@
     align-items: center;
     appearance: none;
     background-color: var(--m3e-fab-menu-trigger-container-color);
-    block-size: var(--m3e-comp-fab-menu-trigger-size);
+    block-size: var(--m3e-fab-menu-trigger-size);
     border: 0;
     border-radius: var(--m3e-fab-menu-trigger-shape);
     box-shadow: var(--m3e-comp-fab-menu-trigger-elevation);
     color: var(--m3e-fab-menu-trigger-content-color);
     cursor: pointer;
     display: inline-flex;
-    inline-size: var(--m3e-comp-fab-menu-trigger-size);
+    inline-size: var(--m3e-fab-menu-trigger-size);
     justify-content: center;
     margin: 0;
     padding: 0;
     position: relative;
     touch-action: manipulation;
     transition:
-      background-color var(--m3e-sys-motion-expressive-fast-spatial-duration)
+      background-color var(--m3e-sys-motion-expressive-fast-effects-duration)
+        var(--m3e-sys-motion-expressive-fast-effects-easing),
+      color var(--m3e-sys-motion-expressive-fast-effects-duration)
+        var(--m3e-sys-motion-expressive-fast-effects-easing),
+      block-size var(--m3e-sys-motion-expressive-fast-spatial-duration)
+        var(--m3e-sys-motion-expressive-fast-spatial-easing),
+      inline-size var(--m3e-sys-motion-expressive-fast-spatial-duration)
         var(--m3e-sys-motion-expressive-fast-spatial-easing),
       border-radius var(--m3e-sys-motion-expressive-fast-spatial-duration)
-        var(--m3e-sys-motion-expressive-fast-spatial-easing),
-      color var(--m3e-sys-motion-expressive-fast-spatial-duration)
         var(--m3e-sys-motion-expressive-fast-spatial-easing);
     -webkit-tap-highlight-color: transparent;
   }
@@ -121,22 +165,60 @@
     outline-width: 2px;
   }
 
-  .m3e-fab-menu[data-m3e-expanded="false"] .m3e-fab-menu__trigger {
-    --m3e-fab-menu-trigger-shape: var(--m3e-comp-fab-menu-trigger-shape-collapsed);
-    --m3e-fab-menu-trigger-container-color: var(--m3e-comp-fab-menu-trigger-container-color-collapsed);
-    --m3e-fab-menu-trigger-content-color: var(--m3e-comp-fab-menu-trigger-content-color-collapsed);
+  .m3e-fab-menu__trigger {
+    --m3e-fab-menu-trigger-size: var(--m3e-fab-menu-trigger-size-collapsed);
+    --m3e-fab-menu-trigger-shape: var(--m3e-fab-menu-trigger-shape-collapsed);
+    --m3e-fab-menu-trigger-container-color: var(--m3e-fab-menu-trigger-container-color-collapsed);
+    --m3e-fab-menu-trigger-content-color: var(--m3e-fab-menu-trigger-content-color-collapsed);
   }
 
   .m3e-fab-menu[data-m3e-expanded="true"] .m3e-fab-menu__trigger {
+    --m3e-fab-menu-trigger-size: var(--m3e-comp-fab-menu-trigger-size-expanded);
     --m3e-fab-menu-trigger-shape: var(--m3e-comp-fab-menu-trigger-shape-expanded);
-    --m3e-fab-menu-trigger-container-color: var(--m3e-comp-fab-menu-trigger-container-color-expanded);
-    --m3e-fab-menu-trigger-content-color: var(--m3e-comp-fab-menu-trigger-content-color-expanded);
+    --m3e-fab-menu-trigger-container-color: var(--m3e-fab-menu-trigger-container-color-expanded);
+    --m3e-fab-menu-trigger-content-color: var(--m3e-fab-menu-trigger-content-color-expanded);
+  }
+
+  /* The rounded pseudo-element contains the state paint without clipping
+     the trigger's own Level 3 shadow. */
+  .m3e-fab-menu__trigger::before,
+  .m3e-fab-menu-item::before {
+    background: currentColor;
+    border-radius: inherit;
+    content: "";
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    transition: opacity var(--m3e-sys-motion-expressive-fast-effects-duration)
+      var(--m3e-sys-motion-expressive-fast-effects-easing);
+  }
+
+  @media (hover: hover) {
+    .m3e-fab-menu__trigger:hover::before,
+    .m3e-fab-menu-item:hover:not(:disabled)::before {
+      opacity: var(--m3e-sys-state-hover);
+    }
+  }
+
+  .m3e-fab-menu__trigger:focus-visible::before,
+  .m3e-fab-menu-item:focus-visible::before {
+    opacity: var(--m3e-sys-state-focus);
+  }
+
+  .m3e-fab-menu__trigger:active::before,
+  .m3e-fab-menu-item:active:not(:disabled)::before {
+    opacity: var(--m3e-sys-state-pressed);
   }
 
   .m3e-fab-menu__trigger-icon {
     align-items: center;
+    block-size: var(--m3e-fab-menu-trigger-icon-size);
     display: inline-flex;
+    font-size: var(--m3e-fab-menu-trigger-icon-size);
+    inline-size: var(--m3e-fab-menu-trigger-icon-size);
     inset: 0;
+    margin: auto;
     justify-content: center;
     position: absolute;
     transition: opacity var(--m3e-sys-motion-expressive-fast-effects-duration)
@@ -144,17 +226,22 @@
   }
 
   .m3e-fab-menu__trigger-icon[data-m3e-icon="default"] {
-    block-size: var(--m3e-comp-fab-menu-trigger-icon-size-collapsed);
-    font-size: var(--m3e-comp-fab-menu-trigger-icon-size-collapsed);
-    inline-size: var(--m3e-comp-fab-menu-trigger-icon-size-collapsed);
-    margin: auto;
+    --m3e-fab-menu-trigger-icon-size: var(--m3e-fab-menu-trigger-icon-size-collapsed);
   }
 
   .m3e-fab-menu__trigger-icon[data-m3e-icon="close"] {
-    block-size: var(--m3e-comp-fab-menu-trigger-icon-size-expanded);
-    font-size: var(--m3e-comp-fab-menu-trigger-icon-size-expanded);
-    inline-size: var(--m3e-comp-fab-menu-trigger-icon-size-expanded);
-    margin: auto;
+    --m3e-fab-menu-trigger-icon-size: var(--m3e-comp-fab-menu-trigger-icon-size-expanded);
+  }
+
+  .m3e-fab-menu__trigger-icon > .m3e-icon {
+    --m3e-icon-size: var(--m3e-fab-menu-trigger-icon-size);
+  }
+
+  .m3e-fab-menu__trigger-icon > svg,
+  .m3e-fab-menu__trigger-icon > img {
+    block-size: 100%;
+    inline-size: 100%;
+    object-fit: contain;
   }
 
   .m3e-fab-menu[data-m3e-expanded="false"] .m3e-fab-menu__trigger-icon[data-m3e-icon="close"],
@@ -165,7 +252,9 @@
   @media (prefers-reduced-motion: reduce) {
     .m3e-fab-menu__item-slot,
     .m3e-fab-menu__trigger,
-    .m3e-fab-menu__trigger-icon {
+    .m3e-fab-menu__trigger-icon,
+    .m3e-fab-menu__trigger::before,
+    .m3e-fab-menu-item::before {
       transition: none;
       transition-delay: 0s;
     }

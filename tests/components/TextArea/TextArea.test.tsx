@@ -12,23 +12,26 @@ afterEach(() => {
 })
 
 describe('TextArea', () => {
-  it('renders one native multiline control associated with its label', () => {
+  it('renders one native multiline control associated with its label in Expressive appearance by default', () => {
     render(<TextArea label="Feedback" />)
     const control = screen.getByLabelText('Feedback')
     const root = control.closest('.m3e-text-field')
 
     expect(control).toBeInstanceOf(HTMLTextAreaElement)
     expect(root?.getAttribute('data-m3e-variant')).toBe('filled')
+    expect(root?.getAttribute('data-m3e-appearance')).toBe('expressive')
     expect(root?.getAttribute('data-m3e-multiline')).toBe('true')
-    expect(root?.querySelector('.m3e-text-field__indicator')).not.toBeNull()
+    expect(root?.querySelector('.m3e-text-field__frame')).not.toBeNull()
+    expect(root?.querySelector('.m3e-text-field__indicator')).toBeNull()
   })
 
-  it('renders the outlined variant with a notched border', () => {
-    render(<TextArea variant="outlined" label="Notes" />)
+  it('supports baseline standard outlined notched border chrome', () => {
+    render(<TextArea variant="outlined" appearance="standard" label="Notes" />)
     const root = screen.getByLabelText('Notes').closest('.m3e-text-field')
     const outline = root?.querySelector('.m3e-text-field__outline')
 
     expect(root?.getAttribute('data-m3e-variant')).toBe('outlined')
+    expect(root?.getAttribute('data-m3e-appearance')).toBe('standard')
     expect(outline?.querySelector('.m3e-text-field__outline-start')).not.toBeNull()
     expect(root?.querySelector('.m3e-text-field__notch')?.textContent).toBe('Notes')
     expect(outline?.querySelector('.m3e-text-field__outline-end')).not.toBeNull()

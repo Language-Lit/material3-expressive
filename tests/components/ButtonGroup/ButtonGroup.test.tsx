@@ -1,8 +1,9 @@
 // @vitest-environment jsdom
 
 import { cleanup, render, screen } from '@testing-library/react'
-import { createRef } from 'react'
-import { afterEach } from 'vitest'
+import userEvent from '@testing-library/user-event'
+import { createRef, useState } from 'react'
+import { afterEach, vi } from 'vitest'
 import { Button } from '../../../src/components/Button'
 import { ButtonGroup } from '../../../src/components/ButtonGroup'
 
@@ -18,6 +19,8 @@ describe('ButtonGroup', () => {
     )
     const group = screen.getByRole('group', { name: 'Formatting' })
     expect(group.getAttribute('class')).toBe('m3e-button-group')
+    expect(group.dataset.m3eVariant).toBe('standard')
+    expect(group.dataset.m3eSize).toBe('small')
     expect(screen.getByRole('button', { name: 'Bold' })).not.toBeNull()
     expect(screen.getByRole('button', { name: 'Italic' })).not.toBeNull()
   })
@@ -66,5 +69,117 @@ describe('ButtonGroup', () => {
 
   it('exposes a stable component name for React tooling', () => {
     expect(ButtonGroup.displayName).toBe('ButtonGroup')
+  })
+
+  it.each(['extra-small', 'small', 'medium', 'large', 'extra-large'] as const)(
+    'exposes connected %s geometry and sizes the trailing overflow trigger',
+    (size) => {
+      render(
+        <ButtonGroup variant="connected" size={size} overflowItems={[{ value: 'edit', label: 'Edit' }]}>
+          <Button toggle defaultSelected>Pin</Button>
+        </ButtonGroup>,
+      )
+      const group = screen.getByRole('group')
+      const trigger = screen.getByRole('button', { name: 'More options', expanded: false })
+      expect(group.dataset.m3eVariant).toBe('connected')
+      expect(group.dataset.m3eSize).toBe(size)
+      expect(group.lastElementChild).toBe(trigger)
+      expect(trigger.dataset.m3eSize).toBe(size)
+      expect(trigger.querySelectorAll('svg circle')).toHaveLength(3)
+    },
+  )
+
+  it('does not render a trigger for an empty overflow list', () => {
+    render(<ButtonGroup overflowItems={[]} defaultOverflowExpanded>{null}</ButtonGroup>)
+    expect(screen.queryByRole('button')).toBeNull()
+    expect(screen.queryByRole('menu')).toBeNull()
+  })
+
+  it('opens the anchored overflow and closes it after selecting an enabled action', async () => {
+    const user = userEvent.setup()
+    const onSelect = vi.fn()
+    const onDisabledSelect = vi.fn()
+    const onOverflowExpandedChange = vi.fn()
+    render(
+      <ButtonGroup
+        overflowItems={[
+          { value: 'copy', label: 'Copy', icon: <svg data-testid="copy-icon" />, onSelect },
+          { value: 'paste', label: 'Paste', disabled: true, onSelect: onDisabledSelect },
+        ]}
+        overflowLabel="Other actions"
+        overflowIcon={<svg data-testid="custom-overflow" />}
+        onOverflowExpandedChange={onOverflowExpandedChange}
+      >
+        <Button>Share</Button>
+      </ButtonGroup>,
+    )
+    const trigger = screen.getByRole('button', { name: 'Other actions' })
+    expect(trigger.contains(screen.getByTestId('custom-overflow'))).toBe(true)
+    expect(trigger.getAttribute('aria-haspopup')).toBe('menu')
+    await user.click(trigger)
+
+    const menu = screen.getByRole('menu', { name: 'Other actions' })
+    expect(menu.parentElement).toBe(document.body)
+    expect(trigger.getAttribute('aria-controls')).toBe(menu.id)
+    expect(trigger.getAttribute('aria-expanded')).toBe('true')
+    expect(screen.getByTestId('copy-icon').closest('[aria-hidden="true"]')).not.toBeNull()
+
+    const disabled = screen.getByRole('menuitem', { name: 'Paste' })
+    expect(disabled.getAttribute('aria-disabled')).toBe('true')
+    await user.click(disabled)
+    expect(onDisabledSelect).not.toHaveBeenCalled()
+    expect(trigger.getAttribute('aria-expanded')).toBe('true')
+
+    await user.click(screen.getByRole('menuitem', { name: 'Copy' }))
+    expect(onSelect).toHaveBeenCalledTimes(1)
+    expect(trigger.getAttribute('aria-expanded')).toBe('false')
+    expect(trigger.hasAttribute('aria-controls')).toBe(false)
+    expect(document.activeElement).toBe(trigger)
+    expect(onOverflowExpandedChange.mock.calls).toEqual([[true], [false]])
+  })
+
+  it('keeps the menu open while a controlled checkable item changes state', async () => {
+    const user = userEvent.setup()
+    function Actions() {
+      const [checked, setChecked] = useState(false)
+      return (
+        <ButtonGroup
+          defaultOverflowExpanded
+          overflowItems={[{ value: 'wrap', label: 'Wrap text', checked, onCheckedChange: setChecked }]}
+        >
+          {null}
+        </ButtonGroup>
+      )
+    }
+    render(<Actions />)
+    const item = screen.getByRole('menuitemcheckbox', { name: 'Wrap text', checked: false })
+    await user.keyboard(' ')
+    expect(screen.getByRole('menuitemcheckbox', { name: 'Wrap text', checked: true })).toBe(item)
+    expect(screen.getByRole('button', { expanded: true })).not.toBeNull()
+  })
+
+  it('requests controlled visibility changes without applying them locally', async () => {
+    const user = userEvent.setup()
+    const onOverflowExpandedChange = vi.fn()
+    const tree = (open: boolean) => (
+      <ButtonGroup
+        overflowExpanded={open}
+        onOverflowExpandedChange={onOverflowExpandedChange}
+        overflowItems={[{ value: 'copy', label: 'Copy' }]}
+      >
+        {null}
+      </ButtonGroup>
+    )
+    const { rerender } = render(tree(false))
+    const trigger = screen.getByRole('button', { expanded: false })
+    await user.click(trigger)
+    expect(screen.queryByRole('menu')).toBeNull()
+    expect(onOverflowExpandedChange.mock.calls).toEqual([[true]])
+
+    rerender(tree(true))
+    expect(screen.getByRole('menu')).not.toBeNull()
+    await user.click(trigger)
+    expect(trigger.getAttribute('aria-expanded')).toBe('true')
+    expect(onOverflowExpandedChange.mock.calls).toEqual([[true], [false]])
   })
 })

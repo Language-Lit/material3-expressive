@@ -1,5 +1,6 @@
 @layer m3e.components {
   .m3e-navigation-bar {
+    --m3e-navigation-bar-active-label-color: var(--m3e-comp-navigation-bar-item-active-label-color);
     background-color: var(--m3e-comp-navigation-bar-container-color);
     block-size: var(--m3e-comp-navigation-bar-container-height);
     box-shadow: var(--m3e-comp-navigation-bar-container-shadow);
@@ -113,7 +114,36 @@
   }
 
   .m3e-navigation-bar__item[data-m3e-selected="true"] .m3e-navigation-bar__label {
-    color: var(--m3e-comp-navigation-bar-item-active-label-color);
+    color: var(--m3e-navigation-bar-active-label-color);
+  }
+
+  .m3e-navigation-bar[data-m3e-item-layout="horizontal"] {
+    --m3e-navigation-bar-active-label-color: var(--m3e-comp-navigation-bar-item-horizontal-active-label-color);
+  }
+
+  [data-m3e-item-layout="horizontal"] .m3e-navigation-bar__item {
+    min-block-size: max(48px, var(--m3e-sys-density-minimum-interactive-target));
+    min-inline-size: max(48px, var(--m3e-sys-density-minimum-interactive-target));
+  }
+
+  [data-m3e-item-layout="horizontal"] .m3e-navigation-bar__indicator {
+    block-size: var(--m3e-comp-navigation-bar-item-horizontal-active-indicator-height);
+    flex-direction: row;
+    gap: var(--m3e-comp-navigation-bar-item-horizontal-icon-label-gap);
+    inline-size: auto;
+    max-inline-size: 100%;
+    padding-inline: var(--m3e-comp-navigation-bar-item-horizontal-active-indicator-padding-inline);
+  }
+
+  [data-m3e-item-layout="horizontal"] .m3e-navigation-bar__indicator > :first-child {
+    flex: none;
+  }
+
+  .m3e-navigation-bar__indicator > .m3e-navigation-bar__label {
+    overflow: hidden;
+    position: relative;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .m3e-navigation-bar__item[aria-disabled="true"] {
@@ -160,6 +190,10 @@
 
     .m3e-navigation-bar__item[data-m3e-selected="true"] .m3e-navigation-bar__indicator::before {
       background-color: Highlight;
+    }
+
+    .m3e-navigation-bar__item[data-m3e-selected="true"] .m3e-navigation-bar__indicator > .m3e-navigation-bar__label {
+      color: HighlightText;
     }
 
     .m3e-navigation-bar__item:focus-visible .m3e-navigation-bar__indicator::after {

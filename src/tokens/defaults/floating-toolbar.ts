@@ -1,46 +1,20 @@
 import type { ComponentTokenRegistration } from '../schema'
 
 /**
- * `FloatingToolbarTokens` values. Only the source's plain
- * `HorizontalFloatingToolbar`/`VerticalFloatingToolbar` composables
- * (unified here as one component with an `orientation` prop) are
- * covered — the integrated-FAB overload, `FloatingToolbarScrollBehavior`,
- * and Android's touch-exploration force-expand are out of scope. See
- * ADR 0024.
- *
- * `container-height` is `ContainerHeight` (`64dp`) — used as the
- * cross-axis size for both orientations (the source's own `Row`/`Column`
- * layouts share this one size token regardless of direction).
- * `container-shape` is `ContainerShape` (`CornerFull`). `content-padding`
- * is `ContainerLeadingSpace`/`ContainerTrailingSpace` (both `8dp` — the
- * source only ever pairs them as an equal all-sides padding for this
- * component, unlike components that use distinct leading/trailing
- * values). `item-gap` is `ContainerBetweenSpace` (`4dp`). `screen-offset`
- * is `ContainerExternalPadding` (`16dp`), exposed for consumers
- * positioning the toolbar themselves (this component does not prescribe
- * its own fixed/sticky placement).
- *
- * `standard-container-color`/`vibrant-container-color` are
- * `StandardContainerColor`/`VibrantContainerColor`
- * (`surfaceContainer`/`primaryContainer`). Content colors are not in the
- * generated token file (the source resolves `FloatingToolbarColors` from
- * a `ColorScheme` extension property this project didn't fetch) — this
- * project pairs each container color with Material's own conventional
- * on-container role (`onSurface` for `surfaceContainer`,
- * `onPrimaryContainer` for `primaryContainer`), the same reasoning this
- * project already applies whenever a specific content-color source value
- * isn't available. Elevation is `ElevationTokens.Level0` for both
- * expanded and collapsed states in the plain (non-FAB) treatment — no
- * elevation change is needed since none exists in the source either.
+ * v41.1.19 floating, docked, and FAB-pairing tokens. The plain toolbar
+ * retains the Level 0 Compose default. The FAB pairing uses Level 1
+ * for the expanded pill and leaves the FAB's own elevation to its slot.
+ * External offsets and the generated Level 3 elevation are themeable
+ * tokens for consumers that position and style a toolbar.
  */
 export const defaultFloatingToolbarTokens = {
   component: 'floating-toolbar',
   task: 'T24',
   source: {
     id: 'androidx-material3-floating-toolbar',
-    url: 'https://android.googlesource.com/platform/frameworks/support/+/225f50d42bf0adeb2abf4b6109befb5ab6ce4efc/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/FloatingToolbar.kt',
-    revision: '225f50d42bf0adeb2abf4b6109befb5ab6ce4efc',
-    accessed: '2026-07-20',
+    url: 'https://android.googlesource.com/platform/frameworks/support/+/35c039a510f61d107b3d6d3abc110e730960613d/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/FloatingToolbar.kt',
+    revision: '35c039a510f61d107b3d6d3abc110e730960613d',
+    accessed: '2026-12-31',
   },
   tokens: {
     'container-height': { kind: 'dimension', value: '64px' },
@@ -48,6 +22,13 @@ export const defaultFloatingToolbarTokens = {
     'content-padding': { kind: 'dimension', value: '8px' },
     'item-gap': { kind: 'dimension', value: '4px' },
     'screen-offset': { kind: 'dimension', value: '16px' },
+    'vertical-screen-offset': { kind: 'dimension', value: '24px' },
+    'container-elevation': { kind: 'shadow', value: { $ref: 'sys.elevation.level3.shadow' } },
+    'with-fab-elevation': { kind: 'shadow', value: { $ref: 'sys.elevation.level1.shadow' } },
+    'fab-gap': { kind: 'dimension', value: '8px' },
+    'docked-container-height': { kind: 'dimension', value: '64px' },
+    'docked-padding-inline': { kind: 'dimension', value: '16px' },
+    'docked-container-shape': { kind: 'shape', value: { $ref: 'sys.shape.corners.cornerNone' } },
 
     'standard-container-color': { kind: 'color', value: { $ref: 'sys.color.surfaceContainer' } },
     'standard-content-color': { kind: 'color', value: { $ref: 'sys.color.onSurface' } },

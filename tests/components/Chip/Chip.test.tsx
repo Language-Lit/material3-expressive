@@ -45,7 +45,7 @@ describe('Chip', () => {
       expect(chip.getAttribute('type')).toBe('button')
       expect(chip.getAttribute('data-m3e-kind')).toBe(kind)
       expect(chip.getAttribute('data-m3e-variant')).toBe('flat')
-      expect(chip.getAttribute('data-m3e-shape')).toBe('standard')
+      expect(chip.getAttribute('data-m3e-shape')).toBe(selectable ? 'expressive' : 'standard')
       expect(chip.getAttribute('data-m3e-selectable')).toBe(String(selectable))
       expect(chip.hasAttribute('aria-pressed')).toBe(selectable)
       expect(container?.children).toHaveLength(3)
@@ -177,6 +177,25 @@ describe('Chip', () => {
     expect(onClick).toHaveBeenCalledTimes(1)
     expect(onSelectedChange).not.toHaveBeenCalled()
     expect(chip.getAttribute('aria-pressed')).toBe('false')
+  })
+
+  it('allows selectable filter and input chips to opt into the baseline standard shape', () => {
+    render(
+      <>
+        <Chip kind="filter" shape="standard" defaultSelected={false}>
+          Baseline filter
+        </Chip>
+        <Chip kind="input" shape="standard" defaultSelected={false}>
+          Baseline input
+        </Chip>
+      </>,
+    )
+    expect(
+      screen.getByRole('button', { name: 'Baseline filter' }).getAttribute('data-m3e-shape'),
+    ).toBe('standard')
+    expect(
+      screen.getByRole('button', { name: 'Baseline input' }).getAttribute('data-m3e-shape'),
+    ).toBe('standard')
   })
 
   it('uses avatar before leadingIcon and preserves independent trailing content', () => {

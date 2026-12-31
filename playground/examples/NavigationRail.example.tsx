@@ -1,6 +1,10 @@
-import { FloatingActionButton, Icon, NavigationRail, Surface, Text } from '@language-lit/material3-expressive'
+import { useState } from 'react'
+import { Badge, Button, FloatingActionButton, Icon, NavigationRail, Surface, Text } from '@language-lit/material3-expressive'
 
 export function NavigationRailExample() {
+  const [expanded, setExpanded] = useState(false)
+  const [modalExpanded, setModalExpanded] = useState(false)
+
   return (
     <Surface
       as="section"
@@ -13,13 +17,18 @@ export function NavigationRailExample() {
         Navigation rail
       </Text>
       <Text as="p" variant="bodyMedium">
-        The same item language as Navigation bar, oriented vertically, with
-        an optional header slot.
+        Expand the rail to place the icon and label inside the same pill.
       </Text>
 
+      <div>
+        <Button variant="outlined" onClick={() => setExpanded(!expanded)} aria-expanded={expanded}>
+          {expanded ? 'Collapse rail' : 'Expand rail'}
+        </Button>
+      </div>
       <div className="navigation-rail-example__frame">
         <NavigationRail
           aria-label="Example sections"
+          expanded={expanded}
           header={<FloatingActionButton aria-label="Compose" icon={<Icon source="add" />} size="medium" />}
           items={[
             {
@@ -28,19 +37,24 @@ export function NavigationRailExample() {
               icon: <Icon source="home" />,
               selectedIcon: <Icon source="home" fill={1} />,
             },
-            { value: 'favorites', label: 'Favorites', icon: <Icon source="favorite" /> },
+            { value: 'favorites', label: 'Favorites', icon: <Icon source="favorite" />, badge: <Badge>3</Badge> },
             { value: 'trash', label: 'Trash', icon: <Icon source="delete" />, disabled: true },
             { value: 'docs', label: 'Docs', icon: <Icon source="description" />, href: '#' },
           ]}
         />
       </div>
 
-      <Text as="p" variant="labelLarge">
-        Without a header
-      </Text>
+      <div>
+        <Button variant="outlined" onClick={() => setModalExpanded(true)} aria-haspopup="dialog" aria-expanded={modalExpanded}>
+          Open modal rail
+        </Button>
+      </div>
       <div className="navigation-rail-example__frame">
         <NavigationRail
-          aria-label="Example sections without header"
+          aria-label="Modal example sections"
+          variant="modal"
+          expanded={modalExpanded}
+          onExpandedChange={setModalExpanded}
           items={[
             { value: 'home', label: 'Home', icon: <Icon source="home" /> },
             { value: 'favorites', label: 'Favorites', icon: <Icon source="favorite" /> },

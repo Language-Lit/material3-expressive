@@ -11,6 +11,7 @@ import {
   type ReactElement,
 } from 'react'
 import { useControllableState } from '../../internal/useControllableState'
+import { Text } from '../Text'
 import type { FabMenuItemProps, FabMenuProps } from './FabMenu.types'
 
 interface FabMenuComponent {
@@ -41,7 +42,9 @@ function FabMenuItemRender(
           {icon}
         </span>
       ) : null}
-      <span className="m3e-fab-menu-item__label">{children}</span>
+      <Text as="span" variant="titleMedium" className="m3e-fab-menu-item__label">
+        {children}
+      </Text>
     </button>
   )
 }
@@ -59,6 +62,8 @@ function FabMenuRender(
     triggerLabel,
     icon,
     closeIcon,
+    size = 'standard',
+    colorStyle = 'primary',
     expanded,
     defaultExpanded = false,
     onExpandedChange,
@@ -94,6 +99,8 @@ function FabMenuRender(
       className={className ? `m3e-fab-menu ${className}` : 'm3e-fab-menu'}
       style={style as CSSProperties}
       data-m3e-expanded={resolvedExpanded}
+      data-m3e-size={size}
+      data-m3e-color-style={colorStyle}
     >
       <div className="m3e-fab-menu__items" id={itemsId} inert={!resolvedExpanded || undefined}>
         {items.map((item, index) => {

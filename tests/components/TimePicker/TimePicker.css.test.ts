@@ -43,6 +43,14 @@ describe('TimePicker stylesheet contract', () => {
     expect(css).toContain('.m3e-time-picker__dial:focus-within')
   })
 
+  it('centers the scroll snap options and uses the checked color and minimum target tokens', () => {
+    expect(css).toContain('scroll-snap-type: y mandatory')
+    expect(css).toContain('scroll-snap-align: center')
+    expect(css).toContain('var(--m3e-comp-time-picker-minimum-interactive-target)')
+    expect(css).toContain('var(--m3e-comp-time-picker-scroll-selected-container-color)')
+    expect(css).toContain('var(--m3e-comp-time-picker-scroll-selected-label-color)')
+  })
+
   it('defines runtime geometry fallbacks plus reduced-motion and forced-color outcomes', () => {
     expect(css).toContain('--m3e-time-picker-selected-index: 0')
     expect(css).toContain('--m3e-time-picker-selected-radius:')

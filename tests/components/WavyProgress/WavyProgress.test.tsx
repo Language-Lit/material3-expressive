@@ -48,12 +48,9 @@ describe('WavyProgress', () => {
     expect(clip.style.inlineSize).toBe('30%')
   })
 
-  it('linear shape: renders a stop dot only when determinate', () => {
-    const { rerender } = render(<WavyProgress aria-label="Upload" value={0.5} />)
-    expect(document.querySelector('.m3e-wavy-progress__stop')).not.toBeNull()
-
-    rerender(<WavyProgress aria-label="Syncing" />)
-    expect(document.querySelector('.m3e-wavy-progress__stop')).toBeNull()
+  it('linear shape: keeps the stop dot in the determinate layer for its exit fade', () => {
+    render(<WavyProgress aria-label="Upload" />)
+    expect(document.querySelector('.m3e-wavy-progress__determinate .m3e-wavy-progress__stop')).not.toBeNull()
   })
 
   it('linear shape: renders two indeterminate wave bars when indeterminate', () => {
@@ -77,12 +74,14 @@ describe('WavyProgress', () => {
 
   it('circular shape: does not paint zero-length round-cap artifacts at either endpoint', () => {
     const { rerender } = render(<WavyProgress aria-label="Progress" shape="circular" value={0} />)
-    expect(document.querySelector('.m3e-wavy-progress__indicator')).toBeNull()
-    expect(document.querySelector('.m3e-wavy-progress__track')).not.toBeNull()
+    const indicator = document.querySelector<SVGElement>('.m3e-wavy-progress__determinate .m3e-wavy-progress__indicator')
+    const track = document.querySelector<SVGElement>('.m3e-wavy-progress__determinate .m3e-wavy-progress__track')
+    expect(indicator?.style.opacity).toBe('0')
+    expect(track?.style.opacity).toBe('')
 
     rerender(<WavyProgress aria-label="Progress" shape="circular" value={1} />)
-    expect(document.querySelector('.m3e-wavy-progress__indicator')).not.toBeNull()
-    expect(document.querySelector('.m3e-wavy-progress__track')).toBeNull()
+    expect(indicator?.style.opacity).toBe('')
+    expect(track?.style.opacity).toBe('0')
   })
 
   it('circular shape: morphs one matched cubic path between the flat circle and rounded wave', () => {
@@ -105,11 +104,42 @@ describe('WavyProgress', () => {
     expect(document.querySelector('.m3e-wavy-progress__track')).not.toBeNull()
 
     rerender(<WavyProgress aria-label="Syncing" shape="circular" />)
-    const track = document.querySelector('.m3e-wavy-progress__track') as SVGPathElement
+    const track = document.querySelector('.m3e-wavy-progress__indeterminate .m3e-wavy-progress__track') as SVGPathElement
     expect(track).not.toBeNull()
     expect(track.classList.contains('m3e-wavy-progress__track-sweep')).toBe(true)
     expect(track.hasAttribute('style')).toBe(false)
   })
+
+  it.each(['linear', 'circular'] as const)(
+    'keeps both %s SVG layers and updates progress and amplitude in both directions',
+    (shape) => {
+      const { rerender } = render(<WavyProgress aria-label="Upload" shape={shape} />)
+      const bar = screen.getByRole('progressbar')
+      const svgs = [...bar.querySelectorAll('svg')]
+      const path = bar.querySelector('.m3e-wavy-progress__determinate path[vector-effect]')
+      const indeterminateAmplitude = path?.getAttribute('d')
+      expect(indeterminateAmplitude).toBeTruthy()
+
+      rerender(<WavyProgress aria-label="Upload" shape={shape} value={0.05} />)
+      expect(bar.getAttribute('aria-valuenow')).toBe('0.05')
+      expect(bar.getAttribute('data-m3e-amplitude')).toBe('flat')
+      expect(path?.getAttribute('d')).not.toBe(indeterminateAmplitude)
+      expect(bar.querySelector('.m3e-wavy-progress__determinate path[vector-effect]')).toBe(path)
+      const readGeometry = () => shape === 'linear'
+        ? bar.querySelector<HTMLElement>('.m3e-wavy-progress__wave-clip')?.style.inlineSize
+        : (path as SVGElement).style.strokeDasharray
+      const geometry = shape === 'linear' ? '5%' : '5 95'
+      expect(readGeometry()).toBe(geometry)
+      bar.querySelectorAll('svg').forEach((svg, index) => expect(svg).toBe(svgs[index]))
+
+      rerender(<WavyProgress aria-label="Upload" shape={shape} />)
+      expect(bar.hasAttribute('aria-valuenow')).toBe(false)
+      expect(bar.getAttribute('data-m3e-amplitude')).toBe('wave')
+      expect(path?.getAttribute('d')).toBe(indeterminateAmplitude)
+      expect(readGeometry()).toBe(geometry)
+      bar.querySelectorAll('svg').forEach((svg, index) => expect(svg).toBe(svgs[index]))
+    },
+  )
 
   it('ramps amplitude toward zero near the start and end of determinate progress', () => {
     const { rerender } = render(<WavyProgress aria-label="Upload" value={0.02} />)

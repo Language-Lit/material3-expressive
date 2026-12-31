@@ -1,6 +1,7 @@
 import { createRef } from 'react'
 import { NavigationBar } from '../../../src/components/NavigationBar'
 import type { NavigationItem } from '../../../src/components/NavigationBar'
+import type { NavigationBarItemLayout } from '../../../src'
 
 const navRef = createRef<HTMLElement>()
 
@@ -12,6 +13,11 @@ const items: NavigationItem[] = [
 
 ;<NavigationBar ref={navRef} items={items} />
 ;<NavigationBar items={items} defaultValue="search" onValueChange={(value) => value} />
+const itemLayout: NavigationBarItemLayout = 'adaptive'
+;<NavigationBar items={items} itemLayout={itemLayout} />
+
+// @ts-expect-error itemLayout uses the supported vertical, horizontal and adaptive values
+;<NavigationBar items={items} itemLayout="stacked" />
 
 // @ts-expect-error items is required
 ;<NavigationBar />

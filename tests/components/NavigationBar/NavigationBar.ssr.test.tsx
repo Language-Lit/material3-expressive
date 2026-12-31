@@ -5,6 +5,7 @@ import { hydrateRoot } from 'react-dom/client'
 import { renderToString } from 'react-dom/server'
 import { NavigationBar } from '../../../src/components/NavigationBar'
 import type { NavigationItem } from '../../../src/components/NavigationBar'
+import { installWidthMatchMedia } from '../NavigationSuite/navigation-suite-native-polyfill'
 
 const items: NavigationItem[] = [
   { value: 'home', label: 'Home', icon: <span /> },
@@ -39,5 +40,19 @@ describe('NavigationBar server rendering', () => {
 
     await act(async () => root.unmount())
     container.remove()
+  })
+
+  it('hydrates adaptive items from a deterministic vertical layout on a wide viewport', async () => {
+    installWidthMatchMedia(600)
+    const tree = <NavigationBar items={items} itemLayout="adaptive" />
+    const container = document.createElement('div')
+    container.innerHTML = renderToString(tree)
+    expect(container.firstElementChild?.getAttribute('data-m3e-item-layout')).toBe('vertical')
+    const onRecoverableError = vi.fn()
+    const root = hydrateRoot(container, tree, { onRecoverableError })
+    await act(async () => {})
+    expect(onRecoverableError).not.toHaveBeenCalled()
+    expect(container.firstElementChild?.getAttribute('data-m3e-item-layout')).toBe('horizontal')
+    await act(async () => root.unmount())
   })
 })

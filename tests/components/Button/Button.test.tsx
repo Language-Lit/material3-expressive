@@ -28,6 +28,8 @@ describe('Button', () => {
     expect(button.getAttribute('data-m3e-size')).toBe('small')
     expect(button.getAttribute('data-m3e-width')).toBe('fit')
     expect(button.getAttribute('data-m3e-shape')).toBe('round')
+    expect(button.getAttribute('data-m3e-toggle')).toBe('false')
+    expect(button.hasAttribute('data-m3e-selected')).toBe(false)
     expect(button.getAttribute('data-m3e-disabled')).toBe('false')
     expect(label?.getAttribute('data-m3e-variant')).toBe('labelLarge')
     expect(label?.getAttribute('data-m3e-emphasis')).toBe('baseline')
@@ -166,5 +168,84 @@ describe('Button', () => {
 
   it('exposes a stable component name for React tooling', () => {
     expect(Button.displayName).toBe('Button')
+  })
+
+  it.each(['filled', 'tonal', 'elevated', 'outlined'] as const)(
+    'toggles an uncontrolled %s button and swaps both icon slots',
+    async (variant) => {
+      const user = userEvent.setup()
+      const onSelectedChange = vi.fn()
+      render(
+        <Button
+          toggle
+          variant={variant}
+          defaultSelected
+          onSelectedChange={onSelectedChange}
+          leadingIcon="Outline start"
+          trailingIcon="Outline end"
+          selectedLeadingIcon="Filled start"
+          selectedTrailingIcon="Filled end"
+        >
+          Save
+        </Button>,
+      )
+      const button = screen.getByRole('button', { name: 'Save', pressed: true })
+      expect(button.dataset.m3eToggle).toBe('true')
+      expect(button.dataset.m3eSelected).toBe('true')
+      expect(button.textContent).toBe('Filled startSaveFilled end')
+
+      await user.click(button)
+      expect(screen.getByRole('button', { name: 'Save', pressed: false })).toBe(button)
+      expect(button.dataset.m3eSelected).toBe('false')
+      expect(button.textContent).toBe('Outline startSaveOutline end')
+      expect(onSelectedChange.mock.calls).toEqual([[false]])
+
+      await user.click(button)
+      expect(button.dataset.m3eSelected).toBe('true')
+      expect(onSelectedChange.mock.calls).toEqual([[false], [true]])
+    },
+  )
+
+  it('runs the click handler first and waits for a controlled selection update', async () => {
+    const user = userEvent.setup()
+    const onClick = vi.fn()
+    const onSelectedChange = vi.fn()
+    const { rerender } = render(
+      <Button toggle selected={false} onClick={onClick} onSelectedChange={onSelectedChange}>Pin</Button>,
+    )
+    const button = screen.getByRole('button', { name: 'Pin', pressed: false })
+    await user.click(button)
+    expect(onClick.mock.invocationCallOrder[0]).toBeLessThan(onSelectedChange.mock.invocationCallOrder[0])
+    expect(onSelectedChange.mock.calls).toEqual([[true]])
+    expect(button.getAttribute('aria-pressed')).toBe('false')
+
+    rerender(<Button toggle selected onSelectedChange={onSelectedChange} leadingIcon="Pin icon">Pin</Button>)
+    expect(button.getAttribute('aria-pressed')).toBe('true')
+    expect(button.textContent).toBe('Pin iconPin')
+  })
+
+  it('keeps selection unchanged when the consumer cancels or the button is disabled', async () => {
+    const user = userEvent.setup()
+    const onSelectedChange = vi.fn()
+    const { rerender } = render(
+      <Button toggle onSelectedChange={onSelectedChange} onClick={(event) => event.preventDefault()}>
+        Pin
+      </Button>,
+    )
+    const button = screen.getByRole('button', { name: 'Pin', pressed: false })
+    await user.click(button)
+    expect(button.getAttribute('aria-pressed')).toBe('false')
+
+    rerender(<Button toggle disabled onSelectedChange={onSelectedChange}>Pin</Button>)
+    await user.click(button)
+    expect(onSelectedChange).not.toHaveBeenCalled()
+  })
+
+  it('warns about the text toggle treatment and still exposes its state', () => {
+    const warning = vi.spyOn(console, 'warn').mockImplementation(() => undefined)
+    render(<Button toggle variant="text" defaultSelected>Pin</Button>)
+
+    expect(warning).toHaveBeenCalledWith(expect.stringContaining('variant="text"'))
+    expect(screen.getByRole('button', { name: 'Pin', pressed: true })).toBeInstanceOf(HTMLButtonElement)
   })
 })

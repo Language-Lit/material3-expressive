@@ -76,6 +76,11 @@ Supported Material baseline: AndroidX Material 3 branch revision
   the circle track shares those layers and pulses its open segment with the
   active sweep while preserving the adaptive cap/gap spacing.
 
+- Mode changes retain both SVG layers and crossfade them without resetting
+  the active wave phase. The outgoing determinate layer keeps its last
+  progress geometry during the fade. This adapts AndroidX `acea2f5c1f`
+  to CSS transitions, with an immediate switch under reduced motion.
+
 ## Accessibility
 
 - `role="progressbar"` with `aria-valuemin="0"`/`aria-valuemax`/

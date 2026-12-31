@@ -1,11 +1,11 @@
 // @vitest-environment jsdom
 
-import { act, cleanup, render, screen } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createRef, useRef, useState } from 'react'
 import { afterEach, vi } from 'vitest'
 import { Menu } from '../../../src/components/Menu'
-import type { MenuItem } from '../../../src/components/Menu'
+import type { MenuItem, MenuProps } from '../../../src/components/Menu'
 
 afterEach(() => {
   cleanup()
@@ -18,13 +18,7 @@ const basicItems: MenuItem[] = [
   { value: 'duplicate', label: 'Duplicate', onSelect: vi.fn() },
 ]
 
-function Anchored({
-  items = basicItems,
-  onOpenChange,
-}: {
-  readonly items?: MenuItem[]
-  readonly onOpenChange?: (open: boolean) => void
-}) {
+function Anchored({ onOpenChange, ...menuProps }: Omit<Partial<MenuProps>, 'anchorRef'> = {}) {
   const anchorRef = useRef<HTMLButtonElement>(null)
   const [open, setOpen] = useState(true)
   return (
@@ -33,8 +27,10 @@ function Anchored({
         Actions
       </button>
       <Menu
+        {...(menuProps.groups ? { groups: menuProps.groups } : { items: menuProps.items ?? basicItems })}
+        appearance={menuProps.appearance}
+        colorStyle={menuProps.colorStyle}
         anchorRef={anchorRef}
-        items={items}
         open={open}
         onOpenChange={(next) => {
           setOpen(next)
@@ -44,6 +40,12 @@ function Anchored({
     </>
   )
 }
+
+const groupedItems = [
+  { id: 'edit', label: 'Edit', items: basicItems.slice(0, 2) },
+  { id: 'empty', items: [] },
+  { id: 'view', items: [basicItems[2], { value: 'wrap', label: 'Wrap', checked: true }] },
+] as const
 
 describe('Menu', () => {
   it('renders nothing when closed and portals role="menu" to document.body when open', () => {
@@ -68,6 +70,59 @@ describe('Menu', () => {
     )
     const menu = screen.getByRole('menu')
     expect(menu.parentElement).toBe(document.body)
+    expect(menu.getAttribute('data-m3e-appearance')).toBe('expressive')
+    expect(menu.getAttribute('data-m3e-color-style')).toBe('standard')
+    expect(menu.hasAttribute('data-m3e-grouped')).toBe(false)
+  })
+
+  it('accepts baseline appearance and vibrant color independently of grouping', () => {
+    render(<Anchored appearance="standard" colorStyle="vibrant" groups={[]} />)
+    const menu = screen.getByRole('menu')
+    expect(menu.getAttribute('data-m3e-appearance')).toBe('standard')
+    expect(menu.getAttribute('data-m3e-color-style')).toBe('vibrant')
+    expect(menu.hasAttribute('data-m3e-grouped')).toBe(false)
+    expect(document.activeElement).toBe(menu)
+  })
+
+  it('moves one roving tab stop across named, empty, and unnamed groups', async () => {
+    const user = userEvent.setup()
+    render(<Anchored groups={groupedItems} colorStyle="vibrant" />)
+    expect(screen.getByRole('menu').getAttribute('data-m3e-grouped')).toBe('true')
+    const copy = screen.getByRole('menuitem', { name: 'Copy' })
+    const duplicate = screen.getByRole('menuitem', { name: 'Duplicate' })
+    const wrap = screen.getByRole('menuitemcheckbox', { name: 'Wrap' })
+
+    expect(document.activeElement).toBe(copy)
+    await user.keyboard('{ArrowDown}')
+    expect(document.activeElement).toBe(duplicate)
+    await user.keyboard('{ArrowDown}{ArrowDown}')
+    expect(document.activeElement).toBe(copy)
+    await user.keyboard('{ArrowUp}')
+    expect(document.activeElement).toBe(wrap)
+    await user.keyboard('{Home}d')
+    expect(document.activeElement).toBe(duplicate)
+    await user.keyboard('{End}')
+    expect(document.activeElement).toBe(wrap)
+    expect(copy.tabIndex).toBe(-1)
+    expect(duplicate.tabIndex).toBe(-1)
+    expect(wrap.tabIndex).toBe(0)
+  })
+
+  it.each([
+    ['Escape', false],
+    ['Tab', false],
+    ['Tab', true],
+  ])('closes with %s from a later group (Shift: %s)', async (key, shiftKey) => {
+    const user = userEvent.setup()
+    const onOpenChange = vi.fn()
+    render(<Anchored groups={groupedItems} onOpenChange={onOpenChange} />)
+    await user.keyboard('{End}')
+    const lastItem = screen.getByRole('menuitemcheckbox', { name: 'Wrap' })
+    expect(document.activeElement).toBe(lastItem)
+    // Check that Tab is uncancelled and focus starts at the anchor for the browser's default action.
+    expect(fireEvent.keyDown(lastItem, { key, shiftKey })).toBe(true)
+    expect(onOpenChange).toHaveBeenCalledExactlyOnceWith(false)
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Actions' }))
   })
 
   it('renders each item with role="menuitem" and skips a disabled item during Home/End', () => {

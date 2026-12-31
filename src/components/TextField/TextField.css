@@ -16,11 +16,12 @@
     vertical-align: top;
   }
 
-  /* The floating label of an outlined field straddles the border's top
-     edge and so visually extends above `.m3e-text-field__field`'s own box by
-     half the label's line height once minimized, matching the pinned
-     source's own `topPaddingForLabelCutout` reservation. */
-  .m3e-text-field[data-m3e-variant="outlined"] {
+  /* The floating label of a baseline outlined field straddles the border's
+     top edge and so visually extends above `.m3e-text-field__field`'s own
+     box by half the label's line height once minimized, matching the pinned
+     source's own `topPaddingForLabelCutout` reservation. Expressive outlined
+     keeps the label inside the container and needs no external margin. */
+  .m3e-text-field[data-m3e-variant="outlined"][data-m3e-appearance="standard"] {
     margin-block-start: 8px;
   }
 
@@ -58,6 +59,15 @@
     );
   }
 
+  .m3e-text-field__field[data-m3e-has-affix="true"] {
+    grid-template-columns:
+      var(--m3e-text-field-start-space)
+      auto
+      minmax(0, 1fr)
+      auto
+      var(--m3e-text-field-end-space);
+  }
+
   /* The native control occupies only the middle grid region, matching the
      source's separately measured start/content/end sections. This transparent
      label preserves the previous whole-container click target across the
@@ -88,6 +98,42 @@
     border-radius: var(--m3e-comp-text-field-outlined-container-shape);
   }
 
+  /* Expressive (T77): both filled and outlined use the 16px rounded shape,
+     inside-container floating label rows (24/24/8px), and clipped state-layer
+     surface; filled uses surfaceContainer (errorContainer on error). */
+  .m3e-text-field[data-m3e-appearance="expressive"] .m3e-text-field__field {
+    --m3e-text-field-block-start-space: calc(
+      8px + var(--m3e-sys-typescale-baseline-body-small-line-height)
+    );
+    --m3e-text-field-block-end-space: 8px;
+
+    border-radius: var(--m3e-comp-text-field-expressive-container-shape);
+    overflow: hidden;
+    overflow: clip;
+    transition: background-color var(--m3e-sys-motion-expressive-fast-effects-duration)
+      var(--m3e-sys-motion-expressive-fast-effects-easing);
+  }
+
+  .m3e-text-field[data-m3e-appearance="expressive"][data-m3e-variant="filled"]
+    .m3e-text-field__field {
+    background-color: var(--m3e-comp-text-field-expressive-filled-container-color);
+  }
+
+  .m3e-text-field[data-m3e-appearance="expressive"][data-m3e-variant="filled"][data-m3e-error="true"]
+    .m3e-text-field__field {
+    background-color: var(--m3e-comp-text-field-expressive-filled-error-container-color);
+  }
+
+  .m3e-text-field[data-m3e-appearance="expressive"][data-m3e-variant="filled"][data-m3e-disabled="true"]
+    .m3e-text-field__field {
+    background-color: color-mix(
+      in srgb,
+      var(--m3e-comp-text-field-disabled-input-color)
+        calc(var(--m3e-comp-text-field-expressive-disabled-container-opacity) * 100%),
+      transparent
+    );
+  }
+
   .m3e-text-field__input {
     background: none;
     border: 0;
@@ -111,6 +157,59 @@
     position: relative;
     resize: none;
     z-index: 1;
+  }
+
+  .m3e-text-field__field[data-m3e-has-affix="true"] .m3e-text-field__input {
+    grid-column: 3;
+  }
+
+  .m3e-text-field__affix {
+    align-self: center;
+    color: var(--m3e-comp-text-field-prefix-color);
+    font-family: inherit;
+    font-size: var(--m3e-sys-typescale-baseline-body-large-font-size);
+    grid-row: 2;
+    letter-spacing: var(--m3e-sys-typescale-baseline-body-large-letter-spacing);
+    line-height: var(--m3e-sys-typescale-baseline-body-large-line-height);
+    opacity: 0;
+    pointer-events: none;
+    position: relative;
+    transition:
+      color var(--m3e-sys-motion-expressive-fast-effects-duration)
+        var(--m3e-sys-motion-expressive-fast-effects-easing),
+      opacity var(--m3e-sys-motion-expressive-fast-effects-duration)
+        var(--m3e-sys-motion-expressive-fast-effects-easing);
+    user-select: none;
+    white-space: nowrap;
+    z-index: 1;
+  }
+
+  .m3e-text-field[data-m3e-appearance="expressive"] .m3e-text-field__affix {
+    color: var(--m3e-comp-text-field-expressive-affix-color);
+  }
+
+  .m3e-text-field__affix[data-m3e-position="prefix"] {
+    grid-column: 2;
+    padding-inline-end: 2px;
+  }
+
+  .m3e-text-field__affix[data-m3e-position="suffix"] {
+    grid-column: 4;
+    padding-inline-start: 2px;
+  }
+
+  .m3e-text-field__input:focus ~ .m3e-text-field__affix,
+  .m3e-text-field__input:not(:placeholder-shown) ~ .m3e-text-field__affix {
+    opacity: 1;
+  }
+
+  .m3e-text-field__input:disabled ~ .m3e-text-field__affix {
+    color: color-mix(
+      in srgb,
+      var(--m3e-comp-text-field-disabled-input-color)
+        calc(var(--m3e-comp-text-field-disabled-input-opacity) * 100%),
+      transparent
+    );
   }
 
   /* The grid owns block geometry as well as horizontal geometry, so an
@@ -211,19 +310,26 @@
   .m3e-text-field[data-m3e-variant="filled"] .m3e-text-field__input:focus ~ .m3e-text-field__label,
   .m3e-text-field[data-m3e-variant="filled"]
     .m3e-text-field__input:not(:placeholder-shown)
+    ~ .m3e-text-field__label,
+  .m3e-text-field[data-m3e-appearance="expressive"]
+    .m3e-text-field__input:focus
+    ~ .m3e-text-field__label,
+  .m3e-text-field[data-m3e-appearance="expressive"]
+    .m3e-text-field__input:not(:placeholder-shown)
     ~ .m3e-text-field__label {
     top: 8px;
     transform: translateY(0);
   }
 
-  /* The outlined floating label returns to the ordinary content inset even
-     when its resting state follows a leading icon. AndroidX likewise places
-     the expanded label after the icon but computes the minimized label's X
-     from startPadding alone. */
-  .m3e-text-field[data-m3e-variant="outlined"]
+  /* The baseline outlined floating label returns to the ordinary content inset
+     even when its resting state follows a leading icon. AndroidX likewise
+     places the expanded label after the icon but computes the minimized
+     label's X from startPadding alone. Expressive outlined keeps the label
+     inside the container aligned with the content region above. */
+  .m3e-text-field[data-m3e-variant="outlined"][data-m3e-appearance="standard"]
     .m3e-text-field__input:focus
     ~ .m3e-text-field__label,
-  .m3e-text-field[data-m3e-variant="outlined"]
+  .m3e-text-field[data-m3e-variant="outlined"][data-m3e-appearance="standard"]
     .m3e-text-field__input:not(:placeholder-shown)
     ~ .m3e-text-field__label {
     inset-inline-start: var(--m3e-comp-text-field-content-padding);
@@ -232,10 +338,14 @@
     transform: translateY(-50%);
   }
 
-  .m3e-text-field__input:focus ~ .m3e-text-field__label {
+  .m3e-text-field[data-m3e-appearance="standard"]
+    .m3e-text-field__input:focus
+    ~ .m3e-text-field__label {
     color: var(--m3e-comp-text-field-focus-label-color);
   }
 
+  /* Expressive keeps label text onSurfaceVariant on focus; only error and
+     disabled recolor it. */
   .m3e-text-field[data-m3e-error="true"] .m3e-text-field__label {
     color: var(--m3e-comp-text-field-error-label-color);
   }
@@ -247,6 +357,93 @@
         calc(var(--m3e-comp-text-field-disabled-label-opacity) * 100%),
       transparent
     );
+  }
+
+  /* Expressive frame — draws the perimeter border (none at rest on filled,
+     1px outlineVariant at rest on outlined, 3px inset primary/error on focus)
+     and hosts the container hover/focus state layer. */
+  .m3e-text-field__frame {
+    border-color: transparent;
+    border-radius: inherit;
+    border-style: solid;
+    border-width: 0;
+    box-sizing: border-box;
+    inset: 0;
+    pointer-events: none;
+    position: absolute;
+    transition:
+      border-color var(--m3e-sys-motion-expressive-fast-effects-duration)
+        var(--m3e-sys-motion-expressive-fast-effects-easing),
+      border-width var(--m3e-sys-motion-expressive-fast-spatial-duration)
+        var(--m3e-sys-motion-expressive-fast-spatial-easing);
+  }
+
+  .m3e-text-field__frame::before {
+    background-color: var(--m3e-comp-text-field-expressive-state-layer-color);
+    border-radius: inherit;
+    content: '';
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    transition: opacity var(--m3e-sys-motion-expressive-fast-effects-duration)
+      var(--m3e-sys-motion-expressive-fast-effects-easing);
+  }
+
+  .m3e-text-field[data-m3e-variant="outlined"] .m3e-text-field__frame {
+    border-color: var(--m3e-comp-text-field-expressive-outlined-outline-color);
+    border-width: var(--m3e-comp-text-field-outlined-outline-width);
+  }
+
+  .m3e-text-field[data-m3e-variant="outlined"][data-m3e-error="true"]
+    .m3e-text-field__frame {
+    border-color: var(--m3e-comp-text-field-outlined-error-outline-color);
+  }
+
+  .m3e-text-field__input:focus:not(:disabled) ~ .m3e-text-field__frame {
+    border-color: var(--m3e-comp-text-field-expressive-focus-outline-color);
+    border-width: var(--m3e-comp-text-field-expressive-focus-outline-width);
+  }
+
+  .m3e-text-field[data-m3e-error="true"]
+    .m3e-text-field__input:focus:not(:disabled)
+    ~ .m3e-text-field__frame {
+    border-color: var(--m3e-comp-text-field-outlined-error-outline-color);
+  }
+
+  .m3e-text-field[data-m3e-appearance="expressive"][data-m3e-error="true"]
+    .m3e-text-field__frame::before {
+    background-color: var(--m3e-comp-text-field-expressive-error-state-layer-color);
+  }
+
+  .m3e-text-field[data-m3e-variant="outlined"]
+    .m3e-text-field__input:disabled
+    ~ .m3e-text-field__frame {
+    border-color: color-mix(
+      in srgb,
+      var(--m3e-comp-text-field-outlined-disabled-outline-color)
+        calc(var(--m3e-comp-text-field-expressive-disabled-outline-opacity) * 100%),
+      transparent
+    );
+    border-width: var(--m3e-comp-text-field-outlined-disabled-outline-width);
+  }
+
+  .m3e-text-field__input:focus:not(:disabled) ~ .m3e-text-field__frame::before {
+    opacity: var(--m3e-sys-state-focus);
+  }
+
+  @media (hover: hover) {
+    .m3e-text-field[data-m3e-appearance="expressive"]:not([data-m3e-disabled="true"])
+      .m3e-text-field__field:hover
+      .m3e-text-field__frame::before {
+      opacity: var(--m3e-sys-state-hover);
+    }
+
+    .m3e-text-field[data-m3e-appearance="expressive"]:not([data-m3e-disabled="true"])
+      .m3e-text-field__input:focus
+      ~ .m3e-text-field__frame::before {
+      opacity: var(--m3e-sys-state-focus);
+    }
   }
 
   /* Filled — bottom indicator line. */
@@ -421,7 +618,9 @@
     );
   }
 
-  /* Icons. */
+  /* Icons. Pointer events pass through decorative wrappers to the hit target,
+     while interactive controls (such as clear/visibility IconButtons) opt back
+     in above the hit target. */
   .m3e-text-field__icon {
     align-items: center;
     block-size: var(--m3e-comp-text-field-minimum-interactive-target);
@@ -435,6 +634,11 @@
     position: absolute;
     transition: color var(--m3e-sys-motion-expressive-fast-effects-duration)
       var(--m3e-sys-motion-expressive-fast-effects-easing);
+    z-index: 1;
+  }
+
+  .m3e-text-field__icon :is(button, a, [role="button"], input) {
+    pointer-events: auto;
   }
 
   .m3e-text-field__icon[data-m3e-position="leading"] {
@@ -468,27 +672,46 @@
     );
   }
 
-  /* Supporting/error text. Sits outside `.m3e-text-field__field`, so
-     `error`/`disabled` are read from the root's own `data-m3e-*` attributes
-     rather than a sibling combinator — see the shared TextFieldChrome. */
-  .m3e-text-field__supporting-text {
+  /* Supporting/error text and optional counter. Sit outside
+     `.m3e-text-field__field`, so `error`/`disabled` are read from the root's
+     own `data-m3e-*` attributes rather than a sibling combinator. */
+  .m3e-text-field__supporting-row {
+    display: flex;
+    gap: var(--m3e-comp-text-field-supporting-text-gap);
+    justify-content: space-between;
+    margin-block-start: var(--m3e-comp-text-field-supporting-text-top-gap);
+    padding-inline: var(--m3e-comp-text-field-content-padding);
+  }
+
+  .m3e-text-field[data-m3e-appearance="expressive"] .m3e-text-field__supporting-row {
+    margin-block-start: var(--m3e-comp-text-field-expressive-supporting-text-top-gap);
+  }
+
+  .m3e-text-field__supporting-text,
+  .m3e-text-field__counter {
     color: var(--m3e-comp-text-field-supporting-color);
     display: block;
     font-family: var(--m3e-sys-typescale-baseline-body-small-font-family);
     font-size: var(--m3e-sys-typescale-baseline-body-small-font-size);
     letter-spacing: var(--m3e-sys-typescale-baseline-body-small-letter-spacing);
     line-height: var(--m3e-sys-typescale-baseline-body-small-line-height);
-    margin-block-start: var(--m3e-comp-text-field-supporting-text-top-gap);
-    padding-inline: var(--m3e-comp-text-field-content-padding);
     transition: color var(--m3e-sys-motion-expressive-fast-effects-duration)
       var(--m3e-sys-motion-expressive-fast-effects-easing);
   }
 
-  .m3e-text-field[data-m3e-error="true"] .m3e-text-field__supporting-text {
+  .m3e-text-field__counter {
+    flex: none;
+    margin-inline-start: auto;
+    white-space: nowrap;
+  }
+
+  .m3e-text-field[data-m3e-error="true"] .m3e-text-field__supporting-text,
+  .m3e-text-field[data-m3e-error="true"] .m3e-text-field__counter {
     color: var(--m3e-comp-text-field-error-supporting-color);
   }
 
-  .m3e-text-field[data-m3e-disabled="true"] .m3e-text-field__supporting-text {
+  .m3e-text-field[data-m3e-disabled="true"] .m3e-text-field__supporting-text,
+  .m3e-text-field[data-m3e-disabled="true"] .m3e-text-field__counter {
     color: color-mix(
       in srgb,
       var(--m3e-comp-text-field-disabled-supporting-color)
@@ -498,6 +721,10 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .m3e-text-field[data-m3e-appearance="expressive"] .m3e-text-field__field,
+    .m3e-text-field__frame,
+    .m3e-text-field__frame::before,
+    .m3e-text-field__affix,
     .m3e-text-field__label,
     .m3e-text-field__indicator,
     .m3e-text-field__outline,
@@ -507,7 +734,8 @@
     .m3e-text-field__outline-end,
     .m3e-text-field__input::placeholder,
     .m3e-text-field__icon,
-    .m3e-text-field__supporting-text {
+    .m3e-text-field__supporting-text,
+    .m3e-text-field__counter {
       transition: none;
     }
   }
@@ -517,6 +745,15 @@
       background: Canvas;
       outline: 1px solid CanvasText;
       outline-offset: -1px;
+    }
+
+    .m3e-text-field__frame {
+      border-color: CanvasText;
+      forced-color-adjust: none;
+    }
+
+    .m3e-text-field__frame::before {
+      opacity: 0;
     }
 
     .m3e-text-field__indicator {
@@ -529,12 +766,20 @@
       forced-color-adjust: none;
     }
 
+    .m3e-text-field__input:focus ~ .m3e-text-field__frame {
+      border-color: Highlight;
+    }
+
     .m3e-text-field__input:focus ~ .m3e-text-field__indicator {
       background: Highlight;
     }
 
     .m3e-text-field__input:focus ~ .m3e-text-field__outline {
       border-color: Highlight;
+    }
+
+    .m3e-text-field__input:disabled ~ .m3e-text-field__frame {
+      border-color: GrayText;
     }
 
     .m3e-text-field__input:disabled ~ .m3e-text-field__indicator {
@@ -547,7 +792,9 @@
 
     .m3e-text-field__label,
     .m3e-text-field__input,
+    .m3e-text-field__affix,
     .m3e-text-field__supporting-text,
+    .m3e-text-field__counter,
     .m3e-text-field__icon {
       color: CanvasText;
     }

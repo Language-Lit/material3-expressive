@@ -70,6 +70,7 @@ export function SplitButtonExample() {
             key={size}
             variant="tonal"
             size={size}
+            leadingIcon={<Icon source="send" />}
             trailingIcon={<Icon source="expand_more" />}
             trailingLabel={`More ${size} options`}
           >

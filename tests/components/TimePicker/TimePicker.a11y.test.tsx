@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import { cleanup, render, screen } from '@testing-library/react'
+import { cleanup, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach } from 'vitest'
 import { TimePicker } from '../../../src/components/TimePicker'
@@ -11,17 +11,23 @@ describe('TimePicker accessibility', () => {
   it('exposes real clock selectors, period controls, and radio selection semantics', async () => {
     const user = userEvent.setup()
     render(<TimePicker label="Semantic time" defaultValue="09:05" />)
-    const hours = screen.getByRole('button', { name: '09' })
-    const minutes = screen.getByRole('button', { name: '05' })
-    expect(hours.getAttribute('aria-pressed')).toBe('true')
-    expect(minutes.getAttribute('aria-pressed')).toBe('false')
+    const selection = within(screen.getByRole('radiogroup', { name: 'Time selection' }))
+    const hours = selection.getByRole('radio', { name: 'Hour: 09', checked: true })
+    const minutes = selection.getByRole('radio', { name: 'Minute: 05', checked: false })
+    expect(hours.tabIndex).toBe(0)
+    expect(minutes.tabIndex).toBe(-1)
     expect(screen.getByRole('group', { name: 'Day period' })).not.toBeNull()
     expect(screen.getByRole('radiogroup', { name: 'Select hour' })).not.toBeNull()
     expect(screen.getByRole('radio', { name: '9 hours' }).getAttribute('aria-checked')).toBe('true')
 
-    await user.click(minutes)
+    hours.focus()
+    await user.keyboard('{ArrowRight}')
+    expect(document.activeElement).toBe(minutes)
+    expect(minutes.getAttribute('aria-checked')).toBe('true')
     expect(screen.getByRole('radiogroup', { name: 'Select minute' })).not.toBeNull()
     expect(screen.getByRole('radio', { name: '5 minutes' }).getAttribute('aria-checked')).toBe('true')
+    await user.click(hours)
+    expect(hours.getAttribute('aria-checked')).toBe('true')
   })
 
   it('associates label, supporting text, error, and required state with the native field', () => {

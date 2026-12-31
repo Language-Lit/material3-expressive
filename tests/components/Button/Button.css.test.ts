@@ -36,6 +36,27 @@ describe('Button stylesheet contract', () => {
     expect(css).toContain('transition: none')
   })
 
+  it('binds both toggle shapes and all four toggle color treatments', () => {
+    for (const size of ['extra-small', 'small', 'medium', 'large', 'extra-large']) {
+      for (const shape of ['round', 'square']) {
+        expect(css).toContain(`var(--m3e-comp-button-${size}-selected-container-shape-${shape})`)
+      }
+    }
+    for (const variant of ['filled', 'tonal', 'elevated', 'outlined']) {
+      for (const [selected, state] of [['false', 'unselected'], ['true', 'selected']]) {
+        const selector = `[data-m3e-variant="${variant}"][data-m3e-selected="${selected}"]`
+        const rule = css.split(selector)[1]?.split('}')[0]
+        expect(rule).toContain(`var(--m3e-comp-button-${variant}-${state}-container-color)`)
+        expect(rule).toContain(`var(--m3e-comp-button-${variant}-${state}-content-color)`)
+        if (variant === 'outlined') {
+          expect(rule).toContain(`var(--m3e-comp-button-outlined-${state}-outline-color)`)
+          if (selected === 'true') expect(rule).toContain('--m3e-button-outline-width: 0px')
+        }
+      }
+    }
+    expect(css).toMatch(/transition-property:[^;]+border-radius/)
+  })
+
   it('covers native states, visible focus, state layers, and forced colors', () => {
     expect(css).toContain('.m3e-button:disabled')
     expect(css).toContain('.m3e-button:focus-visible')
@@ -44,6 +65,8 @@ describe('Button stylesheet contract', () => {
     expect(css).toContain('var(--m3e-sys-state-pressed)')
     expect(css).toContain('@media (forced-colors: active)')
     expect(css).toContain('outline-color: Highlight')
+    expect(css).toContain('background: Highlight')
+    expect(css).toContain('color: HighlightText')
     expect(css).toContain('color: GrayText')
   })
 

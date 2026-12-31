@@ -1,2 +1,2 @@
 export { NavigationRail } from './NavigationRail'
-export type { NavigationItem, NavigationRailProps } from './NavigationRail.types'
+export type { NavigationItem, NavigationRailProps, NavigationRailVariant } from './NavigationRail.types'

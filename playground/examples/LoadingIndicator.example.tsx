@@ -13,11 +13,8 @@ export function LoadingIndicatorExample() {
         Loading indicator
       </Text>
       <Text as="p" variant="bodyMedium">
-        Determinate morphs between a circle and a soft-burst shape as
-        progress advances; indeterminate loops continuously through seven
-        Material 3 Expressive shapes with a real polygon-morph animation,
-        precomputed offline from the pinned source's own shape-matching
-        algorithm.
+        Determinate progress morphs from a circle to a soft burst. Indeterminate
+        indicators cycle through seven shapes. Both modes support a circular container.
       </Text>
 
       <div className="loading-indicator-example__row">
@@ -28,6 +25,11 @@ export function LoadingIndicatorExample() {
         <LoadingIndicator aria-label="Loading, complete" value={1} />
         <LoadingIndicator aria-label="Loading, custom max" value={150} max={200} />
         <LoadingIndicator aria-label="Loading" />
+      </div>
+      <div className="loading-indicator-example__row" role="group" aria-label="Contained indicators">
+        <LoadingIndicator variant="contained" aria-label="Contained loading, empty" value={0} />
+        <LoadingIndicator variant="contained" aria-label="Contained loading, halfway" value={0.5} />
+        <LoadingIndicator variant="contained" aria-label="Contained loading" />
       </div>
     </Surface>
   )

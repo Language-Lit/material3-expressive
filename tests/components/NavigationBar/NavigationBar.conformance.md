@@ -1,8 +1,8 @@
 # NavigationBar conformance
 
-Task: T20
+Task: T20, refreshed in T78 Batch 5
 Status: conformant
-Reviewed: 2026-07-20
+Reviewed: 2026-12-31
 
 ## Primary references
 
@@ -19,6 +19,10 @@ Reviewed: 2026-07-20
 
 Supported Material baseline: AndroidX Material 3 branch revision
 `225f50d42bf0adeb2abf4b6109befb5ab6ce4efc`.
+
+Horizontal items follow `ShortNavigationBar.kt` and
+`NavigationBarHorizontalItemTokens.kt` at `35c039a510f61d107b3d6d3abc110e730960613d`
+(v41.1.19), with selected label contrast from [AndroidX `9ca726f7de`](https://github.com/androidx/androidx/commit/9ca726f7de).
 
 ## Anatomy and content
 
@@ -40,10 +44,9 @@ Supported Material baseline: AndroidX Material 3 branch revision
   `NavigationBar.kt:535` applies `Modifier.badgeBounds()` for exactly this
   case: it exposes no badge parameter of its own and instead publishes the
   rulers that keep a badge, passed by the application through the icon slot,
-  inside the item. The item's active indicator is `aria-hidden` only while it
-  carries no badge, because `aria-hidden` on an ancestor removes a subtree
-  unconditionally and would otherwise silence the badge along with the
-  decorative pill. See `Badge.conformance.md`.
+  inside the item. The icon is decorative. The pill remains exposed to
+  assistive technology whenever it contains a label or badge. See
+  `Badge.conformance.md`.
 
 ## Variants, shape, color, and size
 
@@ -60,6 +63,11 @@ Supported Material baseline: AndroidX Material 3 branch revision
 - Disabled items dim to the universal `onSurface`-at-`0.38`-opacity
   treatment every other interactive component already uses — the
   source has no disabled color axis for navigation items at all.
+- Default item layout is vertical. The horizontal indicator encloses the icon
+  and label in a 40px pill with 16px inline padding and a 4px gap. The label
+  uses `onSecondaryContainer` against the active fill. Controls have a 48px
+  minimum target in horizontal mode. Adaptive items start vertical on the server
+  and switch at 600px via `matchMedia` without replacing the native controls.
 
 ## States and motion
 

@@ -1,2 +1,7 @@
 export { ButtonGroup } from './ButtonGroup'
-export type { ButtonGroupProps } from './ButtonGroup.types'
+export type {
+  ButtonGroupOverflowItem,
+  ButtonGroupProps,
+  ButtonGroupSize,
+  ButtonGroupVariant,
+} from './ButtonGroup.types'

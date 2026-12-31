@@ -15,21 +15,21 @@
     },
     "dist/index.d.ts": {
       "baselineBytes": 109667,
-      "maxBytes": 125400,
+      "maxBytes": 130000,
       "baselineGzipBytes": 25881,
-      "maxGzipBytes": 29200
+      "maxGzipBytes": 29800
     },
     "dist/styles.css": {
       "baselineBytes": 468190,
-      "maxBytes": 523900,
+      "maxBytes": 552400,
       "baselineGzipBytes": 51190,
-      "maxGzipBytes": 57400
+      "maxGzipBytes": 59800
     },
     "dist/tokens.css": {
       "baselineBytes": 140442,
-      "maxBytes": 146700,
+      "maxBytes": 153200,
       "baselineGzipBytes": 12582,
-      "maxGzipBytes": 13100
+      "maxGzipBytes": 13620
     }
   }
 }

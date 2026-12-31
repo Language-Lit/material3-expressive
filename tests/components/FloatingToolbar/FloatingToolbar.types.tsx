@@ -1,7 +1,16 @@
 import { createRef } from 'react'
-import { FloatingToolbar } from '../../../src/components/FloatingToolbar'
+import {
+  FloatingToolbar,
+  type FloatingToolbarLayout,
+  type FloatingToolbarScrollBehavior,
+} from '../../../src'
+import type { FloatingToolbarProps } from '../../../src/components'
 
 const ref = createRef<HTMLDivElement>()
+const layout: FloatingToolbarLayout = 'docked'
+const scrollBehavior: FloatingToolbarScrollBehavior = 'exitAlways'
+const dockedProps: FloatingToolbarProps = { layout, scrollBehavior, scrollContainer: ref, children: 'Actions' }
+;<FloatingToolbar {...dockedProps} />
 
 ;<FloatingToolbar ref={ref} aria-label="Actions">
   <button type="button">One</button>

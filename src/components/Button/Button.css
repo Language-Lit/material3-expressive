@@ -114,6 +114,14 @@
     border-radius: var(--m3e-button-container-shape-square);
   }
 
+  .m3e-button[data-m3e-selected="true"]:where([data-m3e-shape="round"]) .m3e-button__container {
+    border-radius: var(--m3e-button-selected-container-shape-round);
+  }
+
+  .m3e-button[data-m3e-selected="true"]:where([data-m3e-shape="square"]) .m3e-button__container {
+    border-radius: var(--m3e-button-selected-container-shape-square);
+  }
+
   .m3e-button:active:not(:disabled) .m3e-button__container {
     border-radius: var(--m3e-button-pressed-container-shape);
     box-shadow: var(--m3e-button-pressed-container-shadow);
@@ -234,6 +242,49 @@
     --m3e-button-disabled-content-opacity: var(--m3e-comp-button-text-disabled-content-opacity);
   }
 
+  .m3e-button[data-m3e-variant="filled"][data-m3e-selected="false"] {
+    --m3e-button-container-color: var(--m3e-comp-button-filled-unselected-container-color);
+    --m3e-button-content-color: var(--m3e-comp-button-filled-unselected-content-color);
+  }
+
+  .m3e-button[data-m3e-variant="filled"][data-m3e-selected="true"] {
+    --m3e-button-container-color: var(--m3e-comp-button-filled-selected-container-color);
+    --m3e-button-content-color: var(--m3e-comp-button-filled-selected-content-color);
+  }
+
+  .m3e-button[data-m3e-variant="tonal"][data-m3e-selected="false"] {
+    --m3e-button-container-color: var(--m3e-comp-button-tonal-unselected-container-color);
+    --m3e-button-content-color: var(--m3e-comp-button-tonal-unselected-content-color);
+  }
+
+  .m3e-button[data-m3e-variant="tonal"][data-m3e-selected="true"] {
+    --m3e-button-container-color: var(--m3e-comp-button-tonal-selected-container-color);
+    --m3e-button-content-color: var(--m3e-comp-button-tonal-selected-content-color);
+  }
+
+  .m3e-button[data-m3e-variant="elevated"][data-m3e-selected="false"] {
+    --m3e-button-container-color: var(--m3e-comp-button-elevated-unselected-container-color);
+    --m3e-button-content-color: var(--m3e-comp-button-elevated-unselected-content-color);
+  }
+
+  .m3e-button[data-m3e-variant="elevated"][data-m3e-selected="true"] {
+    --m3e-button-container-color: var(--m3e-comp-button-elevated-selected-container-color);
+    --m3e-button-content-color: var(--m3e-comp-button-elevated-selected-content-color);
+  }
+
+  .m3e-button[data-m3e-variant="outlined"][data-m3e-selected="false"] {
+    --m3e-button-container-color: var(--m3e-comp-button-outlined-unselected-container-color);
+    --m3e-button-content-color: var(--m3e-comp-button-outlined-unselected-content-color);
+    --m3e-button-outline-color: var(--m3e-comp-button-outlined-unselected-outline-color);
+  }
+
+  .m3e-button[data-m3e-variant="outlined"][data-m3e-selected="true"] {
+    --m3e-button-container-color: var(--m3e-comp-button-outlined-selected-container-color);
+    --m3e-button-content-color: var(--m3e-comp-button-outlined-selected-content-color);
+    --m3e-button-outline-color: var(--m3e-comp-button-outlined-selected-outline-color);
+    --m3e-button-outline-width: 0px;
+  }
+
   .m3e-button[data-m3e-size="extra-small"] {
     --m3e-button-container-height: var(--m3e-comp-button-extra-small-container-height);
     --m3e-button-padding-block: var(--m3e-comp-button-extra-small-padding-block);
@@ -243,6 +294,8 @@
     --m3e-button-container-shape: var(--m3e-comp-button-extra-small-container-shape-round);
     --m3e-button-container-shape-square: var(--m3e-comp-button-extra-small-container-shape-square);
     --m3e-button-pressed-container-shape: var(--m3e-comp-button-extra-small-pressed-container-shape);
+    --m3e-button-selected-container-shape-round: var(--m3e-comp-button-extra-small-selected-container-shape-round);
+    --m3e-button-selected-container-shape-square: var(--m3e-comp-button-extra-small-selected-container-shape-square);
     --m3e-button-size-outline-width: var(--m3e-comp-button-extra-small-outline-width);
   }
 
@@ -255,6 +308,8 @@
     --m3e-button-container-shape: var(--m3e-comp-button-small-container-shape-round);
     --m3e-button-container-shape-square: var(--m3e-comp-button-small-container-shape-square);
     --m3e-button-pressed-container-shape: var(--m3e-comp-button-small-pressed-container-shape);
+    --m3e-button-selected-container-shape-round: var(--m3e-comp-button-small-selected-container-shape-round);
+    --m3e-button-selected-container-shape-square: var(--m3e-comp-button-small-selected-container-shape-square);
     --m3e-button-size-outline-width: var(--m3e-comp-button-small-outline-width);
   }
 
@@ -267,6 +322,8 @@
     --m3e-button-container-shape: var(--m3e-comp-button-medium-container-shape-round);
     --m3e-button-container-shape-square: var(--m3e-comp-button-medium-container-shape-square);
     --m3e-button-pressed-container-shape: var(--m3e-comp-button-medium-pressed-container-shape);
+    --m3e-button-selected-container-shape-round: var(--m3e-comp-button-medium-selected-container-shape-round);
+    --m3e-button-selected-container-shape-square: var(--m3e-comp-button-medium-selected-container-shape-square);
     --m3e-button-size-outline-width: var(--m3e-comp-button-medium-outline-width);
   }
 
@@ -279,6 +336,8 @@
     --m3e-button-container-shape: var(--m3e-comp-button-large-container-shape-round);
     --m3e-button-container-shape-square: var(--m3e-comp-button-large-container-shape-square);
     --m3e-button-pressed-container-shape: var(--m3e-comp-button-large-pressed-container-shape);
+    --m3e-button-selected-container-shape-round: var(--m3e-comp-button-large-selected-container-shape-round);
+    --m3e-button-selected-container-shape-square: var(--m3e-comp-button-large-selected-container-shape-square);
     --m3e-button-size-outline-width: var(--m3e-comp-button-large-outline-width);
   }
 
@@ -291,6 +350,8 @@
     --m3e-button-container-shape: var(--m3e-comp-button-extra-large-container-shape-round);
     --m3e-button-container-shape-square: var(--m3e-comp-button-extra-large-container-shape-square);
     --m3e-button-pressed-container-shape: var(--m3e-comp-button-extra-large-pressed-container-shape);
+    --m3e-button-selected-container-shape-round: var(--m3e-comp-button-extra-large-selected-container-shape-round);
+    --m3e-button-selected-container-shape-square: var(--m3e-comp-button-extra-large-selected-container-shape-square);
     --m3e-button-size-outline-width: var(--m3e-comp-button-extra-large-outline-width);
   }
 
@@ -313,6 +374,13 @@
 
     .m3e-button__container::before {
       display: none;
+    }
+
+    .m3e-button[data-m3e-selected="true"]:not(:disabled) .m3e-button__container {
+      background: Highlight;
+      border-color: Highlight;
+      color: HighlightText;
+      forced-color-adjust: none;
     }
 
     .m3e-button:focus-visible .m3e-button__container {

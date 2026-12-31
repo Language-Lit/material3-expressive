@@ -33,6 +33,8 @@ export const defaultDatePickerTokens = {
     'calendar-horizontal-padding': { kind: 'dimension', value: '12px' },
     'calendar-compact-horizontal-padding': { kind: 'dimension', value: '12px' },
     'navigation-height': { kind: 'dimension', value: '56px' },
+    // DatePickerDefaults.colors supplies this role directly.
+    'navigation-content-color': { kind: 'color', value: { $ref: 'sys.color.onSurfaceVariant' } },
     'minimum-interactive-target': { kind: 'dimension', value: { $ref: 'sys.density.minimumInteractiveTarget' } },
     'compact-interactive-target': { kind: 'dimension', value: '40px' },
     'date-container-height': { kind: 'dimension', value: '40px' },

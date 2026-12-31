@@ -29,7 +29,7 @@ import '@language-lit/material3-expressive/styles.css'
 - `leadingIcon`と`trailingIcon`は、読み上げ順に並ぶ装飾用の表示スロットです。`Icon`、SVG、または同程度のサイズの非インタラクティブな図を渡してください。ラベルが重複して読み上げられないよう、これらのスロットは支援技術から隠されます。
 - `Button`はネイティブのフォーム属性、ID、ARIAの説明、data属性、クラス、スタイル、イベントハンドラーを保持します。アクティベートの処理はReactで再実装せず、ブラウザーに任せます。
 
-`Button`はリンクを描画しません。ナビゲーションにはネイティブリンクまたはルーターのリンクAPIを使ってください。リンクをボタンの中に入れず、リンクという意味を保ったままスタイルを適用する専用アダプターを設計できます。アイコンのみの操作やトグル操作には`IconButton`を使います。
+`Button`はリンクを描画しません。ナビゲーションにはネイティブリンクまたはルーターのリンクAPIを使ってください。リンクをボタンの中に入れず、リンクという意味を保ったままスタイルを適用する専用アダプターを設計できます。アイコンのみの操作には`IconButton`を使います。
 
 ## バリアント {#variants}
 
@@ -39,9 +39,17 @@ import '@language-lit/material3-expressive/styles.css'
 | `tonal` | secondary-container | on-secondary-container | level 0、hover時はlevel 1 |
 | `elevated` | surface-container-low | primary | level 1、hover時はlevel 2 |
 | `outlined` | 透明、outline-variantの境界線 | on-surface-variant | level 0 |
-| `text` | 透明 | on-surface-variant | level 0 |
+| `text` | 透明 | primary | level 0 |
 
 各ロールは、現在のAndroidX生成Buttonトークンに従います。hover、フォーカス、押下時のステートレイヤーにはテーマの不透明度を使います。ネイティブの`disabled`はアクティベートを防ぎ、各バリアントの仕様に沿ったロールと不透明度を適用します。
+
+## トグルボタン {#toggle-buttons}
+
+`toggle`を指定すると選択状態を持つボタンになります。制御された状態には`selected`と`onSelectedChange`を使い、初期状態だけを指定する場合は`defaultSelected`を使います。`onClick`で`event.preventDefault()`を呼ぶと選択の切り替えを取り消せます。
+
+`selectedLeadingIcon`と`selectedTrailingIcon`で選択時の装飾アイコンを差し替えられます。ラベルを一定に保つと、支援技術には名前と選択状態が個別に伝わります。選択すると丸いボタンは角のある形に、角のあるボタンはカプセル形に変化します。押下中は押下時の角丸が優先されます。
+
+トグルの配色に対応するバリアントは`filled`、`tonal`、`elevated`、`outlined`です。`text`を指定すると通常のテキストボタンの配色で描画され、開発時に警告が表示されます。
 
 ## Expressiveのサイズ {#expressive-sizes}
 
@@ -61,9 +69,9 @@ import '@language-lit/material3-expressive/styles.css'
 
 簡潔で利用者の言語に合ったラベルを指定します。通常はネイティブのテキストがアクセシブルな名前になります。ラベルがテキストでない場合は`aria-label`または`aria-labelledby`を使えます。開発ビルドでは、3つの名前付け方法がすべて空の場合に警告します。
 
-Enter、Space、フォーカス、無効状態、フォーム送信とリセット、name/value、フォームの所有関係はネイティブHTMLの動作です。`Button`はキーイベントを合成せず、`role="button"`、`tabIndex`、`aria-pressed`、`aria-busy`も追加しません。無効なボタンはブラウザーによってTab順から除外されます。利用側の`onClick`やフォームハンドラーは、通常のReactおよびネイティブのイベント処理を通じて1回実行されます。
+Enter、Space、フォーカス、無効状態、フォーム送信とリセット、name/value、フォームの所有関係はネイティブHTMLの動作です。`Button`はキーイベントを合成せず、`role="button"`、`tabIndex`、`aria-busy`も追加しません。トグルモードでは`aria-pressed`で選択状態を伝えます。無効なボタンはブラウザーによってTab順から除外されます。利用側の`onClick`やフォームハンドラーは、通常のReactおよびネイティブのイベント処理を通じて1回実行されます。
 
-キーボードフォーカスにはトークンに基づく`:focus-visible`リングを使います。強制カラー表示ではシステムのButtonFace、ButtonText、GrayText、Highlight色を使い、半透明のステートレイヤーを表示しません。作者指定の色を強制することもありません。
+キーボードフォーカスにはトークンに基づく`:focus-visible`リングを使います。強制カラー表示ではシステムのButtonFace、ButtonText、GrayText、Highlight、HighlightText色を使い、半透明のステートレイヤーを表示しません。作者指定の色を強制することもありません。
 
 ## シェイプとモーション {#shape-and-motion}
 

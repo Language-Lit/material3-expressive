@@ -33,23 +33,27 @@ describe('LoadingIndicator theme integration', () => {
     expect(tokens?.['active-indicator-color'].value).toEqual({ $ref: 'sys.color.primary' })
     expect(tokens?.['container-width'].value).toBe('48px')
     expect(tokens?.['container-height'].value).toBe('48px')
+    expect(tokens?.['active-size'].value).toBe('38px')
+    expect(tokens?.['container-shape'].value).toEqual({ $ref: 'sys.shape.corners.cornerFull' })
+    expect(tokens?.['contained-container-color'].value).toEqual({ $ref: 'sys.color.primaryContainer' })
+    expect(tokens?.['contained-active-indicator-color'].value).toEqual({ $ref: 'sys.color.onPrimaryContainer' })
     expect(tokens?.['indeterminate-cycle-duration'].value).toBe('4550ms')
     expect(tokens?.['global-rotation-duration'].value).toBe('4666ms')
   })
 
   it('supports scoped LoadingIndicator token overrides without runtime style injection', () => {
     const theme = createTheme({
-      componentTokens: withLoadingIndicatorToken('container-width', '64px'),
+      componentTokens: withLoadingIndicatorToken('active-size', '32px'),
     })
     render(
       <Material3Provider data-testid="provider" theme={theme} colorMode="dark">
-        <LoadingIndicator aria-label="Loading" value={0.5} />
+        <LoadingIndicator variant="contained" aria-label="Loading" value={0.5} />
       </Material3Provider>,
     )
 
     expect(
-      screen.getByTestId('provider').style.getPropertyValue('--m3e-comp-loading-indicator-container-width'),
-    ).toBe('64px')
+      screen.getByTestId('provider').style.getPropertyValue('--m3e-comp-loading-indicator-active-size'),
+    ).toBe('32px')
     expect(document.querySelector('style')).toBeNull()
   })
 

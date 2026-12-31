@@ -1,5 +1,7 @@
 # TimePicker
 
+Status: experimental
+
 `TimePicker` selects a local civil time. Its public value is always an ASCII
 `HH:mm` string such as `09:05` or `23:40`; it has no date, offset, or time
 zone.
@@ -11,6 +13,7 @@ import '@language-lit/material3-expressive/styles.css'
 <TimePicker
   label="Appointment time"
   defaultValue="14:30"
+  defaultMode="scroll"
   min="08:00"
   max="17:45"
   name="appointmentTime"
@@ -39,9 +42,11 @@ prop changes the stored value: a localized 2:32 PM selection remains `14:32`.
 ## Modes and presentation
 
 `mode="dial"` provides a clock face. `mode="input"` provides separate Hour and
-Minute fields with a vertical period selector beside them in 12-hour mode. Use
+Minute fields. `mode="scroll"` shows scroll-snapping hour and minute columns.
+Both input and scroll mode provide AM/PM controls in 12-hour mode. Use
 `defaultMode` for uncontrolled mode or pair `mode` with `onModeChange` for
-controlled mode.
+controlled mode. The mode button switches between keyboard input and the most
+recent picker surface, using the dial when the picker starts in input mode.
 
 The default `presentation="docked"` keeps the panel inline. The `modal`
 presentation renders the visible form field and an open button, then composes
@@ -75,19 +80,29 @@ mutation. Navigation, selection, and modifier shortcuts such as Copy continue
 to work. An uncancelled form reset restores `defaultValue`; a cancelled reset
 does not change state.
 
-The clock exposes one radio group at a time. Arrow keys move among enabled
+The clock's hour and minute selectors form a named radio group. Use the
+arrow keys to switch between them and Tab to reach the clock face. The
+clock face is a second radio group. Arrow keys move among enabled
 hours or all 60 exact minute values; Home and End move to the first or last
 enabled choice. Activating an hour advances to minutes and moves focus there.
 In right-to-left text, horizontal arrows follow the control's computed
 direction. Pointer selection uses the rendered dial geometry and the resolved
 inner-ring threshold token.
 
+In scroll mode, each column exposes one radio group and one tab stop. Scroll
+to center a value, click it, or use Up, Down, Home, and End to choose an
+enabled option. The hour column shows 1–12 with AM/PM controls or 00–23 in
+24-hour mode. Both columns show the locale's digits. The columns snap to the
+nearest enabled option and selecting an hour clamps the minute to the allowed
+range for that hour.
+
 ## Source and tokens
 
-The implementation is pinned to AndroidX Material 3 revision
-`8a0ee86845b2fb7c56fc5786971ecb687ad85527`, accessed 2026-09-12. It covers
-`TimePicker.kt`, generated `TimePickerTokens.kt` and `TimeInputTokens.kt`, and
-their behavior and screenshot suites. The component registration is
+The refresh uses AndroidX Material 3 revision
+`35c039a510f61d107b3d6d3abc110e730960613d`, accessed 2026-12-31. The 120px
+scroll columns use 40px visual items with a 16px visual gap and a 48px hit
+area. Selected items use `primaryContainer` and `onPrimaryContainer`.
+The component registration is
 `time-picker`; all picker geometry, color, shape, typography, state, motion,
 and focus styling resolve through its registered tokens.
 

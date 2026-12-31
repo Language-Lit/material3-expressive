@@ -19,6 +19,28 @@ const items: NavigationItem[] = [
 ]
 
 describe('NavigationSuite', () => {
+  it('passes the compact bar layout through and expands the same rail at 840px', async () => {
+    const viewport = installWidthMatchMedia(599)
+    const user = userEvent.setup()
+    render(<NavigationSuite items={items} aria-label="Sections" header={<span>Header</span>} barItemLayout="horizontal"
+      expandedNavigation="rail" />)
+    expect(screen.getByRole('navigation', { name: 'Sections' }).dataset.m3eItemLayout).toBe('horizontal')
+    await user.click(screen.getByRole('button', { name: 'Search' }))
+    act(() => viewport.setWidth(839))
+    const rail = screen.getByRole('navigation', { name: 'Sections' })
+    const selection = screen.getByRole('button', { name: 'Search' })
+    selection.focus()
+    expect(rail.dataset.m3eExpanded).toBe('false')
+    act(() => viewport.setWidth(840))
+    expect(screen.getByRole('navigation')).toBe(rail)
+    expect(rail.dataset.m3eExpanded).toBe('true')
+    expect(screen.getByText('Header')).not.toBeNull()
+    expect(selection.getAttribute('aria-current')).toBe('page')
+    expect(document.activeElement).toBe(selection)
+    act(() => viewport.setWidth(600))
+    expect(rail.dataset.m3eExpanded).toBe('false')
+  })
+
   it('renders NavigationBar below the medium breakpoint (compact)', () => {
     installWidthMatchMedia(320)
     render(<NavigationSuite items={items} />)

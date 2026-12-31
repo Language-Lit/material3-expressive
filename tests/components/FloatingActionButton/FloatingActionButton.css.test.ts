@@ -12,6 +12,34 @@ const css = readFileSync(
 )
 
 describe('FloatingActionButton stylesheet contract', () => {
+  it.each([
+    ['secondaryContainer', 'secondary-container'],
+    ['tertiaryContainer', 'tertiary-container'],
+    ['primary', 'primary'],
+    ['secondary', 'secondary'],
+    ['tertiary', 'tertiary'],
+  ])('maps %s to its container and content tokens', (style, tokenPrefix) => {
+    const declarations = css.split(`.m3e-fab[data-m3e-color-style="${style}"] {`)[1]?.split('}')[0]
+    for (const property of ['container-color', 'content-color']) {
+      expect(declarations).toContain(`--m3e-fab-${property}: var(--m3e-comp-floating-action-button-${tokenPrefix}-${property})`)
+    }
+  })
+
+  it('pairs selected toggles with the matching vibrant family', () => {
+    for (const property of ['container-color', 'content-color']) {
+      expect(css).toContain(`--m3e-fab-${property}: var(--m3e-comp-floating-action-button-${property})`)
+      expect(css).toContain(`--m3e-fab-${property}: var(--m3e-comp-floating-action-button-toggle-selected-${property})`)
+    }
+    for (const family of ['secondary', 'tertiary']) {
+      const selector = `.m3e-fab[data-m3e-selected="true"]:is([data-m3e-color-style="${family}Container"], [data-m3e-color-style="${family}"])`
+      const declarations = css.split(`${selector} {`)[1]?.split('}')[0]
+      expect(declarations).toContain(`var(--m3e-comp-floating-action-button-toggle-${family}-selected-container-color)`)
+      expect(declarations).toContain(`var(--m3e-comp-floating-action-button-toggle-${family}-selected-content-color)`)
+    }
+    expect(css).toContain('background-color: var(--m3e-fab-container-color)')
+    expect(css).toContain('color: var(--m3e-fab-content-color)')
+  })
+
   it('maps all current sizes and their container, icon, shape, and extended tokens', () => {
     for (const size of ['standard', 'medium', 'large']) {
       expect(css).toContain(`[data-m3e-size="${size}"]`)

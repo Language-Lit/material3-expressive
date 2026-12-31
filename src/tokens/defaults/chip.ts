@@ -10,9 +10,9 @@ export const defaultChipTokens = {
   task: 'T38',
   source: {
     id: 'androidx-material3-chip',
-    url: 'https://android.googlesource.com/platform/frameworks/support/+/a90df2fc27e026b9ad2ed569f203a260c1041fab/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/Chip.kt',
-    revision: 'a90df2fc27e026b9ad2ed569f203a260c1041fab',
-    accessed: '2026-07-24',
+    url: 'https://android.googlesource.com/platform/frameworks/support/+/35c039a510f61d107b3d6d3abc110e730960613d/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/Chip.kt',
+    revision: '35c039a510f61d107b3d6d3abc110e730960613d',
+    accessed: '2026-12-31',
   },
   tokens: {
     'minimum-interactive-target': {
@@ -29,6 +29,10 @@ export const defaultChipTokens = {
       kind: 'shape',
       value: { $ref: 'sys.shape.corners.cornerMedium' },
     },
+    'expressive-avatar-unselected-shape': {
+      kind: 'shape',
+      value: { $ref: 'sys.shape.corners.cornerFull' },
+    },
     'expressive-selected-shape': {
       kind: 'shape',
       value: { $ref: 'sys.shape.corners.cornerFull' },
@@ -37,6 +41,9 @@ export const defaultChipTokens = {
       kind: 'shape',
       value: { $ref: 'sys.shape.corners.cornerSmall' },
     },
+    'expressive-disabled-unselected-outline-opacity': { kind: 'opacity', value: 0.1 },
+    'expressive-disabled-selected-container-opacity': { kind: 'opacity', value: 0.1 },
+    'expressive-focus-ring-width': { kind: 'dimension', value: '3px' },
     'icon-size': { kind: 'dimension', value: '18px' },
     'avatar-size': { kind: 'dimension', value: '24px' },
     'avatar-shape': {
@@ -283,6 +290,10 @@ export const defaultChipTokens = {
     'input-selected-leading-icon-color': {
       kind: 'color',
       value: { $ref: 'sys.color.primary' },
+    },
+    'input-expressive-selected-leading-icon-color': {
+      kind: 'color',
+      value: { $ref: 'sys.color.onSecondaryContainer' },
     },
     'input-selected-trailing-icon-color': {
       kind: 'color',

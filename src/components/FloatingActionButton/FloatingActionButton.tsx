@@ -11,6 +11,7 @@ import { composeEventHandlers } from '../../internal/composeEventHandlers'
 import { useControllableState } from '../../internal/useControllableState'
 import { Text } from '../Text'
 import type {
+  FloatingActionButtonColorStyle,
   FloatingActionButtonElevation,
   FloatingActionButtonProps,
   FloatingActionButtonSize,
@@ -23,6 +24,7 @@ interface FloatingActionButtonImplementationProps
   readonly expanded?: boolean
   readonly size?: FloatingActionButtonSize
   readonly elevation?: FloatingActionButtonElevation
+  readonly colorStyle?: FloatingActionButtonColorStyle
   readonly toggle?: boolean
   readonly selected?: boolean
   readonly defaultSelected?: boolean
@@ -113,6 +115,7 @@ function FloatingActionButtonRender(
     expanded,
     size = 'standard',
     elevation,
+    colorStyle = 'primaryContainer',
     toggle = false,
     selected,
     defaultSelected,
@@ -169,6 +172,7 @@ function FloatingActionButtonRender(
       onClick={handleClick}
       data-m3e-size={size}
       data-m3e-elevation={resolvedElevation}
+      data-m3e-color-style={colorStyle}
       data-m3e-extended={extended}
       data-m3e-expanded={extended ? resolvedExpanded : undefined}
       data-m3e-toggle={toggle}

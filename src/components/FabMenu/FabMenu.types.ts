@@ -1,5 +1,8 @@
 import type { ComponentPropsWithRef, MouseEventHandler, ReactNode } from 'react'
 
+export type FabMenuSize = 'standard' | 'medium' | 'large'
+export type FabMenuColorStyle = 'primary' | 'secondary' | 'tertiary'
+
 interface FabMenuOwnProps {
   /** The menu's items — `FabMenuItem` elements. */
   readonly children: ReactNode
@@ -9,6 +12,10 @@ interface FabMenuOwnProps {
   readonly icon: ReactNode
   /** The trigger FAB's icon while expanded (conventionally a close glyph). */
   readonly closeIcon: ReactNode
+  /** Collapsed trigger size. The expanded close button is always 56px. */
+  readonly size?: FabMenuSize
+  /** Color roles for the trigger, close button, and items. */
+  readonly colorStyle?: FabMenuColorStyle
   /** Controlled expanded state. */
   readonly expanded?: boolean
   /** Initial expanded state when uncontrolled. */

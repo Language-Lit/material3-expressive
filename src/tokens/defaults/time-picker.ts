@@ -1,7 +1,7 @@
 import type { ComponentTokenRegistration } from '../schema'
 
 /**
- * AndroidX Material 3 time-picker values at the pinned T66 revision. The
+ * AndroidX Material 3 time-picker values at the pinned v41.1.19 snapshot. The
  * generated `TimePickerTokens` and `TimeInputTokens` files both contribute to
  * this one web family. Geometry that `TimePicker.kt` names directly is kept in
  * the same registration so the CSS has no unsourced literals.
@@ -15,9 +15,9 @@ export const defaultTimePickerTokens = {
   task: 'T66',
   source: {
     id: 'androidx-material3-time-picker',
-    url: 'https://android.googlesource.com/platform/frameworks/support/+/8a0ee86845b2fb7c56fc5786971ecb687ad85527/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/TimePicker.kt',
-    revision: '8a0ee86845b2fb7c56fc5786971ecb687ad85527',
-    accessed: '2026-09-12',
+    url: 'https://android.googlesource.com/platform/frameworks/support/+/35c039a510f61d107b3d6d3abc110e730960613d/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/TimePicker.kt',
+    revision: '35c039a510f61d107b3d6d3abc110e730960613d',
+    accessed: '2026-12-31',
   },
   tokens: {
     'minimum-interactive-target': {
@@ -131,6 +131,18 @@ export const defaultTimePickerTokens = {
     'dialog-viewport-margin': { kind: 'dimension', value: '8px' },
     'panel-gap': { kind: 'dimension', value: '16px' },
     'error-color': { kind: 'color', value: { $ref: 'sys.color.error' } },
+    'scroll-container-height': { kind: 'dimension', value: '120px' },
+    'scroll-item-height': { kind: 'dimension', value: '40px' },
+    'scroll-item-gap': { kind: 'dimension', value: '16px' },
+    'scroll-selected-container-color': {
+      kind: 'color', value: { $ref: 'sys.color.primaryContainer' },
+    },
+    'scroll-selected-label-color': {
+      kind: 'color', value: { $ref: 'sys.color.onPrimaryContainer' },
+    },
+    'scroll-container-shape': {
+      kind: 'shape', value: { $ref: 'sys.shape.corners.cornerMedium' },
+    },
     'disabled-opacity': { kind: 'opacity', value: 0.38 },
   },
 } as const satisfies ComponentTokenRegistration

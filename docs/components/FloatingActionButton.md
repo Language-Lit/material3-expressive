@@ -24,6 +24,8 @@ import '@language-lit/material3-expressive/styles.css'
   defaults to `type="button"`; submit/reset, form owner, name, value, disabled,
   and native handlers continue to work.
 - `size` is `standard` (default), `medium`, or `large`.
+- `colorStyle` applies to ordinary, extended, and toggle FABs. Its type is
+  `FloatingActionButtonColorStyle`, and it defaults to `primaryContainer`.
 - `elevation` is `default`, `lowered`, or `none` for ordinary and extended FABs.
 - `icon` is required decorative artwork, normally `Icon` or an SVG.
 - Adding `label` creates the matching size-aware extended FAB. `expanded`
@@ -36,6 +38,17 @@ Use a FAB for the most important action on a screen. Placement, safe areas,
 scroll visibility, tooltips, and future `FabMenu` composition remain owned by
 the consumer or their dedicated components.
 
+## Color styles
+
+| `colorStyle` | Container and content roles |
+| --- | --- |
+| `primaryContainer` | `primaryContainer` and `onPrimaryContainer` |
+| `secondaryContainer` | `secondaryContainer` and `onSecondaryContainer` |
+| `tertiaryContainer` | `tertiaryContainer` and `onTertiaryContainer` |
+| `primary` | `primary` and `onPrimary` |
+| `secondary` | `secondary` and `onSecondary` |
+| `tertiary` | `tertiary` and `onTertiary` |
+
 ## Extended FABs
 
 ```tsx
@@ -43,6 +56,7 @@ the consumer or their dedicated components.
   icon={<Icon source="edit" />}
   label="Compose"
   size="medium"
+  colorStyle="tertiaryContainer"
   expanded={isExpanded}
   elevation="lowered"
 />
@@ -63,8 +77,7 @@ corrections while its generated token files still carry pending values.
 
 ## Toggle FABs
 
-Toggle mode implements the current Expressive close-button transition used by
-FAB menus, while remaining independently useful before `FabMenu` ships:
+Toggle mode supports the Expressive transition to a close button.
 
 ```tsx
 const [open, setOpen] = useState(false)
@@ -74,6 +87,7 @@ const [open, setOpen] = useState(false)
   icon={<Icon source="add" />}
   selectedIcon={<Icon source="close" />}
   size="large"
+  colorStyle="secondaryContainer"
   toggle
   selected={open}
   onSelectedChange={setOpen}
@@ -85,9 +99,10 @@ Use `selected` plus `onSelectedChange` for controlled state or
 toggle FABs expose a boolean value. Consumer `onClick` runs first and
 `preventDefault()` cancels internal state change.
 
-Selection transitions primary-container/on-primary-container to
-primary/on-primary and moves every size to a 56px fully round container with a
-20px icon. Medium and large keep their original 80px or 96px footprint while
+Selection uses the vibrant pair in the same color family in every style.
+For example, `secondaryContainer` and `secondary` both select
+`secondary` and `onSecondary`. Every size moves to a 56px fully round
+container with a 20px icon. Medium and large keep their original 80px or 96px footprint while
 the selected visual aligns to logical top-end. This preserves layout and flips
 the horizontal edge automatically in RTL.
 

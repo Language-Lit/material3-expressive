@@ -52,8 +52,8 @@ rule `Dialog` documents, because a `<dialog>`'s open state has no React-owned
 reconciliation.
 
 `partiallyExpanded` rests at a different height per variant, exactly as the
-Material source anchors it. A modal sheet reveals the lesser of half its
-container and its own content height. A standard sheet reveals `peekHeight`,
+Material source anchors it. A modal sheet reveals the lesser of half the
+viewport height and half its natural height. A standard sheet reveals `peekHeight`,
 which defaults to 56px and is rejected on a modal sheet, because the source has
 no peek anchor there.
 

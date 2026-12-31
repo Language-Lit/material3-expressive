@@ -1,6 +1,6 @@
 # NavigationRail
 
-`NavigationRail`は`NavigationBar`の縦型の兄弟コンポーネントです。固定サイズのアイコン、幅が広がるピル形のインジケーター、ラベルという同じ項目構成を、固定幅のサイドカラムに並べます。項目の上には任意の`header`領域を置けます。
+`NavigationRail`はサイドナビゲーションを表示します。折りたたみ時の幅は96pxで、ラベルはアイコンの下に並びます。項目の上には任意の`header`を置けます。
 
 ```tsx
 import { FloatingActionButton, Icon, NavigationRail } from '@language-lit/material3-expressive'
@@ -8,6 +8,7 @@ import '@language-lit/material3-expressive/styles.css'
 
 <NavigationRail
   aria-label="Primary sections"
+  defaultExpanded
   header={<FloatingActionButton aria-label="Compose" icon={<Icon source="add" />} size="medium" />}
   items={[
     { value: 'home', label: 'Home', icon: <Icon source="home" /> },
@@ -20,8 +21,11 @@ import '@language-lit/material3-expressive/styles.css'
 
 - `items`と`value`／`defaultValue`／`onValueChange`の仕様は`NavigationBar`と同じです。`NavigationItem`の全形式とリンク対応の`href`動作はそちらの説明を参照してください。
 - `header`は利用側が用意する領域で、通常は`FloatingActionButton`やメニューボタンを置きます。固定されたソースの`header`スロットに対応し、項目の上に表示されます。
-- 選択状態でもアイコンを`24×24px`の枠内に保ちます。`NavigationBar`と同様、中央のインジケーター背景だけが幅0から`56×32px`に広がります。
+- `expanded`で展開状態を制御します。非制御の場合、`defaultExpanded`で初期状態を指定できます。既定値は`false`です。ナビゲーション要素には`data-m3e-expanded`と`data-m3e-variant`が付きます。
+- 展開時の幅は内容に応じて220〜360pxです。高さ56pxのピル内にアイコンと`labelLarge`のラベルを並べます。左右の余白は16px、アイコンとラベルの間隔は8pxです。ヘッダーは論理方向の先頭にそろい、バッジはアイコンに付きます。
+- `variant="standard"`（既定値）の展開レールはページのレイアウト内に表示されます。利用側のボタンで`expanded`を切り替えられます。
+- `variant="modal"`では展開時に論理方向の先頭からネイティブの`<dialog>`が開きます。Escapeキーまたはスクリーンのクリックで`onExpandedChange(false)`が呼ばれます。`dismissOnEscape={false}`または`dismissOnScrimClick={false}`でそれぞれの操作を無効化できます。`aria-label`または`aria-labelledby`でアクセシブルネームを指定してください。表示中はダイアログ内にフォーカスが保たれ、背後のページは操作できません。
 
 ## トークンと境界 {#tokens-and-boundaries}
 
-色、形状、モーションの値は`--m3e-comp-navigation-rail-*`の1つの登録にまとめられています。テーマの上書きは`Material3Provider`のスコープ内で適用されます。`NavigationRail`は実行時スタイルを注入せず、Next.js、Vite、ルーター、アニメーションライブラリ、非公開のアプリケーションコードをインポートしません。
+両方の幅で`--m3e-comp-navigation-rail-*`のトークンを使います。展開したレールの選択ラベルは`onSecondaryContainer`です。モーダル面には`surfaceContainer`、レベル2の影、論理方向の末尾に大きな角丸、不透明度32%のスクリーンを使います。テーマの上書きは`Material3Provider`のスコープ内で適用されます。

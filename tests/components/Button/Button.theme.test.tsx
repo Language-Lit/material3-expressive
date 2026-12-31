@@ -42,6 +42,10 @@ describe('Button theme integration', () => {
     expect(tokens?.['large-icon-size'].value).toBe('32px')
     expect(tokens?.['extra-large-outline-width'].value).toBe('3px')
     expect(tokens?.['filled-container-color'].value).toEqual({ $ref: 'sys.color.primary' })
+    expect(tokens?.['text-content-color'].value).toEqual({ $ref: 'sys.color.primary' })
+    for (const variant of ['filled', 'elevated', 'outlined', 'text']) {
+      expect(tokens?.[`${variant}-disabled-content-color`].value).toEqual({ $ref: 'sys.color.onSurface' })
+    }
     expect(tokens?.['tonal-container-color'].value).toEqual({
       $ref: 'sys.color.secondaryContainer',
     })
@@ -87,6 +91,20 @@ describe('Button theme integration', () => {
     expect(
       screen.getByTestId('inner').style.getPropertyValue('--m3e-comp-button-focus-ring-width'),
     ).toBe('4px')
+  })
+
+  it('allows a theme to override the selected corner independently of the resting corner', () => {
+    const theme = createTheme({
+      componentTokens: withButtonToken('small-selected-container-shape-round', '10px'),
+    })
+    render(
+      <Material3Provider data-testid="provider" theme={theme}>
+        <Button toggle defaultSelected>Pin</Button>
+      </Material3Provider>,
+    )
+    const style = screen.getByTestId('provider').style
+    expect(style.getPropertyValue('--m3e-comp-button-small-selected-container-shape-round')).toBe('10px')
+    expect(style.getPropertyValue('--m3e-comp-button-small-container-shape-round')).toBe('')
   })
 
   it('recomputes scoped CSS motion when a theme overrides the source spring', () => {

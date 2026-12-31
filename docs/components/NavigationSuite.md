@@ -1,9 +1,10 @@
 # NavigationSuite
 
 `NavigationSuite` picks the right navigation layout for the current
-viewport width automatically: `NavigationBar` below 600px,
-`NavigationRail` from 600–839px, and a permanent `NavigationDrawer` at
-840px and up — the pinned Material breakpoint tiers.
+viewport width automatically. It uses `NavigationBar` below 600px and a
+collapsed `NavigationRail` from 600px up to 840px. At 840px and above it uses
+a permanent `NavigationDrawer` by default, with an expanded `NavigationRail`
+available through `expandedNavigation="rail"`.
 
 ```tsx
 import { Icon, NavigationSuite } from '@language-lit/material3-expressive'
@@ -11,6 +12,8 @@ import '@language-lit/material3-expressive/styles.css'
 
 <NavigationSuite
   aria-label="Primary sections"
+  expandedNavigation="rail"
+  barItemLayout="horizontal"
   items={[
     { value: 'home', label: 'Home', icon: <Icon source="home" /> },
     { value: 'favorites', label: 'Favorites', icon: <Icon source="favorite" /> },
@@ -21,8 +24,10 @@ import '@language-lit/material3-expressive/styles.css'
 ## Contract
 
 - `items`, `value`/`defaultValue`/`onValueChange` reuse `NavigationBar`'s
-  own `NavigationItem` shape. `header` passes through to `NavigationRail`
-  only (ignored at the other two tiers).
+  own `NavigationItem` shape. Selection carries across viewport changes.
+  `header` passes through whenever a rail is active.
+- `barItemLayout` is passed to the compact bar. It accepts the same layouts
+  as `NavigationBar` and defaults to vertical.
 - Registers no component tokens of its own — whichever of `NavigationBar`/
   `NavigationRail`/`NavigationDrawer` is currently rendered supplies every
   color, geometry, and motion value.
@@ -34,8 +39,8 @@ import '@language-lit/material3-expressive/styles.css'
 ## Anatomy, variants, states, and accessibility
 
 Exactly one public navigation component is rendered at a time: a bar in the
-compact tier, a rail in the medium tier, or a permanent drawer in the expanded
-tier. Selection, disabled items, optional links, icon geometry, and controlled/
+compact tier, a collapsed rail in the medium tier, or a permanent drawer or
+expanded rail in the expanded tier. Selection, disabled items, optional links, icon geometry, and controlled/
 uncontrolled value state are delegated to that component's public contract.
 
 Pass an accessible name such as `aria-label` to identify the navigation region.

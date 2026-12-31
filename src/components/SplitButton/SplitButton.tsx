@@ -57,14 +57,16 @@ function SplitButtonRender(
         onClick={onClick}
         disabled={disabled}
       >
-        {leadingIcon !== undefined && leadingIcon !== null ? (
-          <span className="m3e-split-button__icon" aria-hidden="true">
-            {leadingIcon}
-          </span>
-        ) : null}
-        <Text as="span" variant={textVariantBySize[size]} className="m3e-split-button__label">
-          {children}
-        </Text>
+        <span className="m3e-split-button__leading-container">
+          {leadingIcon != null && (
+            <span className="m3e-split-button__icon" aria-hidden="true">
+              {leadingIcon}
+            </span>
+          )}
+          <Text as="span" variant={textVariantBySize[size]} className="m3e-split-button__label">
+            {children}
+          </Text>
+        </span>
       </button>
       <button
         type="button"
@@ -75,8 +77,10 @@ function SplitButtonRender(
         disabled={disabled}
         data-m3e-selected={resolvedSelected}
       >
-        <span className="m3e-split-button__icon" aria-hidden="true">
-          {trailingIcon}
+        <span className="m3e-split-button__trailing-container" aria-hidden="true">
+          <span className="m3e-split-button__icon" aria-hidden="true">
+            {trailingIcon}
+          </span>
         </span>
       </button>
     </div>

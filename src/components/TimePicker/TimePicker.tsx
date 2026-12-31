@@ -27,6 +27,7 @@ import type {
   TimePickerPresentation,
   TimePickerProps,
 } from './TimePicker.types'
+import { TimeScroll } from './TimeScroll'
 import {
   formatDialNumber,
   hasValidBounds,
@@ -175,13 +176,27 @@ function ClockDisplay({
 }) {
   const displayHour = hour12 ? value.hour % 12 || 12 : value.hour
   return (
-    <div className="m3e-time-picker__clock-display" role="group" aria-label="Time field">
+    <div
+      className="m3e-time-picker__clock-display"
+      role="radiogroup"
+      aria-label="Time selection"
+      onKeyDown={(event) => {
+        if (disabled || !['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) return
+        event.preventDefault()
+        const next = selection === 'hour' ? 'minute' : 'hour'
+        onSelectionChange(next)
+        event.currentTarget.querySelectorAll<HTMLButtonElement>('button')[next === 'hour' ? 0 : 1]?.focus()
+      }}
+    >
       <Button
         variant="tonal"
         size="small"
         shape="square"
         className="m3e-time-picker__time-selector"
-        aria-pressed={selection === 'hour'}
+        role="radio"
+        aria-checked={selection === 'hour'}
+        aria-label={`Hour: ${formatDialNumber(displayHour, locale, 2)}`}
+        tabIndex={selection === 'hour' ? 0 : -1}
         disabled={disabled}
         onClick={() => onSelectionChange('hour')}
       >
@@ -195,7 +210,10 @@ function ClockDisplay({
         size="small"
         shape="square"
         className="m3e-time-picker__time-selector"
-        aria-pressed={selection === 'minute'}
+        role="radio"
+        aria-checked={selection === 'minute'}
+        aria-label={`Minute: ${formatDialNumber(value.minute, locale, 2)}`}
+        tabIndex={selection === 'minute' ? 0 : -1}
         disabled={disabled}
         onClick={() => onSelectionChange('minute')}
       >
@@ -285,16 +303,21 @@ function Dial({
   const pointerStartedOnButtonRef = useRef(false)
   const pointerMappedRef = useRef(false)
   const suppressClickRef = useRef(false)
-  const previousSelectionRef = useRef(selection)
+  const focusMinuteRef = useRef(false)
   const values = selection === 'minute' ? MINUTES : hour12 ? TWELVE_HOURS : [...OUTER_HOURS, ...INNER_HOURS]
   const selectedValue = selection === 'minute' ? value.minute : hour12 ? value.hour % 12 || 12 : value.hour
 
   useEffect(() => {
-    if (previousSelectionRef.current === 'hour' && selection === 'minute') {
+    if (focusMinuteRef.current && selection === 'minute') {
+      focusMinuteRef.current = false
       optionRefs.current.get(value.minute)?.focus()
     }
-    previousSelectionRef.current = selection
   }, [selection, value.minute])
+
+  const advanceToMinute = () => {
+    focusMinuteRef.current = true
+    onSelectionChange('minute')
+  }
 
   const isEnabled = (option: number) => {
     if (disabled) return false
@@ -315,7 +338,7 @@ function Dial({
     if (minute === null) return
     onChange({ hour, minute })
     if (focus) optionRefs.current.get(option)?.focus()
-    if (completeHour) onSelectionChange('minute')
+    if (completeHour) advanceToMinute()
   }
 
   const move = (current: number, amount: number) => {
@@ -395,7 +418,7 @@ function Dial({
     }
     pointerStartedOnButtonRef.current = false
     pointerMappedRef.current = false
-    if (selection === 'hour' && completedPointerSelection) onSelectionChange('minute')
+    if (selection === 'hour' && completedPointerSelection) advanceToMinute()
   }
 
   const selectedIndex = selection === 'minute' ? value.minute / 5 : value.hour % 12
@@ -587,6 +610,7 @@ function PickerPanel({
   value,
   onChange,
   mode,
+  selectionMode,
   onModeChange,
   min,
   max,
@@ -599,6 +623,7 @@ function PickerPanel({
   readonly value: ParsedTime
   readonly onChange: (value: ParsedTime) => void
   readonly mode: TimePickerMode
+  readonly selectionMode: Exclude<TimePickerMode, 'input'>
   readonly onModeChange: (mode: TimePickerMode) => void
   readonly min: string | undefined
   readonly max: string | undefined
@@ -656,6 +681,28 @@ function PickerPanel({
             disabled={disabled}
           />
         </>
+      ) : mode === 'scroll' ? (
+        <div className="m3e-time-picker__scroll-mode">
+          <TimeScroll
+            value={value}
+            onChange={onChange}
+            hour12={hour12}
+            locale={locale}
+            disabled={disabled}
+            min={min}
+            max={max}
+          />
+          {hour12 ? (
+            <PeriodSelector
+              value={value}
+              locale={locale}
+              disabled={disabled}
+              onChange={onChange}
+              min={min}
+              max={max}
+            />
+          ) : null}
+        </div>
       ) : (
         <TimeInput
           value={value}
@@ -675,9 +722,11 @@ function PickerPanel({
           size="extra-small"
           type="button"
           disabled={disabled}
-          onClick={() => onModeChange(mode === 'dial' ? 'input' : 'dial')}
+          onClick={() => onModeChange(mode === 'input' ? selectionMode : 'input')}
         >
-          {mode === 'dial' ? 'Use keyboard input' : 'Use clock dial'}
+          {mode !== 'input'
+            ? 'Use keyboard input'
+            : selectionMode === 'scroll' ? 'Use scroll picker' : 'Use clock dial'}
         </Button>
       </div>
     </div>
@@ -758,6 +807,12 @@ function TimePickerRender(
     defaultValue: defaultMode ?? 'dial',
     onChange: onModeChange,
   })
+  const selectionMode = useRef<Exclude<TimePickerMode, 'input'>>(
+    resolvedMode === 'scroll' ? 'scroll' : 'dial',
+  )
+  useEffect(() => {
+    if (resolvedMode !== 'input') selectionMode.current = resolvedMode
+  }, [resolvedMode])
   const [resolvedOpen, setOpen] = useControllableState({
     value: open,
     defaultValue: defaultOpen ?? false,
@@ -799,11 +854,19 @@ function TimePickerRender(
     return () => form.removeEventListener('reset', handleReset)
   }, [controlled, form, initialValue, locale, max, min, value])
 
-  const commitValue = (next: string) => {
+  const commitValue = (next: string, preserveFieldDraft = true) => {
     if (next === resolvedValue) return
-    emittedValueRef.current = next
+    emittedValueRef.current = preserveFieldDraft ? next : undefined
     if (!controlled) setUncontrolledValue(next)
     onValueChange?.(next)
+  }
+
+  const commitPanelValue = (next: ParsedTime) => {
+    const serialized = serializeTime(next)
+    if (!controlled || serialized === resolvedValue) {
+      setFieldText(localizeTimeDigits(serialized, locale))
+    }
+    commitValue(serialized, false)
   }
 
   const handleFieldChange = (event: ChangeEvent<HTMLInputElement>) => {
@@ -846,10 +909,8 @@ function TimePickerRender(
     setOpen(false)
   }
   const confirmModal = () => {
-    if (!panelValid || !isTimeWithinBounds(draft, min, max)) return
-    const next = serializeTime(draft)
-    setFieldText(localizeTimeDigits(next, locale))
-    commitValue(next)
+    if (disabled || readOnly || !panelValid || !isTimeWithinBounds(draft, min, max)) return
+    commitPanelValue(draft)
     setOpen(false)
   }
 
@@ -861,9 +922,7 @@ function TimePickerRender(
       return
     }
     if (!isTimeWithinBounds(next, min, max)) return
-    const serialized = serializeTime(next)
-    setFieldText(serialized)
-    commitValue(serialized)
+    commitPanelValue(next)
   }
 
   const rootClassName = className ? `m3e-time-picker ${className}` : 'm3e-time-picker'
@@ -880,6 +939,7 @@ function TimePickerRender(
       value={panelValue}
       onChange={changePanelValue}
       mode={resolvedMode}
+      selectionMode={selectionMode.current}
       onModeChange={setMode}
       min={min}
       max={max}
@@ -962,7 +1022,7 @@ function TimePickerRender(
               <Button
                 variant="text"
                 type="button"
-                disabled={!panelValid || !isTimeWithinBounds(draft, min, max)}
+                disabled={disabled || readOnly || !panelValid || !isTimeWithinBounds(draft, min, max)}
                 onClick={confirmModal}
               >
                 {confirmLabel}

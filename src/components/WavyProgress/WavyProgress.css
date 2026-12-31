@@ -1,4 +1,22 @@
 @layer m3e.components {
+  /* Keep both geometries mounted so the outgoing animation can finish
+     fading at its current phase as the other mode becomes visible. */
+  .m3e-wavy-progress__determinate,
+  .m3e-wavy-progress__indeterminate {
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity var(--m3e-sys-motion-expressive-default-effects-duration)
+        var(--m3e-sys-motion-expressive-default-effects-easing),
+      visibility var(--m3e-sys-motion-expressive-default-effects-duration);
+  }
+
+  .m3e-wavy-progress[data-m3e-determinate="true"] .m3e-wavy-progress__determinate,
+  .m3e-wavy-progress[data-m3e-determinate="false"] .m3e-wavy-progress__indeterminate {
+    opacity: 1;
+    visibility: visible;
+  }
+
   /* ---- Linear shape ---- */
 
   .m3e-wavy-progress[data-m3e-shape="linear"] {
@@ -18,8 +36,10 @@
       var(--m3e-sys-motion-expressive-default-spatial-easing);
   }
 
-  .m3e-wavy-progress[data-m3e-shape="linear"][data-m3e-determinate="false"] .m3e-wavy-progress__track {
-    inset-inline-start: 0;
+  .m3e-wavy-progress[data-m3e-shape="linear"] .m3e-wavy-progress__determinate,
+  .m3e-wavy-progress[data-m3e-shape="linear"] .m3e-wavy-progress__indeterminate {
+    inset: 0;
+    position: absolute;
   }
 
   .m3e-wavy-progress__stop {
@@ -57,11 +77,11 @@
     display: block;
   }
 
-  .m3e-wavy-progress[data-m3e-determinate="true"] .m3e-wavy-progress__linear-wave-svg {
+  .m3e-wavy-progress__determinate .m3e-wavy-progress__linear-wave-svg {
     animation-name: m3e-wavy-progress-linear-wave-travel-determinate;
   }
 
-  .m3e-wavy-progress[data-m3e-determinate="false"] .m3e-wavy-progress__linear-wave-svg {
+  .m3e-wavy-progress__indeterminate .m3e-wavy-progress__linear-wave-svg {
     animation-name: m3e-wavy-progress-linear-wave-travel-indeterminate;
   }
 
@@ -77,14 +97,14 @@
      Interpolating between structurally identical quadratic paths preserves
      the 4px stroke at zero amplitude; scaling the complete SVG would make
      the active indicator disappear at the 0-10%/95-100% thresholds. */
-  .m3e-wavy-progress[data-m3e-shape="linear"][data-m3e-determinate="true"][data-m3e-amplitude="wave"]
-    .m3e-wavy-progress__linear-wave-svg path {
+  .m3e-wavy-progress[data-m3e-shape="linear"][data-m3e-amplitude="wave"]
+    .m3e-wavy-progress__determinate path {
     transition: d var(--m3e-comp-wavy-progress-amplitude-transition-duration)
       var(--m3e-comp-wavy-progress-amplitude-transition-easing);
   }
 
-  .m3e-wavy-progress[data-m3e-shape="linear"][data-m3e-determinate="true"][data-m3e-amplitude="flat"]
-    .m3e-wavy-progress__linear-wave-svg path {
+  .m3e-wavy-progress[data-m3e-shape="linear"][data-m3e-amplitude="flat"]
+    .m3e-wavy-progress__determinate path {
     transition: d var(--m3e-comp-wavy-progress-amplitude-transition-duration)
       var(--m3e-comp-wavy-progress-amplitude-decreasing-transition-easing);
   }
@@ -208,8 +228,8 @@
     stroke-width: var(--m3e-comp-wavy-progress-circular-stroke-width);
   }
 
-  .m3e-wavy-progress[data-m3e-determinate="true"][data-m3e-amplitude="wave"]
-    .m3e-wavy-progress__indicator {
+  .m3e-wavy-progress[data-m3e-shape="circular"][data-m3e-amplitude="wave"]
+    .m3e-wavy-progress__determinate .m3e-wavy-progress__indicator {
     transition:
       d var(--m3e-comp-wavy-progress-amplitude-transition-duration)
         var(--m3e-comp-wavy-progress-amplitude-transition-easing),
@@ -217,8 +237,8 @@
         var(--m3e-sys-motion-expressive-default-spatial-easing);
   }
 
-  .m3e-wavy-progress[data-m3e-determinate="true"][data-m3e-amplitude="flat"]
-    .m3e-wavy-progress__indicator {
+  .m3e-wavy-progress[data-m3e-shape="circular"][data-m3e-amplitude="flat"]
+    .m3e-wavy-progress__determinate .m3e-wavy-progress__indicator {
     transition:
       d var(--m3e-comp-wavy-progress-amplitude-transition-duration)
         var(--m3e-comp-wavy-progress-amplitude-decreasing-transition-easing),
@@ -257,7 +277,7 @@
   /* Unlike plain CircularProgress, the pinned circular wavy default keeps a
      visible track. It shares the global/additional/+90deg rotation layers
      with the active path while the lobes travel independently. */
-  .m3e-wavy-progress[data-m3e-determinate="false"] .m3e-wavy-progress__global-rotate {
+  .m3e-wavy-progress__global-rotate {
     animation: m3e-wavy-progress-global-rotate
       var(--m3e-comp-wavy-progress-circular-indeterminate-cycle-duration) linear infinite;
     transform: rotate(90deg);
@@ -265,14 +285,14 @@
     transform-origin: center;
   }
 
-  .m3e-wavy-progress[data-m3e-determinate="false"] .m3e-wavy-progress__additional-rotate {
+  .m3e-wavy-progress__additional-rotate {
     animation: m3e-wavy-progress-additional-rotate
       var(--m3e-comp-wavy-progress-circular-indeterminate-cycle-duration) linear infinite;
     transform-box: view-box;
     transform-origin: center;
   }
 
-  .m3e-wavy-progress[data-m3e-determinate="false"] .m3e-wavy-progress__sweep {
+  .m3e-wavy-progress__indeterminate .m3e-wavy-progress__sweep {
     animation:
       m3e-wavy-progress-sweep-pulse
         var(--m3e-comp-wavy-progress-circular-indeterminate-cycle-duration) linear infinite,
@@ -280,7 +300,7 @@
         var(--m3e-comp-wavy-progress-wave-travel-duration) linear infinite;
   }
 
-  .m3e-wavy-progress[data-m3e-determinate="false"] .m3e-wavy-progress__track-sweep {
+  .m3e-wavy-progress__track-sweep {
     animation: m3e-wavy-progress-track-sweep-pulse
       var(--m3e-comp-wavy-progress-circular-indeterminate-cycle-duration) linear infinite;
     stroke-dasharray: 78.425095 21.574905;
@@ -370,12 +390,12 @@
     .m3e-wavy-progress[data-m3e-determinate] .m3e-wavy-progress__linear-wave-svg,
     .m3e-wavy-progress[data-m3e-shape="circular"] .m3e-wavy-progress__wave,
     .m3e-wavy-progress[data-m3e-shape="circular"] .m3e-wavy-progress__wave-rotate,
-    .m3e-wavy-progress[data-m3e-determinate="false"] .m3e-wavy-progress__global-rotate,
-    .m3e-wavy-progress[data-m3e-determinate="false"] .m3e-wavy-progress__additional-rotate,
-    .m3e-wavy-progress[data-m3e-determinate="false"] .m3e-wavy-progress__sweep,
-    .m3e-wavy-progress[data-m3e-determinate="false"] .m3e-wavy-progress__track-sweep,
-    .m3e-wavy-progress[data-m3e-determinate="false"] .m3e-wavy-progress__indeterminate-bar1,
-    .m3e-wavy-progress[data-m3e-determinate="false"] .m3e-wavy-progress__indeterminate-bar2 {
+    .m3e-wavy-progress__global-rotate,
+    .m3e-wavy-progress__additional-rotate,
+    .m3e-wavy-progress__indeterminate .m3e-wavy-progress__sweep,
+    .m3e-wavy-progress__track-sweep,
+    .m3e-wavy-progress__indeterminate-bar1,
+    .m3e-wavy-progress__indeterminate-bar2 {
       animation: none;
     }
 
@@ -390,11 +410,11 @@
       inline-size: 0%;
     }
 
-    .m3e-wavy-progress[data-m3e-determinate="false"] .m3e-wavy-progress__sweep {
+    .m3e-wavy-progress__indeterminate .m3e-wavy-progress__sweep {
       stroke-dasharray: 25 75;
     }
 
-    .m3e-wavy-progress[data-m3e-determinate="false"] .m3e-wavy-progress__track-sweep {
+    .m3e-wavy-progress__track-sweep {
       stroke-dasharray: 63.425095 36.574905;
       stroke-dashoffset: -30.787452;
     }

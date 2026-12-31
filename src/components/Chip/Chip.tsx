@@ -82,7 +82,7 @@ function ChipRender(
     children,
     kind: requestedKind,
     variant: requestedVariant = 'flat',
-    shape: requestedShape = 'standard',
+    shape: requestedShape,
     leadingIcon,
     trailingIcon,
     avatar,
@@ -111,7 +111,7 @@ function ChipRender(
   const selectable = kind === 'filter' || kind === 'input'
   const variant: ChipVariant =
     kind === 'input' && requestedVariant === 'elevated' ? 'flat' : requestedVariant
-  const shape: ChipShape = selectable ? requestedShape : 'standard'
+  const shape: ChipShape = selectable ? (requestedShape ?? 'expressive') : 'standard'
 
   if (!validKind) warn('provide kind="assist", "filter", "input", or "suggestion".')
   if (kind === 'input' && requestedVariant === 'elevated') {

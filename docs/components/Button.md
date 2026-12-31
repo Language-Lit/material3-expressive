@@ -1,8 +1,7 @@
 # Button
 
-`Button` is a native, form-capable React button with the current Material 3
-Expressive size, shape, and pressed-motion system. It has no routing or
-framework dependency.
+`Button` is a native, form-capable React button with Material 3 Expressive
+sizes, shapes, and optional toggle state.
 
 ```tsx
 import {
@@ -41,10 +40,7 @@ import '@language-lit/material3-expressive/styles.css'
   attributes, classes, styles, and event handlers. Activation remains owned by
   the browser rather than reimplemented in React.
 
-`Button` does not render a link. Use a native or router link API for navigation;
-a separately designed link-button adapter can style that semantic element
-without putting a link inside a button. Icon-only and toggle actions belong to
-`IconButton`.
+Use `IconButton` for icon-only actions and a native link for navigation.
 
 ## Variants
 
@@ -54,11 +50,43 @@ without putting a link inside a button. Icon-only and toggle actions belong to
 | `tonal` | secondary-container | on-secondary-container | level 0; level 1 hover |
 | `elevated` | surface-container-low | primary | level 1; level 2 hover |
 | `outlined` | transparent with outline-variant border | on-surface-variant | level 0 |
-| `text` | transparent | on-surface-variant | level 0 |
+| `text` | transparent | primary | level 0 |
 
 The roles follow the current AndroidX generated Button tokens. Hover, focus, and
 pressed state layers use theme state opacities. Native `disabled` prevents
 activation and selects the sourced disabled role and opacity for each variant.
+
+## Toggle buttons
+
+```tsx
+<Button
+  toggle
+  defaultSelected
+  leadingIcon={<Icon source="bookmark" />}
+  selectedLeadingIcon={<Icon source="bookmark" fill={1} />}
+>
+  Bookmark
+</Button>
+```
+
+- Use `selected` and `onSelectedChange` for controlled state, or `defaultSelected`
+  and an optional `onSelectedChange` for uncontrolled state.
+- `selectedLeadingIcon` and `selectedTrailingIcon` replace their decorative
+  slots while selected. Keep the label stable so `aria-pressed` communicates
+  the state independently of the name.
+- `onClick` runs before the selection update. Calling `event.preventDefault()`
+  cancels the update.
+- A `text` toggle renders with text-button colors and emits a development warning.
+
+| Variant | Unselected container / content | Selected container / content |
+| --- | --- | --- |
+| `filled` | surface-container / on-surface-variant | primary / on-primary |
+| `tonal` | secondary-container / on-secondary-container | secondary / on-secondary |
+| `elevated` | surface-container-low / primary | primary / on-primary |
+| `outlined` | transparent with outline-variant / on-surface-variant | inverse-surface / inverse-on-surface, outline width 0 |
+
+Selection morphs round buttons to square and square buttons to a pill. The
+pressed shape takes precedence during activation.
 
 ## Expressive sizes
 
@@ -86,14 +114,13 @@ content is not textual. Development builds warn only when all three naming
 paths are empty.
 
 Enter, Space, focus, disabled state, form submission/reset, name/value, and form
-ownership are native HTML behavior. Button does not synthesize key events or
-add `role="button"`, `tabIndex`, `aria-pressed`, or `aria-busy`. Disabled buttons
-are removed from sequential focus by the browser. Consumer `onClick` and form
-handlers run once through normal React/native event behavior.
+ownership are native HTML behavior. Disabled buttons are removed from sequential
+focus by the browser. Consumer `onClick` and form handlers run once through
+normal React and native event behavior.
 
 Keyboard focus uses a token-backed `:focus-visible` ring. Forced-colors mode
-uses system ButtonFace, ButtonText, GrayText, and Highlight colors and removes
-the translucent state layer rather than forcing authored colors.
+uses system ButtonFace, ButtonText, and GrayText, and uses Highlight and
+HighlightText for enabled selected toggles. The translucent state layer is hidden.
 
 ## Shape and motion
 
@@ -119,9 +146,11 @@ Button component variables are grouped predictably:
 - `--m3e-comp-button-{size}-icon-{size|spacing}`
 - `--m3e-comp-button-{size}-container-shape-{round|square}`
 - `--m3e-comp-button-{size}-pressed-container-shape`
+- `--m3e-comp-button-{size}-selected-container-shape-{round|square}`
 - `--m3e-comp-button-{size}-outline-width`
 - `--m3e-comp-button-{variant}-container-color`
 - `--m3e-comp-button-{variant}-content-color`
+- `--m3e-comp-button-{variant}-{selected|unselected}-{container|content}-color` for toggle treatments
 - variant disabled color/opacity and container-shadow variables
 - `--m3e-comp-button-minimum-{interactive-target|width}`
 - `--m3e-comp-button-focus-ring-{color|offset|width}`

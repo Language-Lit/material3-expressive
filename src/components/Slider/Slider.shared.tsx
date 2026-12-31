@@ -156,6 +156,9 @@ export function isRtl(element: Element): boolean {
   return element.ownerDocument?.documentElement.dir === 'rtl'
 }
 
+// Each handle's center sits half its 4px layout width inside the track.
+export const POINTER_EDGE_INSET = 2
+
 export function valueForPointer(
   clientX: number,
   clientY: number,
@@ -167,10 +170,8 @@ export function valueForPointer(
 ): number {
   const mainSize = orientation === 'vertical' ? rect.height : rect.width
   const pointer = orientation === 'vertical' ? clientY - rect.top : clientX - rect.left
-  // SliderImpl places the handle center one half of its 4px layout width
-  // inside either edge.
-  const start = 2
-  const end = Math.max(start, mainSize - 2)
+  const start = POINTER_EDGE_INSET
+  const end = Math.max(start, mainSize - POINTER_EDGE_INSET)
   let fraction = end === start ? 0 : (pointer - start) / (end - start)
   fraction = Math.min(1, Math.max(0, fraction))
   if (orientation === 'horizontal' && rtl) fraction = 1 - fraction

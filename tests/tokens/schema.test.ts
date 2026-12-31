@@ -53,22 +53,25 @@ describe('default token schema', () => {
     expect(defaultTokenSet.componentTokens).toContainEqual(expect.objectContaining({
       component: 'button',
       task: 'T07',
-      source: expect.objectContaining({ accessed: '2026-07-19' }),
+      source: expect.objectContaining({
+        revision: '35c039a510f61d107b3d6d3abc110e730960613d',
+        accessed: '2026-12-31',
+      }),
     }))
     expect(defaultTokenSet.componentTokens).toContainEqual(expect.objectContaining({
       component: 'button-group',
       task: 'T23',
       source: expect.objectContaining({
-        revision: '225f50d42bf0adeb2abf4b6109befb5ab6ce4efc',
-        accessed: '2026-07-20',
+        revision: '35c039a510f61d107b3d6d3abc110e730960613d',
+        accessed: '2026-12-31',
       }),
     }))
     expect(defaultTokenSet.componentTokens).toContainEqual(expect.objectContaining({
       component: 'split-button',
       task: 'T23',
       source: expect.objectContaining({
-        revision: '225f50d42bf0adeb2abf4b6109befb5ab6ce4efc',
-        accessed: '2026-07-20',
+        revision: '35c039a510f61d107b3d6d3abc110e730960613d',
+        accessed: '2026-12-31',
       }),
     }))
     expect(defaultTokenSet.componentTokens).toContainEqual(expect.objectContaining({
@@ -83,24 +86,32 @@ describe('default token schema', () => {
       component: 'floating-toolbar',
       task: 'T24',
       source: expect.objectContaining({
-        revision: '225f50d42bf0adeb2abf4b6109befb5ab6ce4efc',
-        accessed: '2026-07-20',
+        revision: '35c039a510f61d107b3d6d3abc110e730960613d',
+        accessed: '2026-12-31',
+      }),
+    }))
+    expect(defaultTokenSet.componentTokens).toContainEqual(expect.objectContaining({
+      component: 'time-picker',
+      task: 'T66',
+      source: expect.objectContaining({
+        revision: '35c039a510f61d107b3d6d3abc110e730960613d',
+        accessed: '2026-12-31',
       }),
     }))
     expect(defaultTokenSet.componentTokens).toContainEqual(expect.objectContaining({
       component: 'fab-menu',
       task: 'T24',
       source: expect.objectContaining({
-        revision: '225f50d42bf0adeb2abf4b6109befb5ab6ce4efc',
-        accessed: '2026-07-20',
+        revision: '35c039a510f61d107b3d6d3abc110e730960613d',
+        accessed: '2026-12-31',
       }),
     }))
     expect(defaultTokenSet.componentTokens).toContainEqual(expect.objectContaining({
       component: 'floating-action-button',
       task: 'T09',
       source: expect.objectContaining({
-        revision: 'b0ef6d36c141931a051272e39ad3f4783dcb28e0',
-        accessed: '2026-07-19',
+        revision: '35c039a510f61d107b3d6d3abc110e730960613d',
+        accessed: '2026-12-31',
       }),
     }))
     expect(defaultTokenSet.componentTokens).toContainEqual(expect.objectContaining({
@@ -115,8 +126,8 @@ describe('default token schema', () => {
       component: 'chip',
       task: 'T38',
       source: expect.objectContaining({
-        revision: 'a90df2fc27e026b9ad2ed569f203a260c1041fab',
-        accessed: '2026-07-24',
+        revision: '35c039a510f61d107b3d6d3abc110e730960613d',
+        accessed: '2026-12-31',
       }),
     }))
     expect(defaultTokenSet.componentTokens).toContainEqual(expect.objectContaining({
@@ -163,8 +174,8 @@ describe('default token schema', () => {
       component: 'text-field',
       task: 'T14',
       source: expect.objectContaining({
-        revision: 'a90df2fc27e026b9ad2ed569f203a260c1041fab',
-        accessed: '2026-07-24',
+        revision: '35c039a510f61d107b3d6d3abc110e730960613d',
+        accessed: '2026-12-31',
       }),
     }))
     expect(defaultTokenSet.componentTokens).toContainEqual(expect.objectContaining({
@@ -187,8 +198,16 @@ describe('default token schema', () => {
       component: 'menu',
       task: 'T17',
       source: expect.objectContaining({
-        revision: '225f50d42bf0adeb2abf4b6109befb5ab6ce4efc',
-        accessed: '2026-07-20',
+        revision: '35c039a510f61d107b3d6d3abc110e730960613d',
+        accessed: '2026-12-31',
+      }),
+      tokens: expect.objectContaining({
+        'expressive-group-gap': { kind: 'dimension', value: '2px' },
+        'expressive-group-padding': { kind: 'dimension', value: '4px' },
+        'expressive-container-shape': { kind: 'shape', value: { $ref: 'sys.shape.corners.cornerLarge' } },
+        'expressive-item-selected-shape': { kind: 'shape', value: { $ref: 'sys.shape.corners.cornerFull' } },
+        'vibrant-item-disabled-color': { kind: 'color', value: { $ref: 'sys.color.onTertiaryContainer' } },
+        'vibrant-item-checked-label-color': { kind: 'color', value: { $ref: 'sys.color.onTertiary' } },
       }),
     }))
     expect(defaultTokenSet.componentTokens).toContainEqual(expect.objectContaining({
@@ -219,16 +238,38 @@ describe('default token schema', () => {
       component: 'navigation-bar',
       task: 'T20',
       source: expect.objectContaining({
-        revision: '225f50d42bf0adeb2abf4b6109befb5ab6ce4efc',
-        accessed: '2026-07-20',
+        revision: '35c039a510f61d107b3d6d3abc110e730960613d',
+        accessed: '2026-12-31',
+      }),
+      tokens: expect.objectContaining({
+        'item-active-label-color': { kind: 'color', value: { $ref: 'sys.color.secondary' } },
+        'item-horizontal-active-label-color': { kind: 'color', value: { $ref: 'sys.color.onSecondaryContainer' } },
+        'item-horizontal-active-indicator-height': { kind: 'dimension', value: '40px' },
+        'item-horizontal-active-indicator-padding-inline': { kind: 'dimension', value: '16px' },
+        'item-horizontal-icon-label-gap': { kind: 'dimension', value: '4px' },
       }),
     }))
     expect(defaultTokenSet.componentTokens).toContainEqual(expect.objectContaining({
       component: 'navigation-rail',
       task: 'T20',
       source: expect.objectContaining({
-        revision: '225f50d42bf0adeb2abf4b6109befb5ab6ce4efc',
-        accessed: '2026-07-20',
+        revision: '35c039a510f61d107b3d6d3abc110e730960613d',
+        accessed: '2026-12-31',
+      }),
+      tokens: expect.objectContaining({
+        'container-width': { kind: 'dimension', value: '96px' },
+        'expanded-container-color': { kind: 'color', value: { $ref: 'sys.color.surface' } },
+        'expanded-modal-container-color': { kind: 'color', value: { $ref: 'sys.color.surfaceContainer' } },
+        'expanded-modal-container-shadow': { kind: 'shadow', value: { $ref: 'sys.elevation.level2.shadow' } },
+        'expanded-modal-container-shape': { kind: 'shape', value: { $ref: 'sys.shape.corners.cornerLargeEnd' } },
+        'expanded-container-min-width': { kind: 'dimension', value: '220px' },
+        'expanded-container-max-width': { kind: 'dimension', value: '360px' },
+        'expanded-item-height': { kind: 'dimension', value: '56px' },
+        'expanded-item-padding-inline': { kind: 'dimension', value: '16px' },
+        'expanded-item-icon-label-gap': { kind: 'dimension', value: '8px' },
+        'expanded-item-active-label-color': { kind: 'color', value: { $ref: 'sys.color.onSecondaryContainer' } },
+        'scrim-color': { kind: 'color', value: { $ref: 'sys.color.scrim' } },
+        'scrim-opacity': { kind: 'opacity', value: 0.32 },
       }),
     }))
     expect(defaultTokenSet.componentTokens).toContainEqual(expect.objectContaining({
@@ -267,8 +308,8 @@ describe('default token schema', () => {
       component: 'loading-indicator',
       task: 'T22',
       source: expect.objectContaining({
-        revision: '225f50d42bf0adeb2abf4b6109befb5ab6ce4efc',
-        accessed: '2026-07-20',
+        revision: '35c039a510f61d107b3d6d3abc110e730960613d',
+        accessed: '2026-12-31',
       }),
     }))
     expect(defaultTokenSet.componentTokens).toContainEqual(expect.objectContaining({

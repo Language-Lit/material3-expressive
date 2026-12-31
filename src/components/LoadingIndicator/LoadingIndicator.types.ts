@@ -1,6 +1,10 @@
 import type { ComponentPropsWithRef } from 'react'
 
+export type LoadingIndicatorVariant = 'uncontained' | 'contained'
+
 interface LoadingIndicatorOwnProps {
+  /** Whether to paint a circular container behind the active shape. Defaults to uncontained. */
+  readonly variant?: LoadingIndicatorVariant
   /**
    * Determinate progress in `[0, max]`. Omit (or pass `undefined`) for
    * indeterminate mode — the same contract a native `<progress>` element

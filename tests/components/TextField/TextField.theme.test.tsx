@@ -47,6 +47,29 @@ describe('TextField theme integration', () => {
     expect(tokens?.['filled-focus-indicator-height'].value).toBe('2px')
     expect(tokens?.['outlined-outline-color'].value).toEqual({ $ref: 'sys.color.outline' })
     expect(tokens?.['outlined-disabled-outline-opacity'].value).toBe(0.12)
+    expect(tokens?.['expressive-container-shape'].value).toEqual({
+      $ref: 'sys.shape.corners.cornerLarge',
+    })
+    expect(tokens?.['expressive-filled-container-color'].value).toEqual({
+      $ref: 'sys.color.surfaceContainer',
+    })
+    expect(tokens?.['expressive-filled-error-container-color'].value).toEqual({
+      $ref: 'sys.color.errorContainer',
+    })
+    expect(tokens?.['expressive-disabled-container-opacity'].value).toBe(0.1)
+    expect(tokens?.['expressive-disabled-outline-opacity'].value).toBe(0.38)
+    expect(tokens?.['expressive-outlined-outline-color'].value).toEqual({
+      $ref: 'sys.color.outlineVariant',
+    })
+    expect(tokens?.['expressive-error-state-layer-color'].value).toEqual({
+      $ref: 'sys.color.onError',
+    })
+    expect(tokens?.['expressive-affix-color'].value).toEqual({
+      $ref: 'sys.color.onSurface',
+    })
+    expect(tokens?.['expressive-focus-outline-width'].value).toBe('3px')
+    expect(tokens?.['expressive-supporting-text-top-gap'].value).toBe('2px')
+    expect(tokens?.['supporting-text-gap'].value).toBe('16px')
   })
 
   it('supports scoped TextField token overrides without runtime style injection', () => {

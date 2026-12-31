@@ -1,4 +1,4 @@
-import { Icon, NavigationBar, Surface, Text } from '@language-lit/material3-expressive'
+import { Badge, Icon, NavigationBar, Surface, Text } from '@language-lit/material3-expressive'
 
 export function NavigationBarExample() {
   return (
@@ -39,6 +39,19 @@ export function NavigationBarExample() {
           // the fallback-to-`icon`-while-selected behavior.
           { value: 'profile', label: 'Profile', icon: <Icon source="person" /> },
           { value: 'docs', label: 'Docs', icon: <Icon source="description" />, href: '#' },
+        ]}
+      />
+
+      <Text as="p" variant="bodyMedium">Adaptive items move the label beside the icon at 600px.</Text>
+      <NavigationBar
+        aria-label="Adaptive example sections"
+        className="navigation-bar-example__bar"
+        itemLayout="adaptive"
+        defaultValue="inbox"
+        items={[
+          { value: 'home', label: 'Home', icon: <Icon source="home" /> },
+          { value: 'inbox', label: 'Inbox', icon: <Icon source="inbox" />, badge: <Badge>3</Badge> },
+          { value: 'profile', label: 'Profile', icon: <Icon source="person" /> },
         ]}
       />
     </Surface>

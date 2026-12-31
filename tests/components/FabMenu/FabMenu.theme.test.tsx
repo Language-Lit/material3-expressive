@@ -31,11 +31,23 @@ describe('FabMenu theme integration', () => {
     )?.tokens
 
     expect(tokens?.['trigger-size'].value).toBe('56px')
+    expect(tokens?.['trigger-size-expanded'].value).toBe('56px')
+    expect(tokens?.['trigger-size-medium'].value).toBe('80px')
+    expect(tokens?.['trigger-size-large'].value).toBe('96px')
     expect(tokens?.['trigger-container-color-collapsed'].value).toEqual({
       $ref: 'sys.color.primaryContainer',
     })
     expect(tokens?.['trigger-container-color-expanded'].value).toEqual({ $ref: 'sys.color.primary' })
     expect(tokens?.['item-height'].value).toBe('56px')
+    expect(tokens?.['item-elevation'].value).toEqual({ $ref: 'sys.elevation.level0.shadow' })
+    for (const [style, role] of [['secondary', 'Secondary'], ['tertiary', 'Tertiary']]) {
+      expect(tokens?.[`${style}-trigger-container-color-collapsed`].value).toEqual({ $ref: `sys.color.${style}Container` })
+      expect(tokens?.[`${style}-trigger-content-color-collapsed`].value).toEqual({ $ref: `sys.color.on${role}Container` })
+      expect(tokens?.[`${style}-trigger-container-color-expanded`].value).toEqual({ $ref: `sys.color.${style}` })
+      expect(tokens?.[`${style}-trigger-content-color-expanded`].value).toEqual({ $ref: `sys.color.on${role}` })
+      expect(tokens?.[`${style}-item-container-color`].value).toEqual({ $ref: `sys.color.${style}Container` })
+      expect(tokens?.[`${style}-item-content-color`].value).toEqual({ $ref: `sys.color.on${role}Container` })
+    }
   })
 
   it('supports scoped FabMenu token overrides without runtime style injection', () => {

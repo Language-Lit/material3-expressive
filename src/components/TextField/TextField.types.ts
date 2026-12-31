@@ -1,44 +1,37 @@
 import type { ComponentPropsWithRef, ReactNode } from 'react'
 
 export type TextFieldVariant = 'filled' | 'outlined'
+export type TextFieldAppearance = 'expressive' | 'standard'
 
-/**
- * Native text-like `input` types this component supports. Types with
- * browser-owned chrome incompatible with the sourced label/indicator
- * decoration (`checkbox`, `radio`, `file`, `range`, `color`, `date` and its
- * relatives) are intentionally excluded.
- */
+/** Native text-like `input` types supported by `TextField`. */
 export type TextFieldInputType = 'text' | 'email' | 'password' | 'search' | 'tel' | 'url' | 'number'
 
 interface TextFieldOwnProps {
-  /** Rendered inside a native `label` associated with the input via `htmlFor`. */
+  /** Native `label` content associated with the input via `htmlFor`. */
   readonly label: ReactNode
-  /**
-   * `filled` reproduces the pinned `TextField`'s inside-container label and
-   * bottom indicator line. `outlined` reproduces `OutlinedTextField`'s
-   * bordered container notched around the floating label.
-   */
+  /** `filled` (default) or `outlined`. */
   readonly variant?: TextFieldVariant
+  /** `expressive` (default) or `standard` baseline chrome. */
+  readonly appearance?: TextFieldAppearance
+  /** Static text or symbol before the input value (shown once label floats). */
+  readonly prefix?: ReactNode
+  /** Static text or symbol after the input value (shown once label floats). */
+  readonly suffix?: ReactNode
   readonly leadingIcon?: ReactNode
   readonly trailingIcon?: ReactNode
-  /** Rendered below the field; recolored and associated via `aria-describedby`. */
+  /** Helper or error text below the field, linked via `aria-describedby`. */
   readonly supportingText?: ReactNode
-  /**
-   * Recolors the label, indicator/outline, and supporting text, and sets
-   * `aria-invalid`, reproducing the pinned source's generic
-   * `defaultErrorSemantics` affordance. Does not alter `supportingText`
-   * content; callers own the message.
-   */
+  /** Character/word counter aligned to the trailing edge below the field. */
+  readonly counter?: ReactNode
+  /** Applies error styling and sets `aria-invalid` unless already specified. */
   readonly error?: boolean
   readonly type?: TextFieldInputType
 }
 
-type TextFieldNativeProps = Omit<ComponentPropsWithRef<'input'>, 'children' | 'size' | 'type'>
+type TextFieldNativeProps = Omit<
+  ComponentPropsWithRef<'input'>,
+  'children' | 'prefix' | 'size' | 'type'
+>
 
-/**
- * Props for a native Material text field. `className` and `style` describe
- * the field root; every other prop and the forwarded ref belong to the
- * native `input`. Value state is left entirely to native controlled/
- * uncontrolled `input` behavior; this component owns no derived value state.
- */
+/** Props for a native Material text field. */
 export type TextFieldProps = TextFieldNativeProps & TextFieldOwnProps

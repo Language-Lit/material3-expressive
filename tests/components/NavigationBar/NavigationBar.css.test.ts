@@ -7,6 +7,15 @@ const css = readFileSync(
 )
 
 describe('NavigationBar stylesheet contract', () => {
+  it('uses the horizontal pill geometry and preserves the item hit target', () => {
+    expect(css).toContain('[data-m3e-item-layout="horizontal"] .m3e-navigation-bar__indicator')
+    expect(css).toContain('var(--m3e-comp-navigation-bar-item-horizontal-active-indicator-height)')
+    expect(css).toContain('var(--m3e-comp-navigation-bar-item-horizontal-active-indicator-padding-inline)')
+    expect(css).toContain('var(--m3e-comp-navigation-bar-item-horizontal-icon-label-gap)')
+    expect(css).toContain('var(--m3e-comp-navigation-bar-item-horizontal-active-label-color)')
+    expect(css).toContain('min-block-size: max(48px, var(--m3e-sys-density-minimum-interactive-target))')
+  })
+
   it('maps sourced container/indicator geometry and color through stable component variables', () => {
     expect(css).toContain('var(--m3e-comp-navigation-bar-container-color)')
     expect(css).toContain('var(--m3e-comp-navigation-bar-item-active-indicator-color)')

@@ -62,6 +62,28 @@ describe('Button accessibility', () => {
     expect(onClick).toHaveBeenCalledTimes(2)
   })
 
+  it('exposes toggle state to assistive technology on native Enter and Space activation', async () => {
+    const user = userEvent.setup()
+    const onSelectedChange = vi.fn()
+    render(<Button toggle onSelectedChange={onSelectedChange} selectedLeadingIcon="Pinned icon">Pin</Button>)
+    const button = screen.getByRole('button', { name: 'Pin', pressed: false })
+
+    await user.tab()
+    expect(document.activeElement).toBe(button)
+    await user.keyboard('{Enter}')
+    expect(screen.getByRole('button', { name: 'Pin', pressed: true })).toBe(button)
+    await user.keyboard(' ')
+    expect(screen.getByRole('button', { name: 'Pin', pressed: false })).toBe(button)
+    expect(onSelectedChange.mock.calls).toEqual([[true], [false]])
+  })
+
+  it('preserves consumer-managed pressed semantics on existing buttons', () => {
+    render(<Button aria-pressed="mixed">Apply format</Button>)
+    const button = screen.getByRole('button', { name: 'Apply format' })
+    expect(button.getAttribute('aria-pressed')).toBe('mixed')
+    expect(button.hasAttribute('data-m3e-selected')).toBe(false)
+  })
+
   it('removes a disabled button from sequential keyboard focus', async () => {
     const user = userEvent.setup()
     render(

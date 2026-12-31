@@ -11,9 +11,13 @@ function TextAreaRender(
   {
     label,
     variant = 'filled',
+    appearance = 'expressive',
+    prefix,
+    suffix,
     leadingIcon,
     trailingIcon,
     supportingText,
+    counter,
     error = false,
     disabled = false,
     className,
@@ -29,6 +33,7 @@ function TextAreaRender(
   const generatedId = useId()
   const fieldId = idProp ?? generatedId
   const supportingTextId = supportingText != null ? `${fieldId}-supporting-text` : undefined
+  const counterId = counter != null ? `${fieldId}-counter` : undefined
 
   // See TextField.tsx for why the native placeholder always resolves to a
   // non-empty string: it is what drives the floating label's
@@ -36,18 +41,23 @@ function TextAreaRender(
   const resolvedPlaceholder = placeholder != null && placeholder.length > 0 ? placeholder : ' '
   const resolvedAriaInvalid = error ? true : ariaInvalidProp
   const resolvedAriaDescribedBy =
-    [ariaDescribedByProp, supportingTextId].filter(Boolean).join(' ') || undefined
+    [ariaDescribedByProp, supportingTextId, counterId].filter(Boolean).join(' ') || undefined
 
   return (
     <TextFieldChrome
       className={className}
       style={style as CSSProperties}
       variant={variant}
+      appearance={appearance}
       label={label}
+      prefix={prefix}
+      suffix={suffix}
       leadingIcon={leadingIcon}
       trailingIcon={trailingIcon}
       supportingText={supportingText}
       supportingTextId={supportingTextId}
+      counter={counter}
+      counterId={counterId}
       error={error}
       disabled={disabled}
       fieldId={fieldId}

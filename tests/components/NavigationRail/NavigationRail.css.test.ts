@@ -7,6 +7,26 @@ const css = readFileSync(
 )
 
 describe('NavigationRail stylesheet contract', () => {
+  it('uses wide-rail geometry, typography, and start-icon label contrast', () => {
+    expect(css).toContain('min-inline-size: var(--m3e-comp-navigation-rail-expanded-container-min-width)')
+    expect(css).toContain('max-inline-size: var(--m3e-comp-navigation-rail-expanded-container-max-width)')
+    expect(css).toContain('block-size: var(--m3e-comp-navigation-rail-expanded-item-height)')
+    expect(css).toContain('var(--m3e-comp-navigation-rail-expanded-item-padding-inline)')
+    expect(css).toContain('var(--m3e-comp-navigation-rail-expanded-item-icon-label-gap)')
+    expect(css).toContain('var(--m3e-comp-navigation-rail-expanded-item-active-label-color)')
+    expect(css).toContain('var(--m3e-sys-typescale-baseline-label-large-font-size)')
+    expect(css).toContain('animation: m3e-navigation-rail-widen var(--m3e-sys-motion-expressive-fast-spatial-duration)')
+  })
+
+  it('uses the native backdrop, end corners and logical slide in the modal variant', () => {
+    expect(css).toContain('.m3e-navigation-rail__dialog::backdrop')
+    expect(css).toContain('opacity: var(--m3e-comp-navigation-rail-scrim-opacity)')
+    expect(css).toContain('border-radius: var(--m3e-comp-navigation-rail-expanded-modal-container-shape)')
+    expect(css).toContain('box-shadow: var(--m3e-comp-navigation-rail-expanded-modal-container-shadow)')
+    expect(css).toContain('animation: m3e-navigation-rail-slide-in var(--m3e-sys-motion-expressive-fast-spatial-duration)')
+    expect(css).toMatch(/@keyframes m3e-navigation-rail-slide-in\s*{\s*from\s*{\s*inset-inline-start:/)
+  })
+
   it('maps sourced container/indicator geometry and color through stable component variables', () => {
     expect(css).toContain('var(--m3e-comp-navigation-rail-container-color)')
     expect(css).toContain('var(--m3e-comp-navigation-rail-item-active-indicator-color)')

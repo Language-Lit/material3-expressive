@@ -189,15 +189,14 @@
     transition: none;
   }
 
-  /* Expressive overloads use compact arrangement only when an outer slot
-     exists. With trailing only, ChipArrangement intentionally uses its
-     second spacing value before the label too. */
+  /* Expressive chips use 4dp horizontal gap next to present outer slots while
+     keeping absent edges at 16dp (filter) / 12dp (input), matching
+     ChipsTokens 41.1.19 and the Material 3 Expressive chip specs. */
   .m3e-chip[data-m3e-shape="expressive"][data-m3e-has-leading="true"] {
     --m3e-chip-leading-spacing: var(--m3e-comp-chip-compact-horizontal-spacing);
   }
 
   .m3e-chip[data-m3e-shape="expressive"][data-m3e-has-trailing="true"] {
-    --m3e-chip-leading-spacing: var(--m3e-comp-chip-compact-horizontal-spacing);
     --m3e-chip-trailing-spacing: var(--m3e-comp-chip-compact-horizontal-spacing);
   }
 
@@ -222,6 +221,11 @@
     border-radius: var(--m3e-comp-chip-expressive-unselected-shape);
   }
 
+  .m3e-chip[data-m3e-shape="expressive"][data-m3e-has-avatar="true"]
+    .m3e-chip__container {
+    border-radius: var(--m3e-comp-chip-expressive-avatar-unselected-shape);
+  }
+
   .m3e-chip[data-m3e-shape="expressive"][data-m3e-selected="true"]
     .m3e-chip__container {
     border-radius: var(--m3e-comp-chip-expressive-selected-shape);
@@ -244,6 +248,10 @@
     outline-width: var(--m3e-comp-chip-focus-ring-width);
   }
 
+  .m3e-chip[data-m3e-shape="expressive"]:focus-visible .m3e-chip__container {
+    outline-width: var(--m3e-comp-chip-expressive-focus-ring-width);
+  }
+
   .m3e-chip:focus-visible:not(:disabled) .m3e-chip__container::before {
     opacity: var(--m3e-sys-state-focus);
   }
@@ -258,6 +266,10 @@
 
   .m3e-chip[data-m3e-dragged="true"]:not(:disabled) .m3e-chip__container {
     box-shadow: var(--m3e-chip-dragged-container-shadow);
+  }
+
+  .m3e-chip[data-m3e-dragged="true"]:not(:disabled) .m3e-chip__container::before {
+    opacity: var(--m3e-sys-state-dragged);
   }
 
   @media (hover: hover) {
@@ -279,6 +291,10 @@
 
     .m3e-chip[data-m3e-dragged="true"]:not(:disabled) .m3e-chip__container {
       box-shadow: var(--m3e-chip-dragged-container-shadow);
+    }
+
+    .m3e-chip[data-m3e-dragged="true"]:not(:disabled) .m3e-chip__container::before {
+      opacity: var(--m3e-sys-state-dragged);
     }
   }
 
@@ -446,6 +462,12 @@
     );
   }
 
+  .m3e-chip[data-m3e-kind="filter"][data-m3e-variant="flat"][data-m3e-shape="expressive"][data-m3e-selected="false"] {
+    --m3e-chip-disabled-outline-opacity: var(
+      --m3e-comp-chip-expressive-disabled-unselected-outline-opacity
+    );
+  }
+
   .m3e-chip[data-m3e-kind="filter"][data-m3e-variant="flat"][data-m3e-selected="true"] {
     --m3e-chip-container-color: var(
       --m3e-comp-chip-filter-flat-selected-container-color
@@ -458,6 +480,12 @@
       --m3e-comp-chip-filter-flat-disabled-selected-container-opacity
     );
     --m3e-chip-disabled-outline-opacity: 0;
+  }
+
+  .m3e-chip[data-m3e-kind="filter"][data-m3e-variant="flat"][data-m3e-shape="expressive"][data-m3e-selected="true"] {
+    --m3e-chip-disabled-container-opacity: var(
+      --m3e-comp-chip-expressive-disabled-selected-container-opacity
+    );
   }
 
   .m3e-chip[data-m3e-kind="filter"][data-m3e-variant="elevated"] {
@@ -535,6 +563,12 @@
     );
   }
 
+  .m3e-chip[data-m3e-kind="input"][data-m3e-shape="expressive"][data-m3e-selected="false"] {
+    --m3e-chip-disabled-outline-opacity: var(
+      --m3e-comp-chip-expressive-disabled-unselected-outline-opacity
+    );
+  }
+
   .m3e-chip[data-m3e-kind="input"][data-m3e-selected="true"] {
     --m3e-chip-container-color: var(--m3e-comp-chip-input-selected-container-color);
     --m3e-chip-label-color: var(--m3e-comp-chip-input-selected-label-color);
@@ -550,6 +584,15 @@
       --m3e-comp-chip-input-disabled-selected-container-opacity
     );
     --m3e-chip-disabled-outline-opacity: 0;
+  }
+
+  .m3e-chip[data-m3e-kind="input"][data-m3e-shape="expressive"][data-m3e-selected="true"] {
+    --m3e-chip-leading-color: var(
+      --m3e-comp-chip-input-expressive-selected-leading-icon-color
+    );
+    --m3e-chip-disabled-container-opacity: var(
+      --m3e-comp-chip-expressive-disabled-selected-container-opacity
+    );
   }
 
   .m3e-chip[data-m3e-kind="suggestion"] {

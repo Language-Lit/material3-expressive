@@ -11,6 +11,7 @@ describe('TextField server rendering', () => {
       <>
         <TextField label="Name" />
         <TextField variant="outlined" label="Email" defaultValue="ada@example.com" />
+        <TextField variant="outlined" appearance="standard" label="Legacy" />
         <TextField label="Locked" disabled defaultValue="Read only" />
         <TextField label="Promo code" error supportingText="This code has expired" />
       </>,
@@ -20,6 +21,10 @@ describe('TextField server rendering', () => {
     expect(render()).toContain('class="m3e-text-field"')
     expect(render()).toContain('data-m3e-variant="filled"')
     expect(render()).toContain('data-m3e-variant="outlined"')
+    expect(render()).toContain('data-m3e-appearance="expressive"')
+    expect(render()).toContain('data-m3e-appearance="standard"')
+    expect(render()).toContain('class="m3e-text-field__frame"')
+    expect(render()).toContain('class="m3e-text-field__outline"')
     expect(render()).toContain('data-m3e-error="true"')
     expect(render()).toContain('data-m3e-disabled="true"')
     expect(render()).toContain('placeholder=" "')

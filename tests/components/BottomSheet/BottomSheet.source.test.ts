@@ -349,9 +349,10 @@ describe('BottomSheet pinned-source completeness ledger', () => {
     expect(css).toContain('var(--m3e-comp-bottom-sheet-peek-height)')
     expect(css).toContain('var(--m3e-comp-bottom-sheet-container-max-width)')
     expect(css).toContain('var(--m3e-comp-bottom-sheet-drag-handle-spacing)')
-    // The only inline style the component writes is the live drag offset,
-    // which is a runtime measurement rather than a themeable value.
+    // The drag offset and modal partial height are runtime measurements.
     expect(componentSource).not.toContain('style={{')
-    expect(componentSource.match(/setProperty\(/g) ?? []).toHaveLength(1)
+    expect(componentSource).toContain('--m3e-bottom-sheet-drag-offset')
+    expect(componentSource).toContain('--m3e-bottom-sheet-partial-height')
+    expect(componentSource.match(/setProperty\(/g) ?? []).toHaveLength(2)
   })
 })

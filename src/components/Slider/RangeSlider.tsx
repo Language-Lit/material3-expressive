@@ -14,6 +14,7 @@ import { composeRefs } from '../../internal/composeRefs'
 import { useControllableState } from '../../internal/useControllableState'
 import {
   DEFAULT_MIN,
+  POINTER_EDGE_INSET,
   SliderTrack,
   formatValueForSemantics,
   isHandledSliderKey,
@@ -41,7 +42,9 @@ interface PointerSession {
   readonly pointerId: number
   readonly startX: number
   readonly startY: number
-  readonly thumb: Exclude<SliderThumbKind, 'single'>
+  readonly rtl: boolean
+  readonly nearBothThumbs: boolean
+  thumb: Exclude<SliderThumbKind, 'single'>
   dragging: boolean
   cancelled: boolean
 }
@@ -239,24 +242,41 @@ function RangeSliderRender(
     if (root.hasPointerCapture?.(pointerId)) root.releasePointerCapture(pointerId)
   }
 
+  const activateThumb = (thumb: RangeThumb) => {
+    const input = thumb === 'start' ? startNativeRef.current : endNativeRef.current
+    input?.focus({ preventScroll: true })
+    setActiveThumb(thumb)
+  }
+
   const handlePointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (disabled || pointerSessionRef.current) return
     if (event.pointerType === 'mouse' && event.button !== 0) return
 
-    const thumb = chooseThumb(pointerValue(event), valueRef.current)
+    const root = event.currentTarget
+    const rect = root.getBoundingClientRect()
+    const rtl = isRtl(root)
+    const thumb = chooseThumb(
+      valueForPointer(event.clientX, event.clientY, rect, bounds, 'horizontal', rtl, true),
+      valueRef.current,
+    )
+    const pointerPx = rtl ? rect.right - event.clientX : event.clientX - rect.left
+    const travel = Math.max(0, rect.width - 2 * POINTER_EDGE_INSET)
+    const nearBothThumbs = valueRef.current.every((value) => {
+      const thumbPx = POINTER_EDGE_INSET + ((value - bounds.min) / (bounds.max - bounds.min)) * travel
+      return Math.abs(thumbPx - pointerPx) < POINTER_SLOP
+    })
     pointerSessionRef.current = {
       pointerId: event.pointerId,
       startX: event.clientX,
       startY: event.clientY,
+      rtl,
+      nearBothThumbs,
       thumb,
       dragging: false,
       cancelled: false,
     }
-    event.currentTarget.setPointerCapture?.(event.pointerId)
-    ;(thumb === 'start' ? startNativeRef.current : endNativeRef.current)?.focus({
-      preventScroll: true,
-    })
-    setActiveThumb(thumb)
+    root.setPointerCapture?.(event.pointerId)
+    if (!nearBothThumbs) activateThumb(thumb)
   }
 
   const handlePointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
@@ -272,6 +292,11 @@ function RangeSliderRender(
         setActiveThumb(null)
         return
       }
+      if (session.nearBothThumbs) {
+        const towardStart = session.rtl ? deltaX >= 0 : deltaX < 0
+        session.thumb = towardStart ? 'start' : 'end'
+        activateThumb(session.thumb)
+      }
       session.dragging = true
     }
 
@@ -283,6 +308,7 @@ function RangeSliderRender(
     const session = pointerSessionRef.current
     if (!session || session.pointerId !== event.pointerId) return
     if (!session.cancelled) {
+      if (session.nearBothThumbs && !session.dragging) activateThumb(session.thumb)
       setThumbValue(
         session.thumb,
         session.dragging

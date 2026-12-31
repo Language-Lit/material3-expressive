@@ -25,7 +25,7 @@ export function TimePickerExample() {
         Time picker
       </Text>
       <Text as="p" variant="bodyMedium">
-        Choose a civil time with the clock dial or exact keyboard input.
+        Choose an appointment time by scrolling the hour and minute columns or entering it with the keyboard.
       </Text>
       <TimePicker
         label="Appointment time"
@@ -34,7 +34,7 @@ export function TimePickerExample() {
         onValueChange={setTime}
         min="08:30"
         max="17:45"
-        presentation="modal"
+        defaultMode="scroll"
         name="appointmentTime"
         required
       />

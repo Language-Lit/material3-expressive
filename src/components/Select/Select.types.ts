@@ -12,6 +12,7 @@ export interface SelectOption {
 }
 
 export type SelectVariant = 'filled' | 'outlined'
+export type SelectAppearance = 'expressive' | 'standard'
 
 interface SelectOwnProps {
   /** The choices shown in the popup listbox, in display order. */
@@ -24,6 +25,8 @@ interface SelectOwnProps {
   /** Rendered inside a native `label` associated with the trigger via `htmlFor`. */
   readonly label: ReactNode
   readonly variant?: SelectVariant
+  /** `expressive` (default) or `standard` baseline trigger chrome. */
+  readonly appearance?: SelectAppearance
   readonly leadingIcon?: ReactNode
   /** Rendered below the field; recolored and associated via `aria-describedby`. */
   readonly supportingText?: ReactNode

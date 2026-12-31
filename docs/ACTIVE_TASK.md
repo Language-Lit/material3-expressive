@@ -1,5 +1,257 @@
 # Active v1 task
 
+## T78 — Material 3 Expressive conformance sweep for older components
+
+Status: complete
+Approved: 2026-12-31 (owner: "let's fix these problems, all of them, in sequence.")
+Completed: 2026-12-31
+
+### Scope and acceptance
+
+Bring every older component family outside T77 (`TextField`, `TextArea`,
+`Select`, `Chip`) into full conformance with `androidx-main` HEAD
+(`8c90393d7a`, token version `41.1.19`) and the published Material 3
+Expressive specifications (`m3.material.io`), executed sequentially:
+
+1. **Core bug fixes and upstream drift repairs**:
+   - `Button`: fix `variant="text"` content color (`onSurfaceVariant` →
+     `primary`) and `v41.1.19` disabled content color (`onSurface`).
+   - `SplitButton`: fix leading icon-to-label `gap` across all five sizes,
+     separate the 48px touch target from the visual container so `extra-small`
+     (`32px`) and `small` (`40px`) paint at sourced heights, fix trailing
+     button `border-box` width/padding geometry, and align disabled content
+     colors (`onSurface`).
+   - `FabMenu`: fix `item-elevation` (`level3` → `level0`), apply `TitleMedium`
+     typography to `FabMenuItem` labels, add hover/focus/pressed state layers
+     to trigger and items, and add trigger `size` (`standard` / `medium` /
+     `large`) and `colorStyle` (`primary` / `secondary` / `tertiary`).
+   - `Switch`: animate thumb press with `FastSpatial` (removing `0s`
+     `SnapSpec` override per `fe454c7f8a`) and add pointer drag-to-toggle.
+   - `RangeSlider`: resolve overlapping-thumb drag by drag direction once slop
+     is crossed (respecting RTL, per `255418d18b`).
+   - `BottomSheet`: modal `partiallyExpanded` uses `min(50vh, sheetHeight / 2)`
+     (per `02b1dbcaeb`).
+   - `WavyProgress`: smooth indeterminate-to-determinate transition (per
+     `acea2f5c1f`).
+   - `DatePicker`: apply `navigationContentColor` to the year-menu dropdown
+     icon (per `14e9207a22`).
+2. **Expressive `Button` toggle (`ToggleButton`) and `ButtonGroup` connected/overflow**:
+   - Add discriminated toggle support to `Button` (`toggle`, `selected`,
+     `defaultSelected`, `onSelectedChange`, `aria-pressed`, round↔square
+     selected shapes across XS–XL per `3dba9d2e51`, and selected/unselected
+     variant color roles).
+   - Add `variant="connected"` (`2px` gap, asymmetric outer/inner corner
+     morphing on active/selected across XS–XL) and overflow handling to
+     `ButtonGroup`.
+3. **Expressive `FloatingActionButton` color styles & `LoadingIndicator` contained variant**:
+   - Add `colorStyle` (`primaryContainer`, `secondaryContainer`,
+     `tertiaryContainer`, `primary`, `secondary`, `tertiary`) to
+     `FloatingActionButton`.
+   - Add `variant="contained"` (`ContainedLoadingIndicator`) to
+     `LoadingIndicator`.
+4. **Expressive `Menu` (grouped, vibrant, shaped)**:
+   - Add M3E grouped menus (`groups`), `colorStyle` (`standard` / `vibrant`),
+     `appearance` (`expressive` / `standard`), and item shape morphing while
+     preserving `Menu`'s existing flat `items` API and `Select`'s popup reuse.
+5. **Expressive `NavigationBar`, `NavigationRail`, and `NavigationSuite`**:
+   - Add horizontal item layout (`itemLayout`: `'vertical' | 'horizontal' |
+     'adaptive'`) to `NavigationBar` with `9ca726f7de` active-label contrast
+     split (`secondary` top vs. `onSecondaryContainer` start).
+   - Add expandable `WideNavigationRail` support (`expanded`, `defaultExpanded`,
+     `onExpandedChange`, `modal`) to `NavigationRail`.
+   - Add `expandedNavigation?: 'rail' | 'drawer'` support to `NavigationSuite`.
+6. **Expressive `FloatingToolbar` & `TimePicker`**:
+   - Add integrated `fab` slot, `docked` mode, `scrollBehavior="exitAlways"` +
+     `scrollContainer`, and `vertical-screen-offset` (`24px`) / container
+     elevation tokens to `FloatingToolbar`.
+   - Add selectable-group semantics (`5e7904ae97`) and M3E `mode="scroll"`
+     scrollable selection to `TimePicker`.
+7. **Governance, docs, ADR, and full verification**:
+   - Record decisions (and any bundle-budget rebasing if needed) in ADR 0047,
+     update `docs/component-inventory.json`, `docs/TOKEN_PROVENANCE.md`,
+     `docs/MATERIAL_CATALOG_ROADMAP.md`, conformance records, EN/JA component
+     docs, playground examples, and regenerated docs/site demos.
+
+Expected files: touched component directories under `src/components/`,
+`src/tokens/defaults/`, `src/tokens/schema.ts`, `src/index.ts`, `tests/`,
+`playground/examples/`, `docs/`, `site/demos/registry.tsx`, and this record.
+Must not overwrite or revert T77 changes (`TextField`, `TextArea`, `Select`,
+`Chip`).
+
+Acceptance checks:
+1. All component unit, interaction, keyboard, a11y, SSR/hydration, theme, CSS,
+   and type tests pass.
+2. `npm run verify` passes all 14 aggregate gates.
+3. `npm run build && npm run playground:build` and
+   `M3E_CHROMIUM_PATH=... npm run audit:rendering` pass in Chromium with
+   visual review.
+4. `npm --prefix site run typecheck` and `npm run site:build` pass.
+
+### Verification record
+
+- Executed all six implementation batches sequentially while keeping all 62
+  T77 files (`TextField`, `TextArea`, `Select`, `Chip`, `TextFieldChrome`,
+  `text-field.ts`, `chip.ts`, ADR 0046) untouched, preserving the exact four
+  public exports (`.`, `./theme`, `./tokens`, `./styles.css`) and zero runtime
+  dependencies:
+  - **Batch 1**: Fixed `Button` text variant color (`primary`) and `v41.1.19`
+    disabled content colors (`onSurface`), `SplitButton` leading icon gap /
+    48px target separation / trailing width geometry, `FabMenu` Level 0 item
+    elevation / `TitleMedium` labels / state layers / `size` & `colorStyle`,
+    `Switch` animated press (`FastSpatial`) + RTL pointer drag-to-toggle,
+    `RangeSlider` overlapping-thumb drag-direction tie-breaker, `BottomSheet`
+    half-content-height modal `partiallyExpanded`, `WavyProgress`
+    indeterminate↔determinate crossfade, and `DatePicker` year-toggle
+    `navigationContentColor`.
+  - **Batch 2**: Added `Button` discriminated toggle mode (`toggle`,
+    `selected`, `defaultSelected`, `onSelectedChange`, selected icons,
+    round↔square selected shapes per `3dba9d2e51`, variant toggle colors) and
+    `ButtonGroup` `variant="connected"` across XS–XL plus `overflowItems` menu.
+  - **Batch 3**: Added all six M3E `FloatingActionButton` `colorStyle`
+    palettes and `LoadingIndicator` `variant="contained"` (`48px`
+    `primaryContainer` circle + `38px` `onPrimaryContainer` active shape).
+  - **Batch 4**: Upgraded `Menu` to Expressive default (`appearance`,
+    `colorStyle="standard" | "vibrant"`, `groups`, `supportingText`, shaped
+    hover/press/selected items) while preserving bare `.m3e-menu` compatibility
+    for `Select`.
+  - **Batch 5**: Added `NavigationBar` `itemLayout="vertical" | "horizontal" |
+    "adaptive"` with `9ca726f7de` active-label contrast split, `NavigationRail`
+    expandable standard/modal `WideNavigationRail`, and `NavigationSuite`
+    `expandedNavigation="rail"` + `barItemLayout`.
+  - **Batch 6**: Added `FloatingToolbar` `layout="docked"`, integrated `fab`
+    slot, `scrollBehavior="exitAlways"` + `scrollContainer`, and `v41.1.19`
+    tokens; added `TimePicker` selectable-group semantics (`5e7904ae97`) and
+    M3E `mode="scroll"` scrollable selection.
+- Real Chromium light/dark screenshot review caught an SVG rotation-origin
+  offset on determinate `LoadingIndicator variant="contained"` caused by
+  `transform-origin: center` resolving against the non-zero `CONTAINED_VIEW_BOX`
+  origin; restored `transform-origin: 50px 50px` (removing `transform-box:
+  view-box` on the global-rotate layer), added a CSS regression test, and
+  re-verified dead-center rendering in both light and dark modes.
+- Recorded all cross-component decisions and proportional bundle-budget
+  updates in ADR 0047, updated `docs/component-inventory.json`,
+  `docs/TOKEN_PROVENANCE.md`, `docs/MATERIAL_CATALOG_ROADMAP.md`, conformance
+  records, EN/JA component docs, playground examples, and regenerated
+  `docs/SUPPORTED_COMPONENTS.md` and `site/demos/registry.tsx`.
+- Final `npm run verify` (all 14 gates: 241 test files / 1,839 tests, 2,043
+  generated custom properties, packed Vite/Next consumer fixtures, bundle
+  budgets), Chromium `npm run audit:rendering`, `npm --prefix site run
+  typecheck`, and `npm run site:build` (128/128 static pages) all passed.
+
+## T77 — Material 3 Expressive TextField, TextArea, Select, and Chip refresh
+
+Status: complete
+Approved: 2026-12-31 (owner: "It's not a problem to introduce breaking changes, as long we correctly have an implementation of the up to date version.")
+Completed: 2026-12-31
+
+### Scope and acceptance
+
+Bring `TextField`, `TextArea`, `Select`, and `Chip` up to date with the latest
+Material 3 Expressive specifications (`m3.material.io`, accessed 2026-12-31)
+and `androidx-main` HEAD (`35c039a510f61d107b3d6d3abc110e730960613d`, token
+version `41.1.19`), making the Expressive visual style the default while
+retaining baseline `standard` opt-ins where Material keeps baseline available:
+
+- `TextField`, `TextArea`, and `Select` (via shared `TextFieldChrome`):
+  - Add `appearance?: 'expressive' | 'standard'` (exported as
+    `TextFieldAppearance`, `TextAreaAppearance`, `SelectAppearance`),
+    defaulting to `'expressive'`.
+  - Expressive filled: `16px` (`cornerLarge`) container shape, `surfaceContainer`
+    fill (`errorContainer` on error, `0.1` opacity when disabled), no bottom
+    active indicator line, `onSurfaceVariant` label in rest and focus, `3px`
+    inset `primary`/`error` focus outline, hover/focus state layers, and `2px`
+    supporting-text gap.
+  - Expressive outlined: `16px` (`cornerLarge`) container shape, `transparent`
+    container, inside floating label matching filled row layout (no border
+    cutout notch or `8px` top margin), `1px` `outlineVariant` border (`error`
+    on error), `3px` inset `primary`/`error` focus outline, hover/focus state
+    layers, and `2px` supporting-text gap.
+  - Retain `appearance="standard"` for M3 baseline filled (bottom indicator) and
+    outlined (cutout notch) fields.
+  - Document and demonstrate connected text fields as a composition recipe
+    using scoped container-shape tokens (`16px` outer / `4px` inner corners,
+    `2px` gap, reverting to `16px` on error), matching M3 guidance.
+- `Chip`:
+  - Default `shape` for selectable (`filter` and `input`) chips to
+    `'expressive'` while retaining `shape="standard"` for baseline.
+  - Make people chips (`kind="input"` with `avatar` under `shape="expressive"`)
+    fully rounded (`cornerFull`) in both unselected and selected states.
+  - Resolve Expressive `input` selected leading icon color to
+    `onSecondaryContainer` and Expressive disabled unselected outline opacity
+    to `0.1` (`ChipsTokens` `41.1.19` / `m3.material.io`).
+  - Re-pin `Chip` tokens, conformance record, and executable source ledger to
+    `35c039a5…` (`41.1.19`), and update docs/examples to lead with Expressive
+    filter/input/people chips and note the M3 Expressive XS-button guidance for
+    assist and suggestion chips.
+- Record cross-component API, source-discrepancy (`m3.material.io` `16dp` vs.
+  AndroidX `TODO(b/448727879)` `12dp`), and breaking-default decisions in ADR
+  0046; update `docs/component-inventory.json`, `docs/TOKEN_PROVENANCE.md`,
+  conformance records, EN/JA docs, playground examples, and generated site
+  demos.
+
+Expected files: `src/internal/TextFieldChrome.tsx`,
+`src/components/TextField/{TextField.tsx,TextField.types.ts,TextField.css,index.ts}`,
+`src/components/TextArea/{TextArea.tsx,TextArea.types.ts,index.ts}`,
+`src/components/Select/{Select.tsx,Select.types.ts,index.ts}`,
+`src/components/Chip/{Chip.tsx,Chip.css}`,
+`src/tokens/defaults/{text-field.ts,chip.ts}`,
+`tests/components/{TextField,TextArea,Select,Chip}/*`,
+`playground/examples/{TextField,TextArea,Chip}.example.tsx`,
+`playground/styles.css`, `docs/component-inventory.json`,
+`docs/TOKEN_PROVENANCE.md`, `docs/adr/0046-expressive-text-field-and-chip-refresh.md`,
+`docs/components/{TextField,TextArea,Select,Chip}.md`,
+`docs/ja/components/{TextField,TextArea,Select,Chip}.md`, regenerated site
+demos, and this record.
+
+Acceptance checks:
+1. Unit, interaction, a11y, SSR/hydration, theme, CSS, type, and source-ledger
+   tests pass for `TextField`, `TextArea`, `Select`, and `Chip`.
+2. `npm run verify` passes all 14 aggregate gates (including bundle budgets,
+   CSS validation, docs, consumer fixtures, and site checks).
+3. `npm run build && npm run playground:build` and
+   `M3E_CHROMIUM_PATH=... npm run audit:rendering` pass in Chromium with visual
+   inspection in light/dark modes.
+4. `npm --prefix site run typecheck` and `npm run site:build` pass.
+
+### Verification record
+
+- Audited live `androidx-main` HEAD (`35c039a510f61d107b3d6d3abc110e730960613d`,
+  token version `41.1.19`) and rendered `m3.material.io/components/text-fields`
+  and `m3.material.io/components/chips` specifications (accessed 2026-12-31).
+- Added `appearance?: 'expressive' | 'standard'` (default `'expressive'`) to
+  `TextField`, `TextArea`, and `Select` via `TextFieldChrome`, plus optional
+  `prefix`, `suffix`, `counter`, and clickable icon-button support in
+  `leadingIcon`/`trailingIcon`, registering fourteen Expressive/anatomy
+  text-field tokens (`16px` `cornerLarge`, `surfaceContainer`,
+  `errorContainer`, `0.1` disabled container opacity over `onSurface`, `0.38`
+  Expressive disabled outline opacity, `outlineVariant`, `3px` inset `primary`
+  focus outline, `onSurface`/`onError` state layers, `onSurface`/
+  `onSurfaceVariant` affix colors, `2px` supporting-text top gap, and `16px`
+  supporting/counter gap). Documented connected text fields as a token-override
+  composition.
+- Defaulted selectable `Chip` (`filter` and `input`) to `shape="expressive"`,
+  added full-round (`cornerFull`) unselected people-chip geometry for `input`
+  chips with `avatar`, switched Expressive `input` selected leading icon color
+  to `onSecondaryContainer`, applied `0.1` opacity to Expressive flat
+  unselected disabled outlines and selected disabled containers, set Expressive
+  focus rings to `3px`, added the `0.16` dragged state layer alongside Level 4
+  elevation, aligned trailing-only Expressive filter leading padding to `16px`,
+  and updated the frozen `ChipsTokens` `41.1.19` ledger (40 declarations: 4
+  read / 36 unread).
+- Recorded ADR 0046, updated `docs/component-inventory.json`,
+  `docs/TOKEN_PROVENANCE.md`, conformance records, EN/JA component docs,
+  playground examples, and regenerated `site/demos/registry.tsx`.
+- Visual Chromium review (light/dark) caught a low-contrast disabled filled
+  Expressive container when mixing `surfaceContainer` at `0.1` over
+  `surface-container-low`; updated it to `onSurface` at `0.1` (matching
+  `FilledTextFieldTokens.DisabledContainerColor` and `m3.material.io`) and
+  re-verified both themes including prefix/suffix, counter, and interactive
+  clear `IconButton`.
+- Final `npm run verify` (all 14 gates, 241 test files / 1,738 tests, 1,912
+  generated custom properties, all bundle budgets passing without ceiling
+  changes), `npm run audit:rendering`, `npm --prefix site run typecheck`, and
+  `npm run site:build` (128/128 static pages) passed.
+
 ## T76 — Public README, npm metadata, and landing-site discoverability upgrades
 
 Status: complete

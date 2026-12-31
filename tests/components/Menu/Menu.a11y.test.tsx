@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import { cleanup, render, screen } from '@testing-library/react'
+import { cleanup, render, screen, within } from '@testing-library/react'
 import { createRef, useRef } from 'react'
 import { afterEach } from 'vitest'
 import { Menu } from '../../../src/components/Menu'
@@ -26,6 +26,36 @@ function Anchored() {
 }
 
 describe('Menu accessibility', () => {
+  it('names groups independently and describes items without changing their accessible names', () => {
+    const anchorRef = createRef<HTMLButtonElement>()
+    render(
+      <>
+        <button ref={anchorRef}>Actions</button>
+        <Menu
+          anchorRef={anchorRef}
+          open
+          groups={[
+            {
+              label: <strong>Document</strong>,
+              items: [{
+                value: 'share',
+                label: 'Share',
+                supportingText: <span>Copy a public link</span>,
+                leadingIcon: <span>Link icon</span>,
+              }],
+            },
+            { items: [{ value: 'wrap', label: 'Wrap text', checked: true }] },
+          ]}
+        />
+      </>,
+    )
+    const group = screen.getByRole('group', { name: 'Document' })
+    expect(within(group).getByRole('menuitem', { name: 'Share', description: 'Copy a public link' })).toBeDefined()
+    const unnamedGroup = screen.getByRole('group', { name: '' })
+    expect(unnamedGroup.hasAttribute('aria-labelledby')).toBe(false)
+    expect(within(unnamedGroup).getByRole('menuitemcheckbox', { name: 'Wrap text', checked: true })).toBeDefined()
+  })
+
   it('exposes role="menu" with role="menuitem" children in display order', () => {
     render(<Anchored />)
     const menu = screen.getByRole('menu')

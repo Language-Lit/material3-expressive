@@ -2,48 +2,50 @@
 
 Task: T24
 Status: conformant
-Reviewed: 2026-07-20
+Reviewed: 2026-12-31
 
 ## Primary references
 
 - Material Design FAB menu component guide, accessed 2026-07-20:
   <https://m3.material.io/components/fab/overview>
 - Pinned current AndroidX `FloatingActionButtonMenu.kt`, accessed
-  2026-07-20:
-  <https://android.googlesource.com/platform/frameworks/support/+/225f50d42bf0adeb2abf4b6109befb5ab6ce4efc/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/FloatingActionButtonMenu.kt>
+  2026-12-31:
+  <https://android.googlesource.com/platform/frameworks/support/+/35c039a510f61d107b3d6d3abc110e730960613d/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/FloatingActionButtonMenu.kt>
 - Pinned generated AndroidX `FabBaselineTokens`/`FabMenuBaselineTokens`,
   accessed 2026-07-20:
-  <https://android.googlesource.com/platform/frameworks/support/+/225f50d42bf0adeb2abf4b6109befb5ab6ce4efc/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/FabMenuBaselineTokens.kt>
+  <https://android.googlesource.com/platform/frameworks/support/+/35c039a510f61d107b3d6d3abc110e730960613d/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/FabMenuBaselineTokens.kt>
 - WAI-ARIA APG disclosure pattern guidance, accessed 2026-07-20:
   <https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/>
 
 Supported Material baseline: AndroidX Material 3 branch revision
-`225f50d42bf0adeb2abf4b6109befb5ab6ce4efc`.
+`35c039a510f61d107b3d6d3abc110e730960613d`.
 
 ## Anatomy and content
 
 - Two public components: `FabMenu` (`triggerLabel`, `icon`, `closeIcon`,
-  `expanded`/`defaultExpanded`/`onExpandedChange`, `children`) renders its
+  `size`, `colorStyle`, `expanded`/`defaultExpanded`/`onExpandedChange`, `children`) renders its
   own trigger FAB and positions `FabMenuItem` children in a column above
   it; `FabMenuItem` (`icon`, `children` as its label, `onClick`,
   `disabled`) is a pill-shaped row button.
 
 ## Variants, shape, color, and size
 
-- Trigger: `56×56dp` fixed size at both states (see Web-specific
-  deviations). Collapsed: `CornerLarge` (`16dp`) shape,
-  `primaryContainer`/`onPrimaryContainer`, `24dp` icon. Expanded:
-  `CornerFull` shape, `primary`/`onPrimary`, `20dp` icon.
-- Items: `56dp` height, fully round shape, `primaryContainer`/
-  `onPrimaryContainer`, `24dp` icon, `24dp` leading/trailing padding,
-  `8dp` icon-label gap.
+- Collapsed triggers use 56/80/96px containers and 24/28/36px icons at
+  `standard`, `medium`, and `large`. The corners map to `CornerLarge`,
+  `CornerLargeIncreased`, and `CornerExtraLarge` respectively.
+- Expanded triggers use a 56px circular container and a 20px close icon.
+- `colorStyle` selects the `primary`, `secondary`, or `tertiary` roles. Items
+  and collapsed triggers use the corresponding container/on-container colors.
+  The expanded trigger uses the base/on-base pair.
+- Items are 56px high and fully round, with Level 0 elevation, `TitleMedium`
+  labels, 24px icons and inline padding, and an 8px icon gap.
 
 ## States and motion
 
-- The trigger's shape/color/icon-size transition on
-  `--m3e-sys-motion-expressive-fast-spatial-*` (matching the source's
-  `MotionSchemeKeyTokens.FastSpatial` for the checked-progress
-  animation). Items reveal with a staggered fade+scale, the item closest
+- Trigger size and shape use FastSpatial. Trigger colors and icon crossfades
+  use FastEffects. The trigger and enabled items paint a rounded state
+  layer on hover, keyboard focus, and press. The trigger's Level 3 shadow
+  paints outside its border box. Items reveal with a staggered fade and scale, the item closest
   to the trigger animating first (`transition-delay` computed per item,
   matching the source's own bottom-up stagger direction, sourced from
   `MotionSchemeKeyTokens.SlowEffects` for the item-count stagger and
@@ -67,15 +69,6 @@ Supported Material baseline: AndroidX Material 3 branch revision
 - **Renders its own trigger FAB directly** rather than requiring a
   separately-composed toggle FAB — the inventory placeholder names only
   `FabMenu`/`FabMenuProps`, no second public toggle-FAB export.
-- **The trigger's size never changes.** Reading the actual sourced token
-  values (`FabBaselineTokens.ContainerHeight` and `FabMenuBaselineTokens
-  .CloseButtonContainerHeight` are both `56dp`), only shape, color, and
-  icon size morph — not the width/height interpolation the source's
-  generic `containerSize: (Float) -> Dp` callback API suggests it might
-  need. `trigger-shape-collapsed` (`16dp`, `CornerLarge`) is sourced from
-  `FloatingActionButtonMenu.kt`'s own internal `FabInitialCornerRadius`
-  constant, since the pinned source hasn't yet promoted it to a generated
-  token file.
 - **`icon`/`closeIcon` are both required props**, cross-faded by this
   component via CSS opacity — the source instead exposes a generic
   `Modifier.animateIcon` the caller must apply to their own conditionally
@@ -106,6 +99,6 @@ closest-to-trigger first, it is immediate under
 `forced-colors: active`, and collapse returns every slot to opacity 0 in all
 three.
 
-`FabMenu.css.test.ts` now asserts the slot declares no clipping overflow, and
-`scripts/audit-rendering.mjs` catches the general class — a shadowed child cut
+The item slots remain unclipped. T78 uses Level 0 for items and keeps the
+trigger shadow visible. `scripts/audit-rendering.mjs` catches the general class — a shadowed child cut
 by an ancestor that has no shape of its own — in a real browser.

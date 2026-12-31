@@ -46,6 +46,7 @@ describe('BottomSheet stylesheet contract', () => {
     expect(css).toMatch(
       /\[data-m3e-variant="modal"\]\[data-m3e-state="partiallyExpanded"\][\s\S]*?max-block-size:\s*50%/,
     )
+    expect(css).toContain('max-block-size: var(--m3e-bottom-sheet-partial-height)')
   })
 
   it('rests a standard sheet on the peek height rather than a maximum', () => {

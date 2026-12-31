@@ -1,78 +1,58 @@
 # ButtonGroup conformance
 
-Task: T23
+Task: T23, refreshed in T78
 Status: conformant
-Reviewed: 2026-07-20
+Reviewed: 2026-12-31
 
 ## Primary references
 
-- Material Design button groups component guide, accessed 2026-07-20:
+- Material Design button groups guide, accessed 2026-12-31:
   <https://m3.material.io/components/button-groups/overview>
-- Pinned current AndroidX `ButtonGroup.kt`, accessed 2026-07-20:
-  <https://android.googlesource.com/platform/frameworks/support/+/225f50d42bf0adeb2abf4b6109befb5ab6ce4efc/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/ButtonGroup.kt>
-- Pinned generated AndroidX `ButtonGroupSmallTokens`/
-  `ConnectedButtonGroupSmallTokens`, accessed 2026-07-20:
-  <https://android.googlesource.com/platform/frameworks/support/+/225f50d42bf0adeb2abf4b6109befb5ab6ce4efc/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/ButtonGroupSmallTokens.kt>
-- WAI-ARIA APG group/toolbar guidance, accessed 2026-07-20:
-  <https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/>
+- AndroidX Material 3 `ButtonGroup.kt`, accessed 2026-12-31:
+  <https://android.googlesource.com/platform/frameworks/support/+/35c039a510f61d107b3d6d3abc110e730960613d/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/ButtonGroup.kt>
+- AndroidX generated `StandardButtonGroupSmallTokens` and
+  `ConnectedButtonGroupSmallTokens`, accessed 2026-12-31:
+  <https://android.googlesource.com/platform/frameworks/support/+/35c039a510f61d107b3d6d3abc110e730960613d/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/>
+- WAI-ARIA APG menu button guidance, accessed 2026-12-31:
+  <https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/>
 
-Supported Material baseline: AndroidX Material 3 branch revision
-`225f50d42bf0adeb2abf4b6109befb5ab6ce4efc`.
+Supported Material baseline: AndroidX Material 3 revision
+`35c039a510f61d107b3d6d3abc110e730960613d`, token version v41.1.19.
 
-## Anatomy and content
+## Anatomy, shape, and motion
 
-- One public component: a `role="group"` row (overridable, e.g. to
-  `toolbar`) wrapping consumer-provided `children` — typically
-  `Button`/`IconButton` elements — with the sourced `BetweenSpace` gap.
+- The group renders consumer-provided children directly in a flex row. A
+  trailing `IconButton` triggers a portaled `Menu` when overflow items exist.
+- The standard row uses a 12px gap. CSS reads native press with `:has()` and
+  scales the pressed child and its immediate siblings using FastSpatial.
+- The connected row uses a 2px gap. Direct `Button` and `IconButton` children
+  have full outer corners, size-aware inner corners, and a full selected pill.
+  Pressing tightens the inner corners of enabled buttons. A lone button
+  retains full corners. The corners are logical and follow RTL automatically.
+- Resting/pressed inner corners are 8/4px for extra-small, small, and medium,
+  16/12px for large, and 20/16px for extra-large. Each child retains its own
+  size, color roles, and 48px minimum interactive target.
+- Connected corners use the child controls' shape transitions. The controls
+  and standard compression respect reduced motion. Forced colors and disabled
+  styling are owned by the children and the portaled menu.
 
-## Variants, shape, color, and size
+## Accessibility and rendering
 
-- No component-owned color or size scale — children carry their own
-  variant/size, exactly as the source expects callers to size their own
-  button-group items.
-- Only the source's *standard* (non-connected) treatment is covered. The
-  "connected" asymmetric pill/small-radius-middle variant is out of
-  scope for this task — `SegmentedButtonGroup` (T15) already serves the
-  connected single/multi-select row use case. See ADR 0023.
+- The default `group` role takes `aria-label` or `aria-labelledby`. Children
+  retain their native focus order and their own state and naming semantics.
+- The overflow button announces its name, menu relationship, and expansion.
+  Enter, Space, and Arrow Down open the menu and focus the first enabled
+  action. Menu keyboard navigation skips disabled items. Escape and ordinary
+  selection restore trigger focus. Tab continues in page order. An outside
+  click preserves its natural focus destination.
+- Checkable items use `menuitemcheckbox` and stay open while toggling.
+- The server renders deterministic trigger markup. The menu attaches to the
+  trigger after hydration and carries the provider theme into its portal.
 
-## States and motion
+## Web adaptations
 
-- Pressing a child grows it and compresses its immediate siblings via a
-  CSS `transform: scale()` pair reading each child's own native `:active`
-  state (`:has()`-based sibling selectors), transitioning on
-  `--m3e-sys-motion-expressive-fast-spatial-*` — the same
-  `MotionSchemeKeyTokens.FastSpatial` spec the source's own
-  `pressedAnimatable` uses.
-
-## Accessibility
-
-- `role="group"` by default (overridable); `aria-label`/`aria-labelledby`
-  provide the group's own accessible name. Every child remains
-  independently focusable via native tab order — `ButtonGroup` adds no
-  roving-tabindex or other custom keyboard model.
-
-## Web-specific deviations
-
-- **Plain `children`, not the source's `ButtonGroupScope` DSL.** The
-  source's `clickableItem`/`toggleableItem`/`customItem` builder and
-  `Modifier.weight`/`Modifier.animateWidth` scope functions have no React
-  equivalent (they rely on Compose's `Modifier` chaining); ordinary React
-  children are the idiomatic translation, matching every other layout
-  composite.
-- **No automatic overflow-into-a-dropdown-menu.** The source's overflow
-  behavior needs either a `ResizeObserver`-driven client-only measurement
-  effect or a reimplementation of its custom intrinsic-width
-  `MeasurePolicy`. Out of scope for this task; consumers needing overflow
-  can use `flex-wrap` or their own responsive logic. See ADR 0023.
-- **Press-compression is a CSS `transform: scale()` pair, not a real
-  reflow.** The source measures each child's actual width and shrinks/
-  grows the underlying layout box. A content-sized flex row has no free
-  space for `flex-grow` to redistribute against, so a literal
-  reflow-based port isn't practical in pure CSS; this project instead
-  reads native `:active` state via `:has()` and applies a visual scale
-  transform — a documented technique substitution, not a literal port of
-  the measured-width interaction.
-- No component-owned forced-colors styling: `ButtonGroup` renders no
-  visible fill of its own (only `display`/`gap`/`transform`), so there is
-  nothing here for forced-colors mode to override — children handle their
-  own forced-colors contrast independently.
+Buttons are ordinary React children. Consumers supply explicit overflow actions
+through `overflowItems` and can assign them dynamically for responsive layouts.
+Standard compression remains a visual CSS transform. Connected shapes cap
+the full corner token at half the child's visual height so CSS preserves the
+adjacent smaller corners while interpolating. See ADRs 0023 and 0047.
