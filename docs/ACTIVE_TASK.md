@@ -1,5 +1,38 @@
 # Active v1 task
 
+## T80 — Prepare and publish 1.3.0 release
+
+Status: complete
+Approved: 2027-01-01 (owner: "Ok. Let's push, and publish on npm. If there's even anything missing, let's do it too." + selected `1.3.0` on `latest`)
+Completed: 2027-01-01
+
+### Scope and acceptance
+
+Promote `@language-lit/material3-expressive` to `1.3.0` on npm's `latest` tag:
+
+- Bump `package.json`, `package-lock.json`, `site/package-lock.json`, and
+  `scripts/check-release.mjs` to `1.3.0`.
+- Update `docs/RELEASE_NOTES.md`, `docs/RELEASE_READINESS.md`, `README.md`
+  bundle-size summary, and site companion version references in
+  `site/content/{a2ui,mcp-apps}.ts` and `site/i18n/messages/a2ui.ts`.
+- Run `npm run verify` (all 14 gates), `npm run playground:build`,
+  `npm run audit:rendering`, `M3E_SITE_OFFLINE=1 npm run generate:site-symbols`,
+  and `npm run site:build`.
+- Commit, tag `v1.3.0`, push `main` and `v1.3.0` to `origin`, and publish
+  `@language-lit/material3-expressive@1.3.0` to npm (`latest`).
+
+Expected files: `package.json`, `package-lock.json`, `site/package-lock.json`,
+`scripts/check-release.mjs`, `docs/RELEASE_NOTES.md`,
+`docs/RELEASE_READINESS.md`, `docs/ACTIVE_TASK.md`, `README.md`,
+`site/content/a2ui.ts`, `site/content/mcp-apps.ts`, and
+`site/i18n/messages/a2ui.ts`.
+
+Acceptance checks:
+1. `npm run verify` passes all 14 gates (including `check:release` for `1.3.0` and `check:docs`).
+2. `M3E_SITE_OFFLINE=1 npm run generate:site-symbols` passes.
+3. `npm run audit:rendering` passes in headless Chrome with zero defects.
+4. `npm --prefix site run typecheck` and `npm run site:build` succeed.
+
 ## T79 — Surface experimental components on the documentation site with Experimental tags
 
 Status: complete

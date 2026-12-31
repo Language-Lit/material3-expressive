@@ -16,7 +16,7 @@ export const a2uiVersions = {
   catalog: 'https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json',
   webCore: '0.16.1',
   officialReact: '0.16.1',
-  designSystem: '1.3.0-rc.1',
+  designSystem: '1.3.0',
   react: '18 or 19',
 } as const
 
@@ -39,5 +39,5 @@ export const a2uiComponentMap: readonly { component: string; renders: string; no
   { component: 'CheckBox', renders: 'Checkbox', notes: 'Labeled.' },
   { component: 'ChoicePicker', renders: 'Radio, Checkbox, or filter Chip', notes: 'Exclusive or multiple selection, optional filter field.' },
   { component: 'Slider', renders: 'Slider', notes: 'Decimal precision follows the range; optional steps divisions.' },
-  { component: 'DateTimeInput', renders: 'DatePicker, TimePicker, or DateTimePicker', notes: 'Uses the Material picker capability in 1.3.0-rc.1, with a native compatibility fallback for the 1.2 peer line.' },
+  { component: 'DateTimeInput', renders: 'DatePicker, TimePicker, or DateTimePicker', notes: 'Uses the Material picker capability in 1.3.0, with a native compatibility fallback for the 1.2 peer line.' },
 ]

@@ -45,8 +45,8 @@ This is an independent community implementation of Google's design system.
   colors are built in, and every component is verified with a real Chromium
   rendering audit (`scripts/audit-rendering.mjs`) for shadows, hit targets, and
   state layers — not jsdom alone.
-- **Tracked bundle budgets.** ~107 kB gzipped JavaScript + ~55 kB gzipped
-  complete CSS (`~12.6 kB` gzipped for `tokens.css` alone) for the entire
+- **Tracked bundle budgets.** ~115 kB gzipped JavaScript + ~60 kB gzipped
+  complete CSS (`~13.5 kB` gzipped for `tokens.css` alone) for the entire
   41-component library, enforced in CI alongside packed Vite and Next.js SSR
   consumer fixtures.
 

@@ -1,5 +1,36 @@
 # Release-readiness audit
 
+## 1.3.0 — 2027-01-01
+
+Audit date: 2027-01-01
+
+Release: `@language-lit/material3-expressive@1.3.0`
+
+Rollback: `@language-lit/material3-expressive@0.3.0` (tag `v0.3.0`)
+Registry publication: not performed at the time of this audit; prepared for
+owner-approved publication under npm's `latest` tag.
+
+### Recommendation
+
+**GO for the owner-approved minor release.** Promotes the `1.3.0` release line
+to `latest` with the Expressive `TextField`/`TextArea`/`Select`/`Chip` refresh
+(T77), the full Material 3 Expressive conformance sweep across older components
+(T78), the `.m3e-text-field__input` caret-clipping fix, and the additive
+experimental picker families (`DatePicker`, `DateRangePicker`, `TimePicker`,
+`DateTimePicker`, surfaced on the documentation site with `Experimental` badges
+in T79). Existing exports, peer dependencies, and the four public package paths
+remain compatible; zero runtime dependencies remain.
+
+### Automated verification
+
+| Gate | Command | Result |
+| --- | --- | --- |
+| Aggregate verification | `npm run verify` | Pass: 14 gates, 241 files / 1,839 tests |
+| Release artifact and rollback | `npm run check:release` | Pass: `1.3.0` and `v0.3.0` rollback verified |
+| Rendering audit | `npm run audit:rendering` | Pass: zero geometry, target, shadow, or overlay defects |
+| Documentation site build | `npm run site:build` | Pass: 134/134 static pages exported; icon subset current |
+| Packed consumers | `npm run check:consumer-fixtures` | Pass: Vite and Next consumers against the packed tarball |
+
 ## 1.3.0-rc.1 — 2026-09-12
 
 Audit date: 2026-09-12

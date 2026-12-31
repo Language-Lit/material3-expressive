@@ -1,5 +1,62 @@
 # Release notes
 
+## 1.3.0 — 2027-01-01
+
+Status: minor release promoted to npm's `latest` tag. Retains the four public
+export paths (`.`, `./theme`, `./tokens`, `./styles.css`), peer dependencies
+(`react` and `react-dom` 18/19), and zero runtime dependencies.
+
+### Added
+
+- **Expressive `TextField`, `TextArea`, `Select`, and `Chip` refresh (T77, ADR 0046).**
+  Expressive 16px rounded container shapes, inside-container floating label rows,
+  updated focus outlines/state layers, and Expressive Chip shapes, color styles,
+  and container styling.
+- **Material 3 Expressive conformance sweep across the catalog (T78, ADR 0047).**
+  Aligned older components with `androidx-main` HEAD (`8c90393d7a`, token
+  version `41.1.19`) and published Material 3 Expressive specifications:
+  - **`Button`**: discriminated toggle mode (`toggle`, `selected`,
+    `defaultSelected`, `onSelectedChange`, `aria-pressed`, round↔square selected
+    shapes across XS–XL, selected/unselected color roles).
+  - **`ButtonGroup`**: `variant="connected"` (`2px` gap, asymmetric outer/inner
+    corner morphing across XS–XL) and `overflowItems` menu support.
+  - **`FloatingActionButton`**: all six `colorStyle` palettes
+    (`primaryContainer`, `secondaryContainer`, `tertiaryContainer`, `primary`,
+    `secondary`, `tertiary`).
+  - **`LoadingIndicator`**: `variant="contained"` (`48px` `primaryContainer`
+    circle with `38px` `onPrimaryContainer` morphing shape).
+  - **`Menu`**: Expressive default (`appearance`, `colorStyle="standard" | "vibrant"`,
+    grouped `groups`, `supportingText`, shaped items).
+  - **`NavigationBar`**, **`NavigationRail`**, and **`NavigationSuite`**:
+    horizontal/adaptive `itemLayout`, expandable standard/modal wide rail, and
+    `expandedNavigation="drawer" | "rail"`.
+  - **`FloatingToolbar`**: `layout="floating" | "docked"`, integrated `fab` slot,
+    and `scrollBehavior="none" | "exitAlways"` with `scrollContainer`.
+  - **Experimental pickers (`DatePicker`, `DateRangePicker`, `TimePicker`,
+    `DateTimePicker`)**: included as additive exports (inventory status remains
+    `experimental`, surfaced on the documentation site with `Experimental`
+    badges in EN and Japanese); `TimePicker` adds named `radiogroup` grouping
+    and Expressive `mode="scroll"`.
+
+### Fixed
+
+- **`TextField` / `TextArea`**: set `border-radius: 0` on `.m3e-text-field__input`
+  so the 16px outer container radius no longer clips the native text caret or
+  first glyph at the inline-start edge.
+- **`Button` & `SplitButton`**: corrected text-variant content color
+  (`primary`), `v41.1.19` disabled content color (`onSurface`), leading icon gap,
+  48px target vs. visual container heights (`extra-small` / `small`), and
+  trailing `border-box` geometry.
+- **`FabMenu`**: aligned item elevation (`level0`), `TitleMedium` item labels,
+  state layers, and trigger `size` / `colorStyle`.
+- **`Switch`**: animated thumb press with `FastSpatial` and added RTL-aware
+  pointer drag-to-toggle.
+- **`RangeSlider`**: resolved overlapping-thumb drags by drag direction once
+  slop is crossed (including RTL).
+- **`BottomSheet`**, **`WavyProgress`**, and **`DatePicker`**: half-content
+  modal `partiallyExpanded` height, smooth indeterminate↔determinate progress
+  crossfade, and year-toggle `navigationContentColor`.
+
 ## 1.3.0-rc.1 — 2026-09-12
 
 Status: prerelease on npm's `next` tag. `latest` remains `1.2.2`. This is an
