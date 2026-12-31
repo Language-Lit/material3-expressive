@@ -157,20 +157,29 @@ body {
   color: var(--m3e-sys-color-on-surface);
 }
 
-a {
-  color: var(--m3e-sys-color-primary);
-  text-underline-offset: 0.2em;
-  text-decoration-thickness: from-font;
-}
+/*
+ * Site element defaults live in `m3e.base` (below `m3e.components`) so they
+ * never override library component link colors, `outline: none` resets, or
+ * focus rings inside demos. The `:focus-visible` fallback also excludes M3E
+ * controls directly so inputs and buttons that draw focus on a wrapper or
+ * frame do not pick up a duplicate inner outline or `border-radius`.
+ */
+@layer m3e.base {
+  a {
+    color: var(--m3e-sys-color-primary);
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: from-font;
+  }
 
-a:hover {
-  text-decoration-thickness: 2px;
-}
+  a:hover {
+    text-decoration-thickness: 2px;
+  }
 
-:where(a, button, input, summary):focus-visible {
-  outline: 3px solid var(--m3e-sys-color-primary);
-  outline-offset: 2px;
-  border-radius: var(--m3e-sys-shape-corner-extra-small);
+  :where(a, button, input, summary):not([class*="m3e-"]):focus-visible {
+    outline: 3px solid var(--m3e-sys-color-primary);
+    outline-offset: 2px;
+    border-radius: var(--m3e-sys-shape-corner-extra-small);
+  }
 }
 
 /* ------------------------------------------------------------------ app bar */

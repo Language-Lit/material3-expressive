@@ -137,7 +137,11 @@
   .m3e-text-field__input {
     background: none;
     border: 0;
-    border-radius: inherit;
+    /* Keep the inner native control square: `.m3e-text-field__field` owns the
+       container rounding and clipping, whereas inheriting a 16px corner radius
+       onto a zero-padded `<input>`/`<textarea>` clips the text caret and first
+       glyph at the inline-start edge. */
+    border-radius: 0;
     box-sizing: border-box;
     caret-color: var(--m3e-comp-text-field-caret-color);
     color: inherit;

@@ -60,6 +60,8 @@ describe('TextField stylesheet contract', () => {
     expect(css).toContain('--m3e-text-field-end-space:')
     expect(css).toContain('grid-template-columns:')
     expect(inputRuleBody).toContain('grid-column: 2')
+    expect(inputRuleBody).toContain('border-radius: 0')
+    expect(inputRuleBody).not.toContain('border-radius: inherit')
     expect(inputRuleBody).toContain('padding-inline: 0')
     expect(leadingRegionBody).toContain(
       'var(--m3e-comp-text-field-minimum-interactive-target) +',
