@@ -58,17 +58,24 @@ const en = {
 
   // /components/
   componentsDescription:
-    'Every conformant component in the package, grouped by role. Only components that pass the release gates appear here.',
+    'Every conformant and experimental component in the package, grouped by role. Experimental previews are explicitly badged.',
   componentsListName: 'Material 3 Expressive React components',
-  componentsTitle: (count: number) => `${count} conformant components`,
+  componentsTitle: (conformantCount: number, experimentalCount: number) =>
+    experimentalCount > 0
+      ? `${conformantCount} conformant components · ${experimentalCount} experimental`
+      : `${conformantCount} conformant components`,
   componentsLede:
-    "A component appears here only after it passes the package's release gates. The list is generated from the same inventory that produces the supported-component matrix, so it cannot claim more than the library delivers.",
+    "Conformant components have passed every release gate. Experimental components are shipped previews that carry an explicit Experimental badge while their APIs and final visual matrix settle.",
   exportsCount: (count: number) => `${count} exports`,
   buildsOn: (names: string) => ` · builds on ${names}`,
-  componentsSummary: (count: number) => `All ${count} conformant components, grouped by role.`,
+  componentsSummary: (count: number) => `All ${count} published components, grouped by role.`,
 
   // /components/<name>/
   conformant: 'conformant',
+  experimental: 'Experimental',
+  experimentalNoticeTitle: 'Experimental component',
+  experimentalNoticeBody:
+    'This component is exported and ready to evaluate, but remains marked experimental in the inventory while final visual-matrix review and API refinements finish. Props or styling tokens may still evolve before promotion to conformant.',
   componentHeadline: (name: string) => `${name} — Material 3 Expressive for React`,
   componentFallback: (name: string) =>
     `${name} — anatomy, variants, states, accessibility, and tokens in the Material 3 Expressive React package.`,
@@ -164,15 +171,22 @@ export const shellMessages: Record<Locale, typeof en> = {
     guide: 'ガイド',
     sectionGuide: (section) => `${section}のガイド`,
     componentsDescription:
-      'パッケージ内の準拠済みコンポーネントを役割ごとに掲載します。リリースゲートに合格したコンポーネントのみ表示されます。',
+      'パッケージ内の準拠済みおよび実験的コンポーネントを役割ごとに掲載します。実験的プレビューには明示的なバッジが付いています。',
     componentsListName: 'Material 3 ExpressiveのReactコンポーネント',
-    componentsTitle: (count) => `準拠済みコンポーネント${count}件`,
+    componentsTitle: (conformantCount, experimentalCount) =>
+      experimentalCount > 0
+        ? `準拠済み${conformantCount}件・実験的${experimentalCount}件`
+        : `準拠済みコンポーネント${conformantCount}件`,
     componentsLede:
-      'コンポーネントは、パッケージのリリースゲートに合格してから掲載されます。この一覧はサポート対象コンポーネント表と同じインベントリから生成されるため、ライブラリが提供する範囲を超えて紹介することはありません。',
+      '準拠済みコンポーネントはすべてのリリースゲートに合格しています。実験的コンポーネントはプレビューとして提供されており、APIと最終検証が確定するまで「実験的」バッジ付きで区別されます。',
     exportsCount: (count) => `エクスポート${count}件`,
     buildsOn: (names) => ` · 使用するコンポーネント: ${names}`,
-    componentsSummary: (count) => `準拠済みコンポーネント${count}件を役割ごとに掲載しています。`,
+    componentsSummary: (count) => `公開中のコンポーネント${count}件を役割ごとに掲載しています。`,
     conformant: '準拠済み',
+    experimental: '実験的',
+    experimentalNoticeTitle: '実験的コンポーネント',
+    experimentalNoticeBody:
+      'このコンポーネントはすでにエクスポートされ試用できますが、最終的なビジュアル検証とAPI調整が完了するまでインベントリ上は実験的（experimental）扱いです。準拠済みへの昇格前にpropsやトークンが変更される場合があります。',
     componentHeadline: (name) => `${name} — Material 3 Expressive for React`,
     componentFallback: (name) =>
       `${name} — Material 3 Expressive Reactパッケージにおける構造、バリアント、状態、アクセシビリティ、トークン。`,

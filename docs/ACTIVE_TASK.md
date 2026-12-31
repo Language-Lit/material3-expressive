@@ -1,5 +1,71 @@
 # Active v1 task
 
+## T79 — Surface experimental components on the documentation site with Experimental tags
+
+Status: complete
+Approved: 2027-01-01 (owner: "You sure we shouldn't display experiemental ones too? Maybe under an experimental tag? ... Yes, let's do that.")
+Completed: 2027-01-01
+
+### Scope and acceptance
+
+Expose `experimental` inventory components (`DatePicker`, `TimePicker`,
+`DateTimePicker`, and any future `experimental` entries) on the documentation
+site (`m3e.language-lit.com`, EN and `/ja/`) with explicit visual and
+machine-readable `Experimental` labeling so visitors and evaluators can test
+them live without mistaking them for `conformant` stability claims:
+
+- Amend `docs/SPEC.md` §12 and `docs/adr/0028-in-repository-documentation-site.md`
+  to permit `experimental` inventory entries on the site when prominently
+  tagged as `Experimental` in navigation, catalog cards, page header/callout,
+  and `llms.txt`/`llms-full.txt`.
+- Update `scripts/generate-site-demos.mjs` and `scripts/check-site.mjs` so
+  both `conformant` and `experimental` components generate live demos and are
+  checked for English/Japanese docs and playground examples, while keeping
+  `planned` and `deprecated` components excluded.
+- Update `site/content/{inventory,navigation,search,site}.ts`,
+  `site/views/{ComponentsPage,ComponentPage}.tsx`, `site/ui/{Sidebar,MobileNav}.tsx`,
+  `site/i18n/messages/shell.ts`, `site/app/globals.css`, and
+  `site/app/{llms.txt,llms-full.txt}/route.ts`.
+- Add Japanese translations for `DatePicker`, `TimePicker`, and
+  `DateTimePicker` under `docs/ja/components/`.
+
+Expected files: `docs/ACTIVE_TASK.md`, `docs/SPEC.md`,
+`docs/adr/0028-in-repository-documentation-site.md`,
+`scripts/generate-site-demos.mjs`, `scripts/check-site.mjs`,
+`site/demos/registry.tsx`, `site/content/{inventory,navigation,search,site}.ts`,
+`site/views/{ComponentsPage,ComponentPage}.tsx`, `site/ui/{Sidebar,MobileNav}.tsx`,
+`site/i18n/messages/shell.ts`, `site/app/globals.css`,
+`site/app/{llms.txt,llms-full.txt}/route.ts`, and
+`docs/ja/components/{DatePicker,TimePicker,DateTimePicker}.md`.
+
+Acceptance checks:
+1. `npm run generate:site-demos` generates all 43 demos (40 conformant + 3 experimental).
+2. `npm run verify` passes all 14 gates (including `check:site`, `check:docs`, and unchanged core bundle budgets).
+3. `npm --prefix site run typecheck` and `npm run site:build` export all 134 static pages (including EN + JA routes for `DatePicker`, `TimePicker`, `DateTimePicker`).
+4. Chromium visual review confirms the `Experimental` badge and callout render cleanly in light and dark modes (EN + JA).
+
+### Verification record
+
+- Amended `docs/SPEC.md` §12 and `docs/adr/0028-in-repository-documentation-site.md`
+  Decision #4 to permit `experimental` inventory entries on the documentation
+  site when prominently tagged as `Experimental` in navigation, catalog cards,
+  page header/callout, search, and `llms.txt`/`llms-full.txt`, while keeping
+  `conformant` counts separate and `planned` components excluded.
+- Updated `scripts/generate-site-demos.mjs` and `scripts/check-site.mjs` and
+  regenerated `site/demos/registry.tsx` with all 43 demos (40 conformant + 3
+  experimental).
+- Updated `site/content/{inventory,navigation,search,site}.ts`,
+  `site/views/{ComponentsPage,ComponentPage}.tsx`, `site/ui/{Sidebar,MobileNav}.tsx`,
+  `site/i18n/messages/shell.ts`, `site/app/globals.css`, and
+  `site/app/{llms.txt,llms-full.txt}/route.ts`, and added Japanese translations
+  in `docs/ja/components/{DatePicker,TimePicker,DateTimePicker}.md`.
+- `npm --prefix site run typecheck`, `npm run verify` (all 14 gates, 241 test
+  files / 1,839 tests, `41 conformant + 3 experimental components, 43 site
+  demos`), and `npm run site:build` (134/134 static pages exported) all passed.
+- Chromium visual inspection confirmed `/components/`, `/components/TimePicker/`,
+  and `/ja/components/TimePicker/` render the `Experimental` badge and notice
+  cleanly in light and dark modes.
+
 ## T78 — Material 3 Expressive conformance sweep for older components
 
 Status: complete

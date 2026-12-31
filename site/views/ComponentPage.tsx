@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { readFile } from 'node:fs/promises'
-import { Text } from '@language-lit/material3-expressive'
-import { getComponent, getConformantComponents } from '../content/inventory'
+import { Surface, Text } from '@language-lit/material3-expressive'
+import { getComponent, getPublishedComponents, isExperimental } from '../content/inventory'
 import { componentDocPath } from '../content/docs'
 import { componentsWithoutExample, hasExample, readExampleSource } from '../content/examples'
 import { highlight } from '../content/highlight'
@@ -17,11 +17,12 @@ import { localeAlternates, localizePath, type Locale } from '../i18n/locales'
 import { componentsWithoutExampleText, shellMessages } from '../i18n/messages/shell'
 
 /**
- * One route per conformant component, and no others. The inventory is the only
- * input, so a component cannot be documented into existence here.
+ * One route per conformant or experimental component, and no others. The
+ * inventory is the only input, so a component cannot be documented into
+ * existence here.
  */
 export async function staticParams() {
-  const components = await getConformantComponents()
+  const components = await getPublishedComponents()
   return components.map((component) => ({ component: component.name }))
 }
 
@@ -47,6 +48,7 @@ export default async function ComponentPage({ locale, param: name }: { locale: L
   if (!component) notFound()
 
   const t = shellMessages[locale]
+  const experimental = isExperimental(component)
   const pathname = `/components/${component.name}/`
   const markdown = await readFile(componentDocPath(locale, component.name), 'utf8')
   const { body } = stripLeadingHeading(markdown)
@@ -88,7 +90,13 @@ export default async function ComponentPage({ locale, param: name }: { locale: L
       <article>
         <div className="page-head">
           <span className="page-head__eyebrow">
-            {t.kinds[component.kind]} · {t.conformant}
+            <span>{t.kinds[component.kind]}</span>
+            <span>·</span>
+            {experimental ? (
+              <span className="status-badge">{t.experimental}</span>
+            ) : (
+              <span>{t.conformant}</span>
+            )}
           </span>
           <Text
             as="h1"
@@ -106,6 +114,23 @@ export default async function ComponentPage({ locale, param: name }: { locale: L
             ))}
           </div>
         </div>
+
+        {experimental && (
+          <Surface
+            as="aside"
+            color="tertiary-container"
+            shape="large"
+            className="status-banner"
+            aria-label={t.experimentalNoticeTitle}
+          >
+            <Text as="p" variant="titleSmall" emphasis="emphasized" className="status-banner__title">
+              {t.experimentalNoticeTitle}
+            </Text>
+            <Text as="p" variant="bodyMedium" className="status-banner__body">
+              {t.experimentalNoticeBody}
+            </Text>
+          </Surface>
+        )}
 
         {exampleSource ? (
           <DemoFrame

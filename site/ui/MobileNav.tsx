@@ -47,10 +47,11 @@ export function MobileNav({ groups }: { groups: NavigationGroup[] }) {
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="sidebar__link"
+                      className={link.badge ? 'sidebar__link sidebar__link--badged' : 'sidebar__link'}
                       aria-current={pathname === link.href ? 'page' : undefined}
                     >
-                      {link.label}
+                      <span>{link.label}</span>
+                      {link.badge && <span className="status-badge status-badge--compact">{link.badge}</span>}
                     </Link>
                   </li>
                 ))}

@@ -487,6 +487,13 @@ a:hover {
   line-height: 1.4;
 }
 
+.sidebar__link--badged {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
 /* Bar links are single words or short phrases; wrapping split them mid-word
    ("AG-" / "UI", "コンポーネン" / "ト") once the language switch joined the
    bar. The brand name, which truncates, gives up the space instead. */
@@ -820,8 +827,22 @@ a:hover {
   block-size: 100%;
 }
 
-.catalog__card:hover .catalog__name {
+.catalog__card:hover .catalog__card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.catalog__name {
   color: var(--m3e-sys-color-primary);
+}
+
+.catalog__card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
 }
 
 .catalog__name {
@@ -1042,11 +1063,48 @@ a:hover {
 }
 
 .page-head__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
   font-family: var(--site-mono);
   font-size: 0.6875rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--m3e-sys-color-on-surface-variant);
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.14rem 0.5rem;
+  border-radius: var(--m3e-sys-shape-corner-full);
+  background: var(--m3e-sys-color-tertiary-container);
+  color: var(--m3e-sys-color-on-tertiary-container);
+  font-family: var(--site-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.status-badge--compact {
+  padding: 0.08rem 0.4rem;
+  font-size: 0.625rem;
+}
+
+.status-banner {
+  display: grid;
+  gap: 0.25rem;
+  margin-block-end: 1.5rem;
+  padding: 1rem 1.25rem;
+}
+
+.status-banner__title,
+.status-banner__body {
+  margin: 0;
 }
 
 .page-head__title {

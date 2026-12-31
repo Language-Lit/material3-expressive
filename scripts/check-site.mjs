@@ -46,9 +46,12 @@ const experimental = inventory.components
   .filter((component) => component.status === 'experimental')
   .map((component) => component.name)
   .sort((left, right) => left.localeCompare(right))
+const publishedComponents = [...conformant, ...experimental].sort((left, right) =>
+  left.localeCompare(right),
+)
 
 // ---------------------------------------------------------------------------
-// 1. The site presents exactly the conformant surface, and never more.
+// 1. The site presents exactly the conformant and experimental surface.
 // ---------------------------------------------------------------------------
 
 const componentRoute = path.join(siteRoot, 'app/(en)/components/[component]/page.tsx')
@@ -56,9 +59,9 @@ if (!(await exists(componentRoute))) {
   errors.push('Missing site/app/(en)/components/[component]/page.tsx')
 }
 
-for (const name of conformant) {
+for (const name of publishedComponents) {
   if (!(await exists(path.join(componentDocsRoot, `${name}.md`)))) {
-    errors.push(`Conformant component has no documentation page: docs/components/${name}.md`)
+    errors.push(`Published component has no documentation page: docs/components/${name}.md`)
   }
 }
 
@@ -76,7 +79,7 @@ for (const locale of translatedLocales) {
   }
   const published = [
     ...publishedGuides,
-    ...conformant.map((name) => `components/${name}.md`),
+    ...publishedComponents.map((name) => `components/${name}.md`),
   ]
   for (const file of published) {
     if (!(await exists(path.join(root, 'docs', locale, file)))) {
@@ -99,9 +102,7 @@ for (const redirect of redirects) {
 }
 
 // ---------------------------------------------------------------------------
-// 2. Every conformant component has a demo, or a recorded reason it cannot.
-// Experimental examples may remain in the source playground while promotion
-// evidence is gathered; the generated site registry still filters them out.
+// 2. Every conformant or experimental component has a demo, or an exemption.
 // ---------------------------------------------------------------------------
 
 const exampleNames = (await readdir(examplesRoot))
@@ -109,7 +110,7 @@ const exampleNames = (await readdir(examplesRoot))
   .map((entry) => entry.replace('.example.tsx', ''))
 
 for (const name of exampleNames) {
-  if (!conformant.includes(name) && !experimental.includes(name)) {
+  if (!publishedComponents.includes(name)) {
     errors.push(
       `playground/examples/${name}.example.tsx has neither a conformant nor experimental ` +
         'inventory entry',
@@ -125,12 +126,12 @@ if (!exemptedBlock) {
   errors.push('Could not read componentsWithoutExample from site/content/examples.ts')
 } else {
   const exempted = [...exemptedBlock[1].matchAll(/^\s{2}(\w+):/gm)].map((match) => match[1])
-  const undemonstrated = conformant.filter((name) => !exampleNames.includes(name))
+  const undemonstrated = publishedComponents.filter((name) => !exampleNames.includes(name))
 
   for (const name of undemonstrated) {
     if (!exempted.includes(name)) {
       errors.push(
-        `${name} is conformant but has no playground example and no recorded exemption. ` +
+        `${name} is published on the site but has no playground example and no recorded exemption. ` +
           `Add playground/examples/${name}.example.tsx, or record why it cannot exist in ` +
           'site/content/examples.ts.',
       )
@@ -138,8 +139,8 @@ if (!exemptedBlock) {
   }
 
   for (const name of exempted) {
-    if (!conformant.includes(name)) {
-      errors.push(`${name} is exempted from having a demo but is not a conformant component`)
+    if (!publishedComponents.includes(name)) {
+      errors.push(`${name} is exempted from having a demo but is not a published component`)
     } else if (exampleNames.includes(name)) {
       errors.push(
         `${name} is exempted from having a demo but playground/examples/${name}.example.tsx exists`,
@@ -361,8 +362,7 @@ if (errors.length > 0) {
 }
 
 process.stdout.write(
-  `Site checks passed: ${conformant.length} conformant components, ` +
-    `${conformant.filter((name) => exampleNames.includes(name)).length} site demos, ` +
-    `${experimental.filter((name) => exampleNames.includes(name)).length} experimental ` +
-    'playground examples, export map respected\n',
+  `Site checks passed: ${conformant.length} conformant + ${experimental.length} experimental components, ` +
+    `${publishedComponents.filter((name) => exampleNames.includes(name)).length} site demos, ` +
+    'export map respected\n',
 )

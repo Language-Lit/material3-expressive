@@ -4,6 +4,8 @@ import { Surface, Text } from '@language-lit/material3-expressive'
 import {
   getComponentsByKind,
   getConformantComponents,
+  getPublishedComponents,
+  isExperimental,
   type ComponentKind,
 } from '../content/inventory'
 import { DocsShell } from '../ui/DocsShell'
@@ -53,10 +55,12 @@ const kindMarks: Record<
 
 export default async function ComponentsPage({ locale }: { locale: Locale }) {
   const t = shellMessages[locale]
-  const [groups, all] = await Promise.all([
+  const [groups, conformant, all] = await Promise.all([
     getComponentsByKind(locale),
     getConformantComponents(),
+    getPublishedComponents(),
   ])
+  const experimentalCount = all.length - conformant.length
 
   return (
     <DocsShell locale={locale}>
@@ -85,7 +89,7 @@ export default async function ComponentsPage({ locale }: { locale: Locale }) {
       <div className="page-head">
         <span className="page-head__eyebrow">{t.components}</span>
         <Text as="h1" variant="displaySmall" emphasis="emphasized" className="page-head__title">
-          {t.componentsTitle(all.length)}
+          {t.componentsTitle(conformant.length, experimentalCount)}
         </Text>
         <Text as="p" variant="bodyLarge">
           {t.componentsLede}
@@ -120,7 +124,12 @@ export default async function ComponentsPage({ locale }: { locale: Locale }) {
                     shape="large-increased"
                   >
                     <Link href={localizePath(locale, `/components/${component.name}/`)} className="catalog__card">
-                      <span className="catalog__name">{component.name}</span>
+                      <span className="catalog__card-head">
+                        <span className="catalog__name">{component.name}</span>
+                        {isExperimental(component) && (
+                          <span className="status-badge">{t.experimental}</span>
+                        )}
+                      </span>
                       <span className="catalog__meta">
                         {t.exportsCount(component.publicExports.length)}
                         {component.dependencies.length > 0 &&

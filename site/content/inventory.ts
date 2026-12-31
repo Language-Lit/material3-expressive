@@ -35,9 +35,8 @@ async function load(): Promise<Inventory> {
 }
 
 /**
- * The site's component surface. Only `conformant` entries are routable: the
- * inventory is the single authority for what this package advertises, and
- * SPEC.md §4 forbids presenting anything beyond it.
+ * The stable, conformant component surface. Used where the site reports the
+ * package's conformant support count (such as the home page and Open Graph card).
  */
 export async function getConformantComponents(): Promise<InventoryComponent[]> {
   const { components } = await load()
@@ -46,8 +45,24 @@ export async function getConformantComponents(): Promise<InventoryComponent[]> {
     .sort((left, right) => left.name.localeCompare(right.name))
 }
 
+/**
+ * The full site-published component surface: `conformant` components plus
+ * `experimental` previews that carry a visible Experimental badge and notice
+ * (SPEC.md §12, ADR 0028 amended in T79). `planned` components stay excluded.
+ */
+export async function getPublishedComponents(): Promise<InventoryComponent[]> {
+  const { components } = await load()
+  return components
+    .filter((component) => component.status === 'conformant' || component.status === 'experimental')
+    .sort((left, right) => left.name.localeCompare(right.name))
+}
+
+export function isExperimental(component: Pick<InventoryComponent, 'status'>): boolean {
+  return component.status === 'experimental'
+}
+
 export async function getComponent(name: string): Promise<InventoryComponent | undefined> {
-  const components = await getConformantComponents()
+  const components = await getPublishedComponents()
   return components.find((component) => component.name === name)
 }
 
@@ -67,7 +82,7 @@ export const kindLabels: Record<ComponentKind, string> = shellMessages[defaultLo
 export async function getComponentsByKind(locale: Locale = defaultLocale): Promise<
   { kind: ComponentKind; label: string; components: InventoryComponent[] }[]
 > {
-  const components = await getConformantComponents()
+  const components = await getPublishedComponents()
   return kindOrder
     .map((kind) => ({
       kind,

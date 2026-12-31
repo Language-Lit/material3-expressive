@@ -49,9 +49,13 @@ divergence.
    component fact of its own. Routes and conformance status come from
    `component-inventory.json`, contract prose from `docs/components/`, and live
    demonstrations and their displayed source from `playground/examples/`.
-   `check-site.mjs` fails the build when a `conformant` component has no route or
-   a route has no `conformant` entry, so the site cannot advertise past the
-   matrix that §4 governs.
+   `check-site.mjs` fails the build when a `conformant` or `experimental`
+   component has no route/docs or a route has no matching inventory entry.
+   (Amended in T79: `experimental` components may be published alongside
+   `conformant` ones so visitors can evaluate shipped previews live, provided
+   they carry prominent `Experimental` tags and an explicit stability notice in
+   navigation, the catalog, page headers, and machine-readable indexes;
+   `planned` components remain excluded and `conformant` counts stay separate.)
 
 5. The site's interface is built from the library's own public components and
    ships no third-party UI, styling, or component dependency. A design system

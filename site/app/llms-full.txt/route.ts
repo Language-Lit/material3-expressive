@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
-import { getConformantComponents } from '../../content/inventory'
+import { getPublishedComponents, isExperimental } from '../../content/inventory'
 import { docPages, readDocSource } from '../../content/docs'
 import { componentDocsRoot } from '../../content/paths'
 import { absoluteUrl, packageName, siteName } from '../../content/site'
@@ -20,7 +20,7 @@ import { absoluteUrl, packageName, siteName } from '../../content/site'
 export const dynamic = 'force-static'
 
 export async function GET() {
-  const components = await getConformantComponents()
+  const components = await getPublishedComponents()
 
   const sections: string[] = [
     `# ${siteName}`,
@@ -54,6 +54,7 @@ export async function GET() {
       `# ${component.name}`,
       '',
       `Source: ${absoluteUrl(`/components/${component.name}/`)}`,
+      `Status: ${isExperimental(component) ? 'experimental' : 'conformant'}`,
       `Exports: ${component.publicExports.join(', ')}`,
       '',
       markdown.trim(),

@@ -5,10 +5,9 @@ import { usePathname } from 'next/navigation'
 import { useLocale } from '../i18n/useLocale'
 import { shellMessages } from '../i18n/messages/shell'
 
-export interface SidebarGroup {
-  label: string
-  links: { label: string; href: string }[]
-}
+import type { NavigationGroup } from '../content/navigation'
+
+export type SidebarGroup = NavigationGroup
 
 export function Sidebar({ groups }: { groups: SidebarGroup[] }) {
   const pathname = usePathname()
@@ -32,10 +31,11 @@ export function Sidebar({ groups }: { groups: SidebarGroup[] }) {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="sidebar__link"
+                  className={link.badge ? 'sidebar__link sidebar__link--badged' : 'sidebar__link'}
                   aria-current={pathname === link.href ? 'page' : undefined}
                 >
-                  {link.label}
+                  <span>{link.label}</span>
+                  {link.badge && <span className="status-badge status-badge--compact">{link.badge}</span>}
                 </Link>
               </li>
             ))}

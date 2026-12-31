@@ -1,5 +1,5 @@
 import { mcpAppsDescription } from '../../content/mcp-apps'
-import { getComponentsByKind } from '../../content/inventory'
+import { getComponentsByKind, isExperimental } from '../../content/inventory'
 import { a2uiDocPages, agUiDocPages, mcpAppsDocPages, docPages } from '../../content/docs'
 import { componentLead } from '../../content/summaries'
 import { agUiDescription } from '../../content/ag-ui'
@@ -27,14 +27,18 @@ export const dynamic = 'force-static'
 
 export async function GET() {
   const groups = await getComponentsByKind()
-  const total = groups.reduce((sum, group) => sum + group.components.length, 0)
+  const all = groups.flatMap((group) => group.components)
+  const conformantCount = all.filter((component) => !isExperimental(component)).length
+  const experimentalCount = all.length - conformantCount
 
   const lines: string[] = [
     `# ${siteName}`,
     '',
     `> ${packageName} is a React implementation of Google's Material 3`,
     `> Expressive design system derived directly from pinned AndroidX Jetpack`,
-    `> Compose tokens and spring physics: ${total} conformant components with`,
+    `> Compose tokens and spring physics: ${conformantCount} conformant components` +
+      (experimentalCount > 0 ? ` (plus ${experimentalCount} experimental previews)` : '') +
+      ' with',
     '> native web semantics, precompiled CSS, typed theme and token APIs, and',
     '> zero runtime dependencies. It supports React 18 and 19, server rendering,',
     '> light/dark/system color modes, and official-protocol companions for',
@@ -78,9 +82,10 @@ export async function GET() {
       // a line that says "anatomy, variants, states" for all thirty-two of them
       // costs a reader the entire distinction between one component and the next.
       const summary = await componentLead(component.name)
+      const statusTag = isExperimental(component) ? '[Experimental] ' : ''
       lines.push(
         `- [${component.name}](${absoluteUrl(`/components/${component.name}/`)}): ` +
-          `${summary} ` +
+          `${statusTag}${summary} ` +
           `Exports ${component.publicExports.join(', ')}.`,
       )
     }

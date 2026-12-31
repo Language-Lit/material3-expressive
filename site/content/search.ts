@@ -1,5 +1,5 @@
 import { readFile } from 'node:fs/promises'
-import { getConformantComponents } from './inventory'
+import { getPublishedComponents, isExperimental } from './inventory'
 import { componentDocPath, docPageCopy, docPages, localizedDocPath } from './docs'
 import { localizePath, type Locale } from '../i18n/locales'
 import { shellMessages } from '../i18n/messages/shell'
@@ -39,18 +39,26 @@ function firstParagraph(source: string): string {
  * page rather than full document text.
  */
 export async function buildSearchIndex(locale: Locale): Promise<SearchEntry[]> {
-  const components = await getConformantComponents()
+  const components = await getPublishedComponents()
   const t = shellMessages[locale]
 
   const componentEntries = await Promise.all(
     components.map(async (component): Promise<SearchEntry> => {
       const source = await readFile(componentDocPath(locale, component.name), 'utf8')
       const excerpt = firstParagraph(source)
+      const experimental = isExperimental(component)
       return {
         title: component.name,
         href: localizePath(locale, `/components/${component.name}/`),
-        group: t.kinds[component.kind],
-        terms: [component.name, ...component.publicExports, excerpt]
+        group: experimental
+          ? `${t.kinds[component.kind]} · ${t.experimental}`
+          : t.kinds[component.kind],
+        terms: [
+          component.name,
+          ...component.publicExports,
+          ...(experimental ? ['experimental', t.experimental] : []),
+          excerpt,
+        ]
           .join(' ')
           .toLowerCase(),
         excerpt,

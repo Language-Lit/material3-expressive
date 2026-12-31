@@ -19,6 +19,8 @@ import { CarouselExample } from '@examples/Carousel.example'
 import { CheckboxExample } from '@examples/Checkbox.example'
 import { ChipExample } from '@examples/Chip.example'
 import { CircularProgressExample } from '@examples/CircularProgress.example'
+import { DatePickerExample } from '@examples/DatePicker.example'
+import { DateTimePickerExample } from '@examples/DateTimePicker.example'
 import { DialogExample } from '@examples/Dialog.example'
 import { DividerExample } from '@examples/Divider.example'
 import { FabMenuExample } from '@examples/FabMenu.example'
@@ -47,6 +49,7 @@ import { TabsExample } from '@examples/Tabs.example'
 import { TextExample } from '@examples/Text.example'
 import { TextAreaExample } from '@examples/TextArea.example'
 import { TextFieldExample } from '@examples/TextField.example'
+import { TimePickerExample } from '@examples/TimePicker.example'
 import { TooltipExample } from '@examples/Tooltip.example'
 import { WavyProgressExample } from '@examples/WavyProgress.example'
 
@@ -61,6 +64,8 @@ export const demoRegistry: Record<string, ComponentType> = {
   Checkbox: CheckboxExample,
   Chip: ChipExample,
   CircularProgress: CircularProgressExample,
+  DatePicker: DatePickerExample,
+  DateTimePicker: DateTimePickerExample,
   Dialog: DialogExample,
   Divider: DividerExample,
   FabMenu: FabMenuExample,
@@ -89,6 +94,7 @@ export const demoRegistry: Record<string, ComponentType> = {
   Text: TextExample,
   TextArea: TextAreaExample,
   TextField: TextFieldExample,
+  TimePicker: TimePickerExample,
   Tooltip: TooltipExample,
   WavyProgress: WavyProgressExample,
 }

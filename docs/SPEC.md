@@ -576,8 +576,10 @@ documentation site that renders it. The site is a consumer of the package, not a
 second source of truth: it derives its component routes from
 `component-inventory.json`, its contract prose from `docs/components/`, and its
 live demonstrations from the playground examples. A component fact stated on the
-site but not in this repository is a defect in the site, and the site MUST NOT
-present a component the inventory does not mark `conformant`.
+site but not in this repository is a defect in the site. The site MUST NOT
+present a `planned` component, and any `experimental` component presented on the
+site MUST carry a prominent `Experimental` badge and notice distinguishing it
+from `conformant` components (ADR 0028, amended in T79).
 
 ## 13. Package migration and release sequence
 

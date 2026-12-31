@@ -11,15 +11,16 @@ export const registryPath = path.join(root, 'site/demos/registry.tsx')
 /**
  * Builds the site's demo registry from the component inventory.
  *
- * The registry maps a conformant component to the playground example that
- * demonstrates it. It is generated rather than hand-maintained so a component
- * cannot be added to the inventory and silently omitted from the site, and so
- * the site never names an example that does not exist.
+ * The registry maps every site-published (`conformant` or `experimental`)
+ * component to the playground example that demonstrates it. It is generated
+ * rather than hand-maintained so a component cannot be added to the inventory
+ * and silently omitted from the site, and so the site never names an example
+ * that does not exist.
  */
 export async function buildRegistrySource() {
   const inventory = JSON.parse(await readFile(inventoryPath, 'utf8'))
-  const conformant = inventory.components
-    .filter((component) => component.status === 'conformant')
+  const published = inventory.components
+    .filter((component) => component.status === 'conformant' || component.status === 'experimental')
     .map((component) => component.name)
     .sort((left, right) => left.localeCompare(right))
 
@@ -29,7 +30,7 @@ export async function buildRegistrySource() {
       .map((entry) => entry.replace('.example.tsx', '')),
   )
 
-  const demonstrated = conformant.filter((name) => examples.has(name))
+  const demonstrated = published.filter((name) => examples.has(name))
 
   const imports = demonstrated
     .map((name) => `import { ${name}Example } from '@examples/${name}.example'`)

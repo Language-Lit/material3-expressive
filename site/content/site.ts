@@ -1,5 +1,5 @@
 import { mcpAppsDescription } from './mcp-apps'
-import { getConformantComponents } from './inventory'
+import { getConformantComponents, getPublishedComponents } from './inventory'
 import { docPages } from './docs'
 import { agUiDescription } from './ag-ui'
 import { a2uiDescription } from './a2ui'
@@ -90,7 +90,11 @@ export interface SiteRoute {
  * URL table that drifts the moment a component ships.
  */
 export async function getSiteRoutes(): Promise<SiteRoute[]> {
-  const components = await getConformantComponents()
+  const [conformant, components] = await Promise.all([
+    getConformantComponents(),
+    getPublishedComponents(),
+  ])
+  const experimentalCount = components.length - conformant.length
 
   return [
     {
@@ -135,7 +139,9 @@ export async function getSiteRoutes(): Promise<SiteRoute[]> {
     {
       path: '/components/',
       title: 'Components',
-      summary: `All ${components.length} conformant components, grouped by role.`,
+      summary: experimentalCount > 0
+        ? `All ${conformant.length} conformant and ${experimentalCount} experimental components, grouped by role.`
+        : `All ${conformant.length} conformant components, grouped by role.`,
       priority: 0.9,
       source: 'site/views/ComponentsPage.tsx',
     },

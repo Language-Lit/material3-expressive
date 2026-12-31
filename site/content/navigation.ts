@@ -1,11 +1,17 @@
-import { getComponentsByKind } from './inventory'
+import { getComponentsByKind, isExperimental } from './inventory'
 import { a2uiDocPages, agUiDocPages, mcpAppsDocPages, docPages, docPageCopy, type DocPage } from './docs'
 import { localizePath, type Locale } from '../i18n/locales'
 import { shellMessages } from '../i18n/messages/shell'
 
+export interface NavigationLink {
+  label: string
+  href: string
+  badge?: string
+}
+
 export interface NavigationGroup {
   label: string
-  links: { label: string; href: string }[]
+  links: NavigationLink[]
 }
 
 /**
@@ -16,7 +22,10 @@ export interface NavigationGroup {
 export async function buildNavigationGroups(locale: Locale): Promise<NavigationGroup[]> {
   const byKind = await getComponentsByKind(locale)
   const t = shellMessages[locale]
-  const guide = (page: DocPage) => ({ label: docPageCopy(page, locale).title, href: `/docs/${page.slug}/` })
+  const guide = (page: DocPage): NavigationLink => ({
+    label: docPageCopy(page, locale).title,
+    href: `/docs/${page.slug}/`,
+  })
   const groups: NavigationGroup[] = [
     {
       label: t.guides,
@@ -51,6 +60,7 @@ export async function buildNavigationGroups(locale: Locale): Promise<NavigationG
       links: group.components.map((component) => ({
         label: component.name,
         href: `/components/${component.name}/`,
+        ...(isExperimental(component) ? { badge: t.experimental } : {}),
       })),
     })),
   ]
