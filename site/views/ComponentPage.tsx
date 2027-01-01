@@ -7,7 +7,6 @@ import { componentDocPath } from '../content/docs'
 import { componentsWithoutExample, hasExample, readExampleSource } from '../content/examples'
 import { highlight } from '../content/highlight'
 import { renderMarkdown, stripLeadingHeading } from '../content/markdown'
-import { DocsShell } from '../ui/DocsShell'
 import { DemoFrame } from '../ui/DemoFrame'
 import { Prose } from '../ui/Prose'
 import { StructuredData, breadcrumbList } from '../ui/StructuredData'
@@ -59,7 +58,7 @@ export default async function ComponentPage({ locale, param: name }: { locale: L
   const summary = await componentLead(component.name, locale)
 
   return (
-    <DocsShell locale={locale}>
+    <>
       <StructuredData
         data={{
           '@context': 'https://schema.org',
@@ -149,6 +148,6 @@ export default async function ComponentPage({ locale, param: name }: { locale: L
 
         <Prose html={html} />
       </article>
-    </DocsShell>
+    </>
   )
 }

@@ -8,7 +8,6 @@ import {
   isExperimental,
   type ComponentKind,
 } from '../content/inventory'
-import { DocsShell } from '../ui/DocsShell'
 import { ShapeGlyph } from '../ui/ShapeField'
 import type { ShapeName } from '../theme/shapes'
 import { StructuredData, breadcrumbList } from '../ui/StructuredData'
@@ -63,7 +62,7 @@ export default async function ComponentsPage({ locale }: { locale: Locale }) {
   const experimentalCount = all.length - conformant.length
 
   return (
-    <DocsShell locale={locale}>
+    <>
       {/*
        * The catalogue as data, not just as links. A retrieval system asking
        * "which components does this library ship" gets the full list and each
@@ -143,6 +142,6 @@ export default async function ComponentsPage({ locale }: { locale: Locale }) {
           )
         })}
       </div>
-    </DocsShell>
+    </>
   )
 }

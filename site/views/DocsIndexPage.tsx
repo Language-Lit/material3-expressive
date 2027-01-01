@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Surface, Text } from '@language-lit/material3-expressive'
 import { a2uiDocPages, agUiDocPages, mcpAppsDocPages, docPageCopy, docPages } from '../content/docs'
-import { DocsShell } from '../ui/DocsShell'
 import { StructuredData, breadcrumbList } from '../ui/StructuredData'
 import { absoluteUrl, openGraphFor } from '../content/site'
 import { localeAlternates, localizePath, type Locale } from '../i18n/locales'
@@ -21,7 +20,7 @@ export function pageMetadata(locale: Locale): Metadata {
 export default function DocsIndexPage({ locale }: { locale: Locale }) {
   const t = shellMessages[locale]
   return (
-    <DocsShell locale={locale}>
+    <>
       <StructuredData
         data={{
           '@context': 'https://schema.org',
@@ -102,6 +101,6 @@ export default function DocsIndexPage({ locale }: { locale: Locale }) {
         <div className="page-head"><Text as="h2" variant="headlineMedium" id="mcp-apps-guides">MCP Apps</Text><Text as="p" variant="bodyLarge">{t.docsIndexMcpApps}</Text></div>
         <div className="catalog__grid">{mcpAppsDocPages.map((page) => <Surface key={page.slug} as="article" color="surface-container-low" shape="large"><Link href={localizePath(locale, `/docs/${page.slug}/`)} className="catalog__card"><span className="catalog__name">{docPageCopy(page, locale).title}</span><span className="claim__body">{docPageCopy(page, locale).summary}</span></Link></Surface>)}</div>
       </section>
-    </DocsShell>
+    </>
   )
 }

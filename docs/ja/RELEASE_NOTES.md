@@ -1,5 +1,42 @@
 # リリースノート
 
+## 1.3.1 — 2027-01-01 {#131-2027-01-01}
+
+状態：npmの`latest`タグに昇格したパッチリリースです。4つの公開エクスポートパス（`.`、`./theme`、`./tokens`、`./styles.css`）、peer依存関係（`react`と`react-dom` 18/19）、ランタイム依存関係ゼロを維持しています。
+
+### 修正 {#fixed}
+
+- **`TimePicker`**：モーダルトリガーの生のUnicode文字`◷`を中央揃えの`24×24` SVG時計アイコン（`ClockGlyph`）に置き換え、円形のホバーステートレイヤーの中央にMaterialの時計アイコンが正しく描画されるようにしました（T81）。
+- **`DatePicker`**：`EditGlyph`と`CalendarGlyph`を`viewBox="0 0 24 24"`の`(12, 12)`に再センタリングし、ヘッダーのモード切替および月移動の`IconButton`を標準`size="small"`（`40px`コンテナ／`24px`アイコン、AndroidX `DatePicker.kt`準拠）に統一し、コンテンツカラーを`--m3e-comp-date-picker-header-supporting-color`および`--m3e-comp-date-picker-navigation-content-color`経由で接続しました（T81）。
+- **`IconButton`**：`.m3e-icon-button__icon`に`line-height: 1`を設定し、SVG以外のフォールバック子要素がボタンルートから`line-height: 0`を継承しないようにしました（T81）。
+- **`ButtonGroup`**：フォールバックのオーバーフロー`<svg>`に`aria-hidden="true"`と`focusable="false"`を追加しました（T81）。
+
+## 1.3.0 — 2027-01-01 {#130-2027-01-01}
+
+状態：npmの`latest`タグに昇格したマイナーリリースです。4つの公開エクスポートパス（`.`、`./theme`、`./tokens`、`./styles.css`）、peer依存関係（`react`と`react-dom` 18/19）、ランタイム依存関係ゼロを維持しています。
+
+### 追加 {#added}
+
+- **Expressive版 `TextField`・`TextArea`・`Select`・`Chip`の刷新（T77、ADR 0046）。** Expressiveの16px角丸コンテナシェイプ、コンテナ内フローティングラベル行、フォーカスアウトライン／ステートレイヤーの更新、Expressive Chipのシェイプ・カラースタイル・コンテナスタイルを導入しました。
+- **カタログ全体のMaterial 3 Expressive準拠スイープ（T78、ADR 0047）。** 既存コンポーネントを`androidx-main` HEAD（`8c90393d7a`、トークンバージョン`41.1.19`）および公開済みMaterial 3 Expressive仕様に整合させました：
+  - **`Button`**：判別型トグルモード（`toggle`、`selected`、`defaultSelected`、`onSelectedChange`、`aria-pressed`、XS〜XLの丸↔四角選択シェイプ、選択／未選択のカラーロール）。
+  - **`ButtonGroup`**：`variant="connected"`（`2px`ギャップ、XS〜XLの非対称外側／内側コーナーモーフ）および`overflowItems`メニュー対応。
+  - **`FloatingActionButton`**：6種すべての`colorStyle`パレット（`primaryContainer`、`secondaryContainer`、`tertiaryContainer`、`primary`、`secondary`、`tertiary`）。
+  - **`LoadingIndicator`**：`variant="contained"`（`48px`の`primaryContainer`円形コンテナと`38px`の`onPrimaryContainer`モーフシェイプ）。
+  - **`Menu`**：Expressiveをデフォルト化（`appearance`、`colorStyle="standard" | "vibrant"`、グループ化された`groups`、`supportingText`、シェイプ付きアイテム）。
+  - **`NavigationBar`**・**`NavigationRail`**・**`NavigationSuite`**：横並び／適応型`itemLayout`、展開可能な標準／モーダルワイドレール、`expandedNavigation="drawer" | "rail"`。
+  - **`FloatingToolbar`**：`layout="floating" | "docked"`、統合`fab`スロット、`scrollContainer`対応の`scrollBehavior="none" | "exitAlways"`。
+  - **実験的picker（`DatePicker`、`DateRangePicker`、`TimePicker`、`DateTimePicker`）**：追加エクスポートとして収録（インベントリ上の状態は`experimental`のまま、英語・日本語ドキュメントサイトに`Experimental`バッジ付きで掲載）。`TimePicker`には名前付き`radiogroup`グループ化とExpressiveの`mode="scroll"`を追加。
+
+### 修正 {#fixed-1}
+
+- **`TextField` / `TextArea`**：`.m3e-text-field__input`に`border-radius: 0`を設定し、外側の16px角丸がインライン先頭端のネイティブテキストキャレットや先頭グリフを切り取らないようにしました。
+- **`Button` & `SplitButton`**：テキストバリアントのコンテンツカラー（`primary`）、`v41.1.19`無効状態のコンテンツカラー（`onSurface`）、先頭アイコンの間隔、48pxターゲットと視覚コンテナ高さ（`extra-small` / `small`）、末尾の`border-box`ジオメトリを修正しました。
+- **`FabMenu`**：アイテムのエレベーション（`level0`）、`TitleMedium`アイテムラベル、ステートレイヤー、トリガーの`size` / `colorStyle`を整合させました。
+- **`Switch`**：つまみ押下を`FastSpatial`でアニメーション化し、RTL対応のポインタードラッグ切替を追加しました。
+- **`RangeSlider`**：重なったつまみのドラッグ時、スロップを超えた後のドラッグ方向で対象つまみを解決するようにしました（RTL対応）。
+- **`BottomSheet`**・**`WavyProgress`**・**`DatePicker`**：モーダルの半高さ`partiallyExpanded`、不定↔確定プログレスの滑らかなクロスフェード、年切替の`navigationContentColor`を修正しました。
+
 ## 1.3.0-rc.1 — 2026-09-12 {#130-rc1-2026-09-12}
 
 状態：npmの`next`タグで公開前リリース中です。`latest`は引き続き`1.2.2`です。これは追加のテストリリースです。pickerのインベントリは、別途昇格レビューが完了するまで実験的な扱いです。

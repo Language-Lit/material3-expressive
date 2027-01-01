@@ -4,7 +4,6 @@ import { notFound } from 'next/navigation'
 import { Text } from '@language-lit/material3-expressive'
 import { docPageCopy, docPages, getDocPage, readDocSource } from '../content/docs'
 import { renderMarkdown, stripLeadingHeading } from '../content/markdown'
-import { DocsShell } from '../ui/DocsShell'
 import { Prose } from '../ui/Prose'
 import { StructuredData, breadcrumbList } from '../ui/StructuredData'
 import { absoluteUrl, openGraphFor, packageName, siteUrl } from '../content/site'
@@ -48,7 +47,7 @@ export default async function DocPage({ locale, param: slug }: { locale: Locale;
   const { html } = renderMarkdown(body, locale)
 
   return (
-    <DocsShell locale={locale}>
+    <>
       <StructuredData
         data={{
           '@context': 'https://schema.org',
@@ -89,6 +88,6 @@ export default async function DocPage({ locale, param: slug }: { locale: Locale;
         </div>
         <Prose html={html} />
       </article>
-    </DocsShell>
+    </>
   )
 }

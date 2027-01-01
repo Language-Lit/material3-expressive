@@ -1,5 +1,39 @@
 # Active v1 task
 
+## T83 — Persist site sidebar scroll position and sync Japanese 1.3.x release notes
+
+Status: complete
+Approved: 2027-01-01 (owner: "yes" to promoting `DocsShell` to shared layouts, adding `Sidebar` scroll persistence/reveal, and syncing Japanese `1.3.x` release notes)
+Completed: 2027-01-01
+
+### Scope and acceptance
+
+Improve documentation-site navigation ergonomics and sync Japanese release notes:
+
+- Promote `DocsShell` into shared section `layout.tsx` files for `/components`
+  and `/docs` in both `en` and `ja` trees so `<Sidebar>` stays mounted across
+  sibling page transitions instead of resetting scroll to the top.
+- Add scroll-position persistence across `/components` ↔ `/docs` transitions
+  and out-of-view active-link reveal in `site/ui/Sidebar.tsx`.
+- Sync `docs/ja/RELEASE_NOTES.md` with the `1.3.1` and `1.3.0` release notes
+  from `docs/RELEASE_NOTES.md`, preserving `{#id}` heading anchors per ADR 0045.
+
+Expected files: `site/app/(en)/{components,docs}/layout.tsx`,
+`site/app/(ja)/ja/{components,docs}/layout.tsx`,
+`site/views/{ComponentPage,ComponentsPage,DocPage,DocsIndexPage}.tsx`,
+`site/ui/Sidebar.tsx`, `docs/ja/RELEASE_NOTES.md`, and `docs/ACTIVE_TASK.md`.
+
+Acceptance checks:
+1. `npm run check:site` passes.
+2. `npm --prefix site run typecheck` and `npm run site:build` succeed.
+3. `npm run verify` passes all aggregate gates.
+
+### Verification record
+
+- `npm run check:site` passed (41 conformant + 3 experimental components, 43 site demos, export map respected).
+- `npm --prefix site run typecheck` and `npm run site:build` passed (134/134 static pages exported).
+- All `npm run verify` gates passed (241 test files / 1,841 tests, build, playground, architecture, docs, browsers, styles, tokens, release, bundle-size, consumer-fixtures, and site checks).
+
 ## T82 — Prepare and publish 1.3.1 patch release
 
 Status: complete
