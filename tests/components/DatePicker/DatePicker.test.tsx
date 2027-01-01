@@ -259,4 +259,16 @@ describe('DatePicker', () => {
     rerender(<DatePicker label="Date" today="2026-09-12" defaultOpen disabled />)
     expect(screen.getByRole('textbox', { name: 'Date' }).getAttribute('aria-expanded')).toBe('false')
   })
+
+  it('renders standard small icon buttons with centered 24x24 SVGs for mode and month navigation', async () => {
+    render(<DatePicker label="Date" today="2026-09-12" defaultOpen />)
+    await screen.findByRole('grid', { name: 'September 2026' })
+    for (const name of ['Switch to text input', 'Previous month', 'Next month']) {
+      const button = screen.getByRole('button', { name })
+      expect(button.getAttribute('data-m3e-size')).toBe('small')
+      const svg = button.querySelector('svg')
+      expect(svg?.getAttribute('viewBox')).toBe('0 0 24 24')
+      expect(svg?.getAttribute('aria-hidden')).toBe('true')
+    }
+  })
 })

@@ -107,7 +107,7 @@ selected and unselected container/content roles and the outlined stroke states.
 Accessed 2026-12-31.
 
 `IconButton` registers current AndroidX Material 3 revision
-`f0793303999c933a40c10d79212e0580d21bdc68`. `IconButtonDefaults.kt`, the four
+`a90df2fc27e026b9ad2ed569f203a260c1041fab`. `IconButtonDefaults.kt`, the four
 variant token files, and the five generated size token files supply standard,
 filled, filled-tonal, and outlined action/toggle roles; heights
 32/40/56/96/136px; narrow/uniform/wide widths; icons 20/24/24/32/40px;

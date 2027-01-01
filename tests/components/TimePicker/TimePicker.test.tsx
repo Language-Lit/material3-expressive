@@ -604,4 +604,16 @@ describe('TimePicker panel interaction', () => {
       expect(field.value).toBe(`${value}:05`)
     }
   })
+
+  it('renders a centered 24x24 SVG clock icon on the modal open button', () => {
+    render(<TimePicker label="Modal clock" presentation="modal" defaultValue="09:15" />)
+    const openButton = screen.getByRole('button', { name: 'Open Modal clock' })
+    const svg = openButton.querySelector('svg')
+    expect(svg).not.toBeNull()
+    expect(svg?.getAttribute('viewBox')).toBe('0 0 24 24')
+    expect(svg?.getAttribute('aria-hidden')).toBe('true')
+    expect(svg?.querySelector('circle')?.getAttribute('cx')).toBe('12')
+    expect(svg?.querySelector('circle')?.getAttribute('cy')).toBe('12')
+    expect(openButton.textContent).toBe('')
+  })
 })

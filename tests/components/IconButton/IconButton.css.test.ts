@@ -26,6 +26,7 @@ describe('IconButton stylesheet contract', () => {
     expect(css).toContain('var(--m3e-comp-icon-button-minimum-interactive-target)')
     expect(css).toContain('var(--m3e-comp-icon-button-extra-small-container-height)')
     expect(css).toContain('var(--m3e-comp-icon-button-extra-small-container-width-narrow)')
+    expect(css).toMatch(/\.m3e-icon-button__icon\s*\{[^}]*line-height:\s*1;/)
   })
 
   it('uses size-aware resting, pressed, and selected shapes with semantic motion', () => {

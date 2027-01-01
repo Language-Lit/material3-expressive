@@ -23,7 +23,9 @@ describe('DatePicker stylesheet contract', () => {
     expect(css).not.toContain('.m3e-button__')
   })
 
-  it('routes the year toggle label and chevron through the navigation content role', () => {
+  it('routes the year toggle and navigation icon buttons through the navigation content role', () => {
+    expect(css).toMatch(/\.m3e-date-picker__navigation\s*\{[^}]*--m3e-comp-icon-button-standard-content-color: var\(--m3e-comp-date-picker-navigation-content-color\)/)
+    expect(css).toMatch(/\.m3e-date-picker__header\s*\{[^}]*--m3e-comp-icon-button-standard-content-color: var\(--m3e-comp-date-picker-header-supporting-color\)/)
     expect(css).toMatch(/\.m3e-date-picker__year-toggle\s*\{[^}]*--m3e-comp-button-text-content-color: var\(--m3e-comp-date-picker-navigation-content-color\)/)
     expect(defaultDatePickerTokens.tokens['navigation-content-color'].value).toEqual({ $ref: 'sys.color.onSurfaceVariant' })
   })

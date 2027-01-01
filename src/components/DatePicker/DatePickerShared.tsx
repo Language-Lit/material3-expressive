@@ -99,16 +99,39 @@ export function validationMessage(validation: DateValidation, labels: DatePicker
 
 export function CalendarGlyph() {
   return (
-    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true">
-      <path d="M7 3v3m10-3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v14H4V6a1 1 0 0 1 1-1Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    <svg
+      viewBox="0 0 24 24"
+      width="24"
+      height="24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <rect x="4" y="5" width="16" height="16" rx="2" />
+      <path d="M8 3v4M16 3v4M4 10h16" />
     </svg>
   )
 }
 
 function EditGlyph() {
   return (
-    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true">
-      <path d="m4 16-.8 4 4-.8L18.4 8 16 5.6 4 16Zm10.6-8.6 2.4 2.4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    <svg
+      viewBox="0 0 24 24"
+      width="24"
+      height="24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="M17 4l3 3L9 18l-5 2 2-5L17 4ZM14.5 6.5l3 3" />
     </svg>
   )
 }
@@ -285,7 +308,6 @@ export function PickerPanel(props: PickerPanelProps) {
         <div className="m3e-date-picker__headline">{props.headline}</div>
         <IconButton
           aria-label={props.mode === 'calendar' ? props.labels.switchToInput : props.labels.switchToCalendar}
-          size="extra-small"
           onClick={() => props.onModeChange(props.mode === 'calendar' ? 'input' : 'calendar')}
         >
           {props.mode === 'calendar' ? <EditGlyph /> : <CalendarGlyph />}

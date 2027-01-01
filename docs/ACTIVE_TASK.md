@@ -1,5 +1,66 @@
 # Active v1 task
 
+## T81 — Built-in icon conformance, centering, and token wiring fixes
+
+Status: complete
+Approved: 2027-01-01 (owner: "Let's fix them all. We need all the components to be conformant to the original implementation.")
+Completed: 2027-01-01
+
+### Scope and acceptance
+
+Fix built-in icon geometry, centering, sizing, and token wiring across
+`TimePicker`, `DatePicker`, `IconButton`, and `ButtonGroup`:
+
+- `TimePicker`: replace the raw Unicode `<span aria-hidden="true">◷</span>`
+  modal trigger glyph with a centered `24×24` SVG clock icon (`ClockGlyph`).
+- `DatePicker`: re-center `EditGlyph` and `CalendarGlyph` on `(12, 12)` in
+  `viewBox="0 0 24 24"`, align header mode-toggle and month-navigation
+  `IconButton`s to standard `size="small"` (`40px` container / `24px` icon,
+  matching AndroidX `DatePicker.kt`), and wire
+  `--m3e-comp-icon-button-standard-content-color` to
+  `--m3e-comp-date-picker-navigation-content-color` and
+  `--m3e-comp-date-picker-header-supporting-color`.
+- `IconButton`: set `line-height: 1` on `.m3e-icon-button__icon` so fallback
+  non-SVG children never inherit `line-height: 0` from the button root.
+- `ButtonGroup`: add `aria-hidden="true"` and `focusable="false"` to the
+  fallback overflow `<svg>`.
+- Sync `IconButton`'s recorded AndroidX revision SHA in
+  `docs/TOKEN_PROVENANCE.md` with `src/tokens/defaults/icon-button.ts`.
+
+Expected files: `src/components/TimePicker/TimePicker.tsx`,
+`src/components/DatePicker/{DatePickerShared.tsx,DatePickerCalendar.tsx,DatePicker.css}`,
+`src/components/IconButton/IconButton.css`,
+`src/components/ButtonGroup/ButtonGroup.tsx`,
+`tests/components/{TimePicker,DatePicker,IconButton}/*`,
+`docs/TOKEN_PROVENANCE.md`, and `docs/ACTIVE_TASK.md`.
+
+Acceptance checks:
+1. Unit, a11y, and CSS tests pass for `TimePicker`, `DatePicker`, `IconButton`,
+   and `ButtonGroup`, including new regressions for the SVG clock icon, centered
+   glyphs, and navigation icon-button token wiring.
+2. `npm run verify` passes all 14 aggregate gates.
+3. `npm run build && npm run playground:build` and
+   `M3E_CHROMIUM_PATH=... npm run audit:rendering` pass in Chromium with zero
+   defects, plus visual hover inspection confirming dead-center icons in
+   `TimePicker` and `DatePicker`.
+
+### Verification record
+
+- Replaced `TimePicker`'s raw Unicode `◷` trigger glyph with a centered `24×24`
+  `ClockGlyph` SVG, re-centered `DatePicker`'s `EditGlyph` and `CalendarGlyph`
+  on `(12, 12)`, aligned `DatePicker` mode-toggle and month-navigation
+  `IconButton`s to `size="small"` (`40px` / `24px`) wired to
+  `navigation-content-color` and `header-supporting-color`, set `line-height: 1`
+  on `.m3e-icon-button__icon`, added `aria-hidden="true"` / `focusable="false"`
+  to `ButtonGroup`'s fallback overflow SVG, and synced `IconButton`'s T44
+  revision SHA in `docs/TOKEN_PROVENANCE.md`.
+- `npm run verify` passed all 14 gates (241 test files / 1,841 tests, bundle
+  budgets, packed Vite/Next consumer fixtures, and site checks).
+- Headless Chrome `npm run audit:rendering` passed with zero defects, and dark-
+  mode hover inspection confirmed `dx = 0`, `dy = 0` dead-center alignment for
+  both `TimePicker` (`40×40` / `24×24` `ClockGlyph`) and `DatePicker`
+  (`40×40` / `24×24` `EditGlyph`).
+
 ## T80 — Prepare and publish 1.3.0 release
 
 Status: complete

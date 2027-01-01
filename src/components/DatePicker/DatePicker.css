@@ -94,6 +94,7 @@
   }
 
   .m3e-date-picker__header {
+    --m3e-comp-icon-button-standard-content-color: var(--m3e-comp-date-picker-header-supporting-color);
     align-items: flex-end;
     box-sizing: border-box;
     color: var(--m3e-comp-date-picker-header-headline-color);
@@ -126,6 +127,7 @@
   }
 
   .m3e-date-picker__navigation {
+    --m3e-comp-icon-button-standard-content-color: var(--m3e-comp-date-picker-navigation-content-color);
     align-items: center;
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;

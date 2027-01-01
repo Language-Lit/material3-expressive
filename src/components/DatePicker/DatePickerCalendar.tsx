@@ -52,7 +52,7 @@ export interface DatePickerCalendarProps {
 
 function Chevron({ direction }: { readonly direction: 'previous' | 'next' }) {
   return (
-    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true" focusable="false">
       <path
         d={direction === 'previous' ? 'm15 18-6-6 6-6' : 'm9 6 6 6-6 6'}
         stroke="currentColor"
@@ -193,7 +193,6 @@ export function DatePickerCalendar({
       {!range ? <div className="m3e-date-picker__navigation">
         <IconButton
           aria-label={previousMonthLabel}
-          size="extra-small"
           disabled={compareCivilMonths(displayedMonth, minMonth) <= 0}
           onClick={() => {
             const month = addCivilMonth(displayedMonth, -1)
@@ -208,7 +207,7 @@ export function DatePickerCalendar({
           size="extra-small"
           className="m3e-date-picker__year-toggle"
           trailingIcon={(
-            <svg className="m3e-date-picker__year-chevron" viewBox="0 0 24 24" aria-hidden="true">
+            <svg className="m3e-date-picker__year-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
               <path d="m7 10 5 5 5-5z" fill="currentColor" />
             </svg>
           )}
@@ -221,7 +220,6 @@ export function DatePickerCalendar({
         </Button>
         <IconButton
           aria-label={nextMonthLabel}
-          size="extra-small"
           disabled={compareCivilMonths(displayedMonth, maxMonth) >= 0}
           onClick={() => {
             const month = addCivilMonth(displayedMonth, 1)
