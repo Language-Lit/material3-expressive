@@ -2,8 +2,8 @@
 
 `CircularProgress` renders a small, fixed-size ring progress indicator.
 Pass `value` for determinate progress, or omit it entirely for a
-continuously animating indeterminate spinner — the same contract a native
-`<progress>` element uses.
+continuously animating indeterminate spinner, using the same contract as a
+native `<progress>` element.
 
 ```tsx
 import { CircularProgress } from '@language-lit/material3-expressive'
@@ -19,10 +19,10 @@ import '@language-lit/material3-expressive/styles.css'
   accurate `aria-valuenow`. Omitting `value` renders indeterminate mode: a
   continuously rotating, pulsing arc with no `aria-valuenow` at all,
   signaling a busy/indeterminate state to assistive technology. No track
-  element renders in indeterminate mode — the pinned source's own
+  element renders in indeterminate mode because the pinned source's own
   indeterminate track color is transparent.
 - `max` defaults to `1`. `aria-label`/`aria-labelledby` provide the
-  required accessible name — `CircularProgress` has no visible label of
+  required accessible name, since `CircularProgress` has no visible label of
   its own.
 - Fixed `40px` intrinsic size, matching a small, fixed-size spinner's real
   web usage; override `--m3e-comp-circular-progress-diameter` to resize.

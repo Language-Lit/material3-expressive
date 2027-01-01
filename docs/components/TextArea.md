@@ -1,7 +1,7 @@
 # TextArea
 
 `TextArea` is a native `textarea` sharing every part of `TextField`'s field
-chrome — label, indicator/outline, icon slots, supporting/error text — since
+chrome (label, indicator/outline, icon slots, supporting/error text) since
 the pinned source itself has no distinct multiline composable: multiline is
 `TextField`/`OutlinedTextField` with `singleLine=false`, reusing the exact
 same decoration layer. `TextArea` mirrors that on the web instead of
@@ -23,8 +23,8 @@ import '@language-lit/material3-expressive/styles.css'
 ## Contract
 
 Identical to `TextField`'s contract (see `TextField.md`), substituting a
-native `textarea` for the native `input`. There is no `type` prop — native
-`textarea` has none — and every other native `textarea` attribute (`rows`,
+native `textarea` for the native `input`. There is no `type` prop (native
+`textarea` has none), and every other native `textarea` attribute (`rows`,
 `cols`, `wrap`, `maxLength`, …) forwards directly. Native vertical resize
 (`resize: vertical`) is kept as a deliberate web affordance. `rows` determines
 the native content-row height; the shared field grid adds the Material top and
@@ -64,7 +64,7 @@ not depend on animation under reduced motion.
 ## Tokens and boundaries
 
 `TextArea` consumes the exact same `--m3e-comp-text-field-*` registration as
-`TextField` — there is no separate `text-area` token set, matching the
+`TextField`. There is no separate `text-area` token set, matching the
 pinned source having no separate tokens for multiline.
 
 Theme overrides remain scoped to `Material3Provider`; `TextArea` injects no

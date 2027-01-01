@@ -73,7 +73,7 @@ inline theme differences.
 
 Nothing is required of a consumer. An overlay opened inside a nested provider
 carries that nested scope, and one rendered with no provider above it emits no
-scope at all — so an application that puts `.m3e-theme` and
+scope at all, so an application that puts `.m3e-theme` and
 `data-m3e-color-mode` on `<html>` itself keeps governing `document.body`.
 
 ```tsx

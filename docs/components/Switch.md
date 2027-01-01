@@ -60,9 +60,9 @@ own `hasContent || checked` sizing rule.
 Hover, focus, and pressed use a 40px circular state layer centered on the
 thumb's own position, so it slides with the thumb rather than staying fixed
 at the track's center. Pressing grows the thumb to 28px instantly; releasing
-animates it back to its resting size with Expressive fast-spatial motion —
-the same asymmetry the source's own snap-while-pressed animation spec
-defines. Track and thumb color transition with Expressive default-effects
+animates it back to its resting size with Expressive fast-spatial motion,
+matching the asymmetry defined by the source's snap-while-pressed animation
+spec. Track and thumb color transition with Expressive default-effects
 motion. Reduced motion makes every one of those changes immediate.
 
 The resting thumb's outer-box start is 8px without an icon, 4px with an icon,

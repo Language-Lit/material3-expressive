@@ -1,5 +1,52 @@
 # Active v1 task
 
+## T84 — Humanize published documentation and remove em dashes
+
+Status: complete
+Approved: 2027-01-01 (owner selected `blader/humanizer@humanizer` and approved published user-facing docs scope: `README.md`, site guides, `docs/components/*.md`, and `docs/ja/**`)
+Completed: 2027-01-01
+
+### Scope and acceptance
+
+Apply the `blader/humanizer@humanizer` skill guidelines across all published
+user-facing documentation to remove em dashes and AI-sounding phrasing while
+preserving technical accuracy, code blocks, API/token names, `{#id}` heading
+anchors (ADR 0045), and link targets:
+
+- Root `README.md` and `docs/README.md`
+- Published English guides (`docs/GETTING_STARTED.md`, `docs/THEMING.md`,
+  `docs/SSR.md`, `docs/WEB_DEVIATIONS.md`, `docs/MIGRATION.md`,
+  `docs/RELEASE_NOTES.md`, `docs/A2UI_GETTING_STARTED.md`,
+  `docs/A2UI_COMPONENTS.md`, `docs/AG_UI_GETTING_STARTED.md`,
+  `docs/AG_UI_COMPONENTS.md`, `docs/AG_UI_COPILOTKIT.md`,
+  `docs/MCP_APPS_GETTING_STARTED.md`, `docs/MCP_APPS_HOSTING.md`)
+- English component docs (`docs/components/*.md`)
+- Japanese guides and component docs (`docs/ja/*.md`, `docs/ja/components/*.md`)
+
+Expected files: `README.md`, `docs/README.md`, published guide Markdown files
+under `docs/`, `docs/components/*.md`, `docs/ja/*.md`,
+`docs/ja/components/*.md`, and `docs/ACTIVE_TASK.md`.
+
+Acceptance checks:
+1. `npm run check:docs` and `npm run check:site` pass.
+2. `npm --prefix site run typecheck` and `npm run site:build` succeed.
+3. `npm run verify` passes all aggregate gates.
+4. Zero stray prose em dashes remain across the scoped documentation files.
+
+### Verification record
+
+- Installed `blader/humanizer@humanizer` globally (`~/.agents/skills/humanizer/SKILL.md`)
+  and reviewed all scoped published documentation files.
+- Rewrote AI-style phrasing and replaced em dashes across 36 published
+  documentation files (`README.md`, `docs/THEMING.md`, `docs/MIGRATION.md`,
+  `docs/RELEASE_NOTES.md`, 28 files under `docs/components/`, and 4 files under
+  `docs/ja/`), preserving all code blocks, links, API/token names, and `{#id}`
+  heading anchors.
+- Confirmed zero remaining em dashes across the entire scoped documentation set.
+- `npm run check:docs`, `npm run check:site`, `npm --prefix site run typecheck`,
+  `npm run site:build` (134/134 static pages), and `npm run verify` (all 14
+  gates, 241 test files / 1,841 tests) all passed.
+
 ## T83 — Persist site sidebar scroll position and sync Japanese 1.3.x release notes
 
 Status: complete

@@ -29,13 +29,13 @@ import '@language-lit/material3-expressive/styles.css'
   `defaultValue` falls back to the first item's value when omitted.
 - `variant` (default `'primary'`): a short, rounded indicator that hugs the
   selected tab's own content width, tinted `primary`. `'secondary'`: a
-  full-width underline, tinted plain `onSurface` — deliberately more
-  subdued, not brand-colored.
+  full-width underline, tinted plain `onSurface` (deliberately more
+  subdued, not brand-colored).
 - `scrollable` (default `false`) switches from an evenly distributed fixed
   row to a horizontally scrolling one that keeps the selected tab centered
   where the scroll range allows, the same behavior the source's
   `ScrollableTabRow` drives through its own scroll state. Only the row
-  itself ever scrolls — selecting a tab never moves an ancestor scroll
+  itself ever scrolls; selecting a tab never moves an ancestor scroll
   container.
 
 ## Link-safe navigation tabs
@@ -43,7 +43,7 @@ import '@language-lit/material3-expressive/styles.css'
 An item with `href` renders a real `<a role="tab" href>` instead of
 `<button role="tab">`. Arrow-key movement still updates the local
 selected/indicator state, but actual navigation is left entirely to the
-browser's native anchor behavior — `Tabs` never synthesizes a navigation
+browser's native anchor behavior; `Tabs` never synthesizes a navigation
 from a keypress. This lets you drive `Tabs` from a router's current route:
 
 ```tsx
@@ -61,7 +61,7 @@ from a keypress. This lets you drive `Tabs` from a router's current route:
 
 An item with `panel` gets one `role="tabpanel"` region for the selected
 item only, correctly associated via `id`/`aria-controls`/
-`aria-labelledby`. If no item defines `panel` — a pure link-tabs usage —
+`aria-labelledby`. If no item defines `panel` (such as pure link-tabs usage),
 `Tabs` renders no tabpanel region at all.
 
 ## Keyboard

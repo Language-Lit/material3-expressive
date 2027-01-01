@@ -2,7 +2,7 @@
 
 `Tooltip` renders a portaled, non-interactive description anchored to a
 trigger you already render. Unlike `Menu`, it wires its own show/hide
-interaction — hover, focus, and `Escape` — directly on your anchor, so there
+interaction (hover, focus, and `Escape`) directly on your anchor, so there
 is nothing else to wire up.
 
 ```tsx
@@ -22,7 +22,7 @@ const anchorRef = useRef<HTMLButtonElement>(null)
 
 - `anchorRef` points at a trigger you render and own completely, the same
   trigger-agnostic contract `Menu`/`Dialog` already use. Unlike `Menu`,
-  your trigger needs no click/`aria-expanded` wiring of its own — `Tooltip`
+  your trigger needs no click/`aria-expanded` wiring of its own. `Tooltip`
   attaches hover/focus listeners to the anchor directly and manages
   `aria-describedby` on it imperatively while shown.
 - `content` is the required body. `variant` (default `'plain'`) or
@@ -41,7 +41,7 @@ Shown immediately on hover or keyboard focus of the anchor; hidden
 immediately on hover-out or blur, unless the pointer has moved onto the
 tooltip's own popover, which keeps it open. `Escape` always dismisses it.
 Positioning centers on the cross axis, flips to the opposite side on
-collision, and clamps flush to the viewport edge — it repositions on scroll
+collision, and clamps flush to the viewport edge. It repositions on scroll
 and window resize while open.
 
 ## Tokens and boundaries

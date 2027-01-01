@@ -30,7 +30,7 @@ This is an independent community implementation of Google's design system.
   (`ExpressiveMotionTokens.kt`, `MotionScheme.kt`, `SwitchTokens.kt`, and
   siblings) are traced commit-by-commit in
   [TOKEN_PROVENANCE.md](docs/TOKEN_PROVENANCE.md) and compiled to deterministic
-  CSS `linear()` curves — not an MUI reskin and not a wrapper over
+  CSS `linear()` curves. It is not an MUI reskin or a wrapper over
   `@material/web`.
 - **Real Expressive components.** Includes the newer Material 3 Expressive
   primitives alongside the core catalog: `WavyProgress`, morphing
@@ -44,7 +44,7 @@ This is an independent community implementation of Google's design system.
   inputs participate in native HTML forms, keyboard/RTL/reduced-motion/forced
   colors are built in, and every component is verified with a real Chromium
   rendering audit (`scripts/audit-rendering.mjs`) for shadows, hit targets, and
-  state layers — not jsdom alone.
+  state layers, not jsdom alone.
 - **Tracked bundle budgets.** ~115 kB gzipped JavaScript + ~60 kB gzipped
   complete CSS (`~13.5 kB` gzipped for `tokens.css` alone) for the entire
   41-component library, enforced in CI alongside packed Vite and Next.js SSR
@@ -109,7 +109,7 @@ The full documentation, with live component demos and an interactive theme
 playground, is at **[m3e.language-lit.com](https://m3e.language-lit.com)** (also
 available in **[Japanese](https://m3e.language-lit.com/ja/)** and as
 [`llms.txt`](https://m3e.language-lit.com/llms.txt)). It is built from this
-repository — see [`site/`](site/README.md).
+repository (see [`site/`](site/README.md)).
 
 - [Documentation index](docs/README.md)
 - [Getting started](docs/GETTING_STARTED.md)

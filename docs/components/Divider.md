@@ -36,12 +36,12 @@ divider fills the inline axis and takes its thickness on the block axis; a
 vertical divider is the transpose.
 
 Both orientations fill by stretching, so inline margins subtract from the line
-rather than pushing it past its container — which is how insets are written. A
+rather than pushing it past its container, which is how insets are written. A
 horizontal divider fills a block, flex-column, or grid parent. A vertical
 divider fills the cross axis of a **bounded** parent through
 `align-self: stretch`, so it needs a flex or grid parent, or an explicit block
-size; it collapses in an auto-height block container — the same constraint the
-Material source's `fillMaxHeight()` has.
+size; it collapses in an auto-height block container, matching the constraint
+in the Material source's `fillMaxHeight()`.
 
 `as` selects the element and defaults to `"hr"`. Use `"li"` inside `<ul>` and
 `<ol>`, whose content model accepts only `li` and script-supporting children, so
@@ -52,7 +52,7 @@ accept neither.
 is semantic, because Material dividers group content rather than only decorate
 it.
 
-The component renders no children — a divider is an empty line, and its default
+The component renders no children: a divider is an empty line, and its default
 element is void. `className` is merged after the library class, `style` and
 every other native attribute pass through, and `ref` forwards to the rendered
 element.
@@ -88,7 +88,7 @@ have to be emitted as an inline style, while a scoped custom-property override
 composes with the theme, nests with `Material3Provider`, and survives server
 rendering.
 
-Indentation is composition rather than a prop — apply an inline margin to the
+Indentation is composition rather than a prop. Apply an inline margin to the
 divider, or padding to its container, matching the source, whose own indent
 test applies a padding modifier around the divider and asserts its size is
 unchanged while the drawn line shortens inside the indent. (Padding on the

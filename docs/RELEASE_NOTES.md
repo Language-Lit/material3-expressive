@@ -1,6 +1,6 @@
 # Release notes
 
-## 1.3.1 — 2027-01-01
+## 1.3.1 (2027-01-01)
 
 Status: patch release promoted to npm's `latest` tag. Retains the four public
 export paths (`.`, `./theme`, `./tokens`, `./styles.css`), peer dependencies
@@ -23,7 +23,7 @@ export paths (`.`, `./theme`, `./tokens`, `./styles.css`), peer dependencies
 - **`ButtonGroup`**: added `aria-hidden="true"` and `focusable="false"` to the
   fallback overflow `<svg>` (T81).
 
-## 1.3.0 — 2027-01-01
+## 1.3.0 (2027-01-01)
 
 Status: minor release promoted to npm's `latest` tag. Retains the four public
 export paths (`.`, `./theme`, `./tokens`, `./styles.css`), peer dependencies
@@ -80,7 +80,7 @@ export paths (`.`, `./theme`, `./tokens`, `./styles.css`), peer dependencies
   modal `partiallyExpanded` height, smooth indeterminate↔determinate progress
   crossfade, and year-toggle `navigationContentColor`.
 
-## 1.3.0-rc.1 — 2026-09-12
+## 1.3.0-rc.1 (2026-09-12)
 
 Status: prerelease on npm's `next` tag. `latest` remains `1.2.2`. This is an
 additive test release; the picker inventory remains experimental pending a
@@ -103,15 +103,15 @@ The release has no runtime dependencies, retains the four public export paths,
 and does not change existing component APIs. See ADR 0044 and the picker
 component documentation for source pins and web adaptations.
 
-## 1.2.2 — 2026-08-13
+## 1.2.2 (2026-08-13)
 
 Status: prepared patch release. No export, prop, token, or dependency change;
 the public surface is identical to `1.2.1`.
 
 ### Fixed
 
-- **`Switch`: the visible ends of the track did not respond to a tap** —
-  reported against a bare, unlabelled `Switch`. The root sized its box at the
+- **`Switch`: the visible ends of the track did not respond to a tap.**
+  Reported against a bare, unlabelled `Switch`. The root sized its box at the
   48px minimum interactive target on both axes while the track paints 52px
   wide, and the native `<input>` is `position: absolute; inset: 0`, so the hit
   surface was the 48px box and no larger. That left 2px of painted track dead
@@ -121,39 +121,39 @@ the public surface is identical to `1.2.1`.
   This was a conformance defect, not only an ergonomic one. The pinned
   AndroidX source composes the target through
   `minimumInteractiveComponentSize()`, which measures
-  `maxOf(placeable.width, sizePx)` per axis — a floor that grows the target to
+  `maxOf(placeable.width, sizePx)` per axis, a floor that grows the target to
   hold a larger child, never a ceiling that clips it. Upstream the Switch
   target is therefore 52×48 and the whole track is tappable. A CSS
   `inline-size` is a clamp, so the web control shipped 48×48 under a 52×32
   visual. The target is now
   `max(minimum-interactive-target, track-width)` by
-  `max(minimum-interactive-target, track-height)` — the max is written on both
+  `max(minimum-interactive-target, track-height)`. The max is written on both
   axes because the source takes it on both and both inputs are
   consumer-overridable tokens (T59).
 
   Every `SwitchTokens.kt` dimension already matched the registration; the
   defect was in how the root consumed `minimum-interactive-target`, so no
-  token value changed. The defect predates `1.0.0` — it is present in the
+  token value changed. The defect predates `1.0.0` and is present in the
   commit that first added the component.
 
   A consumer who wraps `Switch` in a `<label>`, as the playground examples do,
   was never affected: the label forwards a click from anywhere in its own box.
 
-## 1.2.1 — 2026-08-04
+## 1.2.1 (2026-08-04)
 
 Status: prepared patch release. No export, prop, token, or dependency change;
 the public surface is identical to `1.2.0`.
 
 ### Fixed
 
-- **`Tabs`: the sliding indicator misplaced itself on any scrolled row** —
-  reported as a mobile-only defect. The indicator is absolutely positioned
+- **`Tabs`: the sliding indicator misplaced itself on any scrolled row.**
+  Reported as a mobile-only defect. The indicator is absolutely positioned
   *inside* the scrollable tablist, so it lives in the scrolled content's
   coordinate space, but its position was measured in viewport space. The two
   spaces coincide only at `scrollLeft === 0`, so a fresh, unscrolled mount
-  looked correct and any re-measure while scrolled — selecting a tab after
+  looked correct and any re-measure while scrolled (selecting a tab after
   scrolling the row, a `ResizeObserver` firing on rotation or keyboard
-  appearance, a window resize — landed the indicator exactly `scrollLeft`
+  appearance, or a window resize) landed the indicator exactly `scrollLeft`
   pixels toward the start. Fixed by converting the measurement to content
   space (T56).
 
@@ -161,8 +161,8 @@ the public surface is identical to `1.2.0`.
   was a logical `inset-inline-start`, which resolves to the *opposite* edge
   under RTL from the physical measurement driving its transform, pushing it
   off the row entirely; it is now the physical `left` edge, matched to the
-  physical measurement. And selecting a tab called `scrollIntoView`, which
-  walks every scrollable ancestor and could scroll the whole page — it now
+  physical measurement. Selecting a tab also called `scrollIntoView`, which
+  walks every scrollable ancestor and could scroll the whole page. It now
   scrolls only the tab row itself, centering the selection the way the
   pinned AndroidX `ScrollableTabRow` does.
 
@@ -174,8 +174,8 @@ the public surface is identical to `1.2.0`.
   fractional focal `Modifier.zIndex`, but the carousel created no stacking
   context of its own, so those levels joined the *page's* stacking context
   instead of staying scoped to the carousel's own layout, as the source's
-  ordering is. Any page chrome under `z-index: 1000` — a sticky header being
-  the reported case — lost to a carousel scrolled beneath it. Fixed with one
+  ordering is. Any page chrome under `z-index: 1000` (a sticky header in
+  the reported case) lost to a carousel scrolled beneath it. Fixed with one
   `isolation: isolate` declaration, containing the parallax stacking the way
   the source's sibling-scoped `zIndex` modifier always was (T57). See
   ADR 0040's Corrections section.
@@ -185,9 +185,9 @@ the public surface is identical to `1.2.0`.
 Same as `1.2.0`: `npm run check:docs` and `npm run verify`. See
 [RELEASE_READINESS.md](RELEASE_READINESS.md) for the `1.2.1` audit.
 
-## 1.2.0 — 2026-07-26
+## 1.2.0 (2026-07-26)
 
-Status: prepared minor release. Additive only — seven new conformant families
+Status: prepared minor release. Additive only: seven new conformant families
 lifting the matrix from the published `1.1.0` count of 34 to 41, plus one
 provenance correction to an existing component's token value. No existing
 export, prop, token name, dependency, or export-map path is removed or
@@ -207,8 +207,8 @@ renamed. A consumer on `1.1.0` upgrades without edits.
   from AndroidX `Divider.kt` at the pinned revision
   `a90df2fc27e026b9ad2ed569f203a260c1041fab` (ADR 0034; T42). One `orientation`
   prop covers both source composables. An `as` prop selects `hr` (default),
-  `div`, or `li` — `li` is required inside `<ul>`/`<ol>`, whose content model
-  rejects `hr`. A `decorative` prop removes the line from the accessibility
+  `div`, or `li` (`li` is required inside `<ul>`/`<ol>`, whose content model
+  rejects `hr`). A `decorative` prop removes the line from the accessibility
   tree; the default exposes a native separator. Thickness and color are
   component tokens rather than props, so overrides compose with the theme and
   never emit an inline style. This is the first family whose generated token
@@ -218,7 +218,7 @@ renamed. A consumer on `1.1.0` upgrades without edits.
   `a90df2fc27e026b9ad2ed569f203a260c1041fab` (ADR 0035; T43). Content selects
   the variant exactly as the source does: `<Badge />` is the 6px dot and
   `<Badge>3</Badge>` is the 16px pill that grows with its count.
-  `BadgeAnchor` reproduces the source's placement — offsets that change with
+  `BadgeAnchor` reproduces the source's placement: offsets that change with
   the badge's content, relative placement that mirrors under RTL, and
   out-of-flow sizing so an anchor measures only its content. A `label` prop
   names the badge for assistive technology, which the Compose source has no
@@ -226,7 +226,7 @@ renamed. A consumer on `1.1.0` upgrades without edits.
   hide their icon slots from the accessibility tree.
 - **`badge` on navigation and tab items.** `NavigationBar`, `NavigationRail`,
   `NavigationDrawer`, `NavigationSuite`, and `Tabs` accept an optional `badge`
-  per item — the five components the pinned source makes room for one on. The
+  per item, matching the five components the pinned source supports. The
   bar, rail, and tabs anchor it to the icon. The drawer renders it as an
   end-side label, because `NavigationDrawerItem`'s own `badge` is a different
   affordance: a trailing count in the item's text color rather than the
@@ -236,7 +236,7 @@ renamed. A consumer on `1.1.0` upgrades without edits.
   revision `a90df2fc27e026b9ad2ed569f203a260c1041fab` (ADR 0037; T45). Upstream
   splits the family across three public composables that do not partition by
   "sheet" versus "not sheet", so a `variant` prop selects the inline surface or
-  the modal one — scrim, focus containment, outside-click and back-press
+  the modal one. Scrim, focus containment, outside-click, and back-press
   dismissal follow the variant rather than a second component. Dragging is
   handle-only, matching the source's own gesture ownership. `BottomSheetScaffold`
   is documented as a recipe over `AppBar` and this component instead of shipping
@@ -246,10 +246,10 @@ renamed. A consumer on `1.1.0` upgrades without edits.
   from `AppBar.kt` at the same pinned revision (ADR 0038; T46). `size` selects
   the small/medium/large ladder and its two-row forms; `titleAlignment` covers
   the centered specimen. Compose's `NestedScrollConnection` scroll behaviors have
-  no web equivalent, so `scrollBehavior` is rebuilt on web-native primitives —
-  `position: sticky` for the pinned case, scroll position of a named container
-  for the collapsing ones — preserving the sourced color and height matrix
-  without a nested-scroll protocol. The catalog row splits three ways: bottom
+  no web equivalent, so `scrollBehavior` is rebuilt on web-native primitives
+  (`position: sticky` for the pinned case, and the scroll position of a named
+  container for the collapsing ones), preserving the sourced color and height
+  matrix without a nested-scroll protocol. The catalog row splits three ways: bottom
   bars are excluded (the design catalog moved them to Toolbars, and
   `FlexibleBottomAppBar` already reads `DockedToolbarTokens`), and the search
   app bar ships with the Search family, whose source it actually comes from. New
@@ -259,7 +259,7 @@ renamed. A consumer on `1.1.0` upgrades without edits.
   ported from `SearchBar.kt` at the same pinned revision (ADR 0039; T47). The
   source's six current composables collapse onto `appearance` (contained or
   divided) and `layout` (docked or full-screen); upstream renders the expanded
-  search in a `Dialog` or `Popup`, which is not portable, but its structure is —
+  search in a `Dialog` or `Popup`, which is not portable, but its structure is:
   the expanded surface owns its own field and the collapsed bar sits behind it.
   `layout` defaults to adaptive so the docked and full-screen forms are chosen by
   viewport rather than hardcoded. `SearchAppBar` is the app-bar-chrome form that
@@ -301,16 +301,16 @@ renamed. A consumer on `1.1.0` upgrades without edits.
   deprecated overloads defaults to `HorizontalDivider()`, which is
   `outlineVariant`. T19 had no `Divider` component to trace the generic
   composable to; T42 added one, so the color is corrected (ADR 0034). The rule
-  under a tab row shifts from `surfaceVariant` to `outlineVariant` — both are
+  under a tab row shifts from `surfaceVariant` to `outlineVariant`. Both are
   low-emphasis outline roles, and the change makes it match every other Material
   divider. `--m3e-comp-tabs-divider-color` and `-height` keep their names and
   remain overridable, so no theming surface changed.
 
-## 1.1.0 — 2026-07-23
+## 1.1.0 (2026-07-23)
 
-Status: prepared minor release. Additive only — two new components, no change to
-any existing export, prop, token, dependency, or export-map path. A consumer on
-`1.0.3` upgrades without edits.
+Status: prepared minor release. Additive only: two new components, with no
+change to any existing export, prop, token, dependency, or export-map path. A
+consumer on `1.0.3` upgrades without edits.
 
 ### Added
 
@@ -320,8 +320,8 @@ any existing export, prop, token, dependency, or export-map path. A consumer on
   continuous, stepped, centered, and vertical paths behind an `orientation`
   option, with `topToBottom` replacing the legacy `reverseDirection`;
   `RangeSlider` owns two semantic thumbs constrained not to cross. Each semantic
-  thumb is a real `<input type="range">` — carrying role, value, name, focus,
-  disabled state, form participation, and ref — beneath an `aria-hidden`
+  thumb is a real `<input type="range">` (carrying role, value, name, focus,
+  disabled state, form participation, and ref) beneath an `aria-hidden`
   Material rendering tree. Pointer gestures and keyboard deltas follow the pinned
   tap/slop/RTL/vertical/nearest-thumb rules rather than a browser's default
   range increments. The whole 48px track is the interactive target; the root
@@ -337,7 +337,7 @@ any existing export, prop, token, dependency, or export-map path. A consumer on
 `npm run verify` (13 gates). See [RELEASE_READINESS.md](RELEASE_READINESS.md)
 for the `1.1.0` audit.
 
-## 1.0.3 — 2026-07-22
+## 1.0.3 (2026-07-22)
 
 Status: prepared patch release. No export, prop, token, or dependency change;
 the public surface is identical to `1.0.0`.
@@ -348,7 +348,7 @@ the public surface is identical to `1.0.0`.
   `Tooltip`, and `Snackbar` render into `document.body`, which is a sibling of
   the element `Material3Provider` renders rather than a descendant, so they
   inherited none of its scope and resolved every custom property against
-  `:root` — which carries the light scheme unconditionally as the
+  `:root`, which carries the light scheme unconditionally as the
   no-JavaScript visual contract. Each now reconstitutes the enclosing scope on
   its own portal root (ADR 0029; T36).
 
@@ -364,8 +364,8 @@ the public surface is identical to `1.0.0`.
     only in color.
   - **`Tooltip` and `Snackbar` were inverted the wrong way.** Both paint
     `inverseSurface`, so looking light on a dark page is correct; what they
-    actually rendered was the light scheme's inverse — a dark chip on a dark
-    page. The right role against the wrong scheme.
+    actually rendered was the light scheme's inverse: a dark chip on a dark
+    page. It used the right role against the wrong scheme.
 
   Nested scopes are honored: an overlay opened inside a nested provider carries
   that nested scope. An overlay with no provider above it emits no scope at
@@ -379,7 +379,7 @@ the public surface is identical to `1.0.0`.
 Same as `1.0.0`: `npm run check:docs` and `npm run verify`. See
 [RELEASE_READINESS.md](RELEASE_READINESS.md) for the `1.0.3` audit.
 
-## 1.0.2 — 2026-07-22
+## 1.0.2 (2026-07-22)
 
 Status: prepared patch release. No export, prop, token, or dependency change;
 the public surface is identical to `1.0.0`.
@@ -393,7 +393,7 @@ carries **both** patches. A consumer upgrading from `1.0.0` receives the
 - `NavigationDrawer`: the `'modal'` variant could not be closed by pointer. It
   wired `showModal()`/`close()` and a native `close` listener but no
   outside-click handling, and it renders no close affordance of its own, so
-  Escape was its only dismissal path — with nothing on screen saying so. A
+  Escape was its only dismissal path, with nothing on screen saying so. A
   click on the scrim now closes it, matching both the component's own
   documented contract ("Escape/outside-click dismissal") and the pinned
   source's clickable scrim. Dismissal is unconditional; a consumer that needs
@@ -416,11 +416,11 @@ Carried from the unpublished `1.0.1`: `scripts/audit-rendering.mjs`
 Same as `1.0.0`: `npm run check:docs` and `npm run verify`. See
 [RELEASE_READINESS.md](RELEASE_READINESS.md) for the `1.0.2` audit.
 
-## 1.0.1 — 2026-07-21
+## 1.0.1 (2026-07-21)
 
 Status: prepared but never published. The `v1.0.1` tag exists on `main`, but the
-version was never pushed to the registry — the registry went `1.0.0` straight to
-`1.0.2`, which carries this patch's contents. No export, prop, token, or
+version was never pushed to the registry; the registry went from `1.0.0` straight
+to `1.0.2`, which carries this patch's contents. No export, prop, token, or
 dependency change; the public surface is identical to `1.0.0`.
 
 ### Fixed
@@ -436,9 +436,9 @@ dependency change; the public surface is identical to `1.0.0`.
 - `scripts/audit-rendering.mjs` (`npm run audit:rendering`): a browser-based
   audit, run against the built playground, that checks for elevation shadows
   clipped by an ancestor and interactive targets under the WCAG 2.2 SC 2.5.8
-  floor — defects that compile, pass jsdom-based unit tests, and are still
-  wrong on screen. Not part of `npm run verify`, since it needs a real browser;
-  documented in `AGENTS.md`.
+  floor, catching defects that compile, pass jsdom-based unit tests, and are
+  still wrong on screen. Not part of `npm run verify`, since it needs a real
+  browser; documented in `AGENTS.md`.
 - The in-repository documentation site at `m3e.language-lit.com`, built from
   the library's own components and consuming only its public exports (ADR
   0028).
@@ -448,7 +448,7 @@ dependency change; the public surface is identical to `1.0.0`.
 Same as `1.0.0`: `npm run check:docs` and `npm run verify`. See
 [RELEASE_READINESS.md](RELEASE_READINESS.md) for the `1.0.1` audit.
 
-## 1.0.0 — 2026-07-21
+## 1.0.0 (2026-07-21)
 
 Status: prepared stable release. The cutover replaces the 0.3 surface; it does
 not publish to the registry or create a remote release.

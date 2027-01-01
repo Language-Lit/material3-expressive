@@ -5,7 +5,7 @@ icon slots, and supporting/error text, in the `filled` and `outlined`
 variants. By default it renders the Material 3 Expressive style
 (`appearance="expressive"`), with `appearance="standard"` available for M3
 baseline compatibility. It shares its field decoration with `TextArea` and
-`Select` — the pinned source itself reuses one decoration layer for both
+`Select`, since the pinned source itself reuses one decoration layer for both
 single- and multi-line fields.
 
 ```tsx
@@ -39,14 +39,14 @@ import '@language-lit/material3-expressive/styles.css'
   `IconButton` to clear text or toggle password visibility) remain clickable
   and focusable while decorative icons continue to forward clicks to the input.
 - Value state is left entirely to native controlled/uncontrolled `input`
-  behavior — this component owns no derived value state, so React's own
+  behavior. This component owns no derived value state, so React's own
   development warnings for conflicting `value`/`defaultValue` already apply.
 - `type` accepts text-like values (`text`, `email`, `password`, `search`,
   `tel`, `url`, `number`); types with incompatible browser-owned chrome are
   excluded at the type level.
 - `error` sets `aria-invalid` (unless the caller already set their own) and
   recolors the container/outline, label, trailing icon, and supporting text.
-  It does not alter `supportingText` content — the caller owns the message.
+  It does not alter `supportingText` content; the caller owns the message.
 
 ## Floating label
 
@@ -54,15 +54,15 @@ The label floats between a large resting position/type size and a small
 top-aligned position/type size, driven by the input's own native
 `:focus`/`:placeholder-shown` pseudo classes rather than React-rendered
 state. That means the label repositions correctly even when the value
-changes outside a normal input event — browser autofill, a form reset, an
-imperative ref write — the same native-truth precedent established for
+changes outside a normal input event (browser autofill, a form reset, or an
+imperative ref write), following the same native-truth precedent established for
 Radio's checked state.
 
 A caller-supplied `placeholder` is shown only once the label has floated
 clear of the input's resting position, matching the pinned source's own
 placeholder slot. When no `placeholder` is supplied, the native attribute
-still resolves to a single space internally — purely so
-`:placeholder-shown` keeps working — and nothing is visibly shown.
+still resolves to a single space internally (so `:placeholder-shown` keeps
+working), and nothing is visibly shown.
 
 ## Variants
 

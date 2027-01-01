@@ -19,7 +19,7 @@ import '@language-lit/material3-expressive/styles.css'
 
 ## Contract
 
-- `children` are rendered directly — typically `IconButton`s. Arrow keys
+- `children` are rendered directly (typically `IconButton`s). Arrow keys
   (`ArrowLeft`/`ArrowRight` for `orientation="horizontal"`, the default;
   `ArrowUp`/`ArrowDown` for `"vertical"`) move focus among them with
   wraparound; `Home`/`End` jump to the first/last. Only the current item

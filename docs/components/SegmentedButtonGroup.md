@@ -1,7 +1,7 @@
 # SegmentedButtonGroup
 
 `SegmentedButtonGroup` renders a row of Material segmented buttons from one
-declarative `segments` array — a native radio group for mutually exclusive
+declarative `segments` array: a native radio group for mutually exclusive
 selection, or independent native checkboxes for multi-selection. There is no
 compound-children API: content, order, and count all come from `segments`.
 
@@ -25,8 +25,8 @@ import '@language-lit/material3-expressive/styles.css'
 
 - Each segment renders one native `<input type="radio">` (single-choice,
   the default) or `<input type="checkbox">` (`multiple: true`) wrapped in
-  its own native `<label>` — the label's visible text is that control's
-  accessible name, with no separate `id` plumbing.
+  its own native `<label>`, so the label's visible text is that control's
+  accessible name with no separate `id` plumbing.
 - The group root carries `role="radiogroup"` or `role="group"`; its
   accessible name comes from a caller-supplied `aria-label`/`aria-labelledby`.
 - `value`/`defaultValue`/`onValueChange` are `string` in single-choice mode
@@ -47,8 +47,8 @@ import '@language-lit/material3-expressive/styles.css'
 | `true` | `<input type="checkbox">`, shared `name` | Independent; every control reaches sequential focus |
 
 Because selection is entirely native, an uncontrolled single-choice group's
-mutual exclusivity is browser-owned even without this component re-rendering
-— the same guarantee this library's Radio already relies on. A native form
+mutual exclusivity is browser-owned even without this component re-rendering,
+relying on the same guarantee as this library's Radio. A native form
 reset restores every control's own default selection with no library-owned
 state involved in that restoration.
 
@@ -69,7 +69,7 @@ checked values are all retrievable through `FormData.getAll(name)`.
 
 The first segment rounds only its inline-start corners, the last rounds only
 its inline-end corners, interior segments stay square, and a lone segment is
-fully rounded — mirroring correctly under RTL since the rounding follows
+fully rounded, mirroring correctly under RTL since the rounding follows
 logical corner properties, not physical sides. Adjacent segments overlap by
 exactly one border width so shared edges coincide instead of doubling, and a
 selected or currently-interacting segment's border stays visually on top of

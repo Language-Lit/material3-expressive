@@ -2,7 +2,7 @@
 
 `LinearProgress` renders a straight, horizontal progress bar. Pass `value`
 for determinate progress, or omit it entirely for a continuously animating
-indeterminate bar — the same contract a native `<progress>` element uses.
+indeterminate bar, using the same contract as a native `<progress>` element.
 
 ```tsx
 import { LinearProgress } from '@language-lit/material3-expressive'
@@ -19,7 +19,7 @@ import '@language-lit/material3-expressive/styles.css'
   continuously animating pair of bars with no `aria-valuenow` at all,
   signaling a busy/indeterminate state to assistive technology.
 - `max` defaults to `1`. `aria-label`/`aria-labelledby` provide the
-  required accessible name — `LinearProgress` has no visible label of its
+  required accessible name, since `LinearProgress` has no visible label of its
   own.
 - `inline-size` defaults to `100%` (full-width, like a native `<progress>`
   element); set it via ordinary CSS on the root or a wrapping container.

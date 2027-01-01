@@ -20,8 +20,8 @@ and installable.
 | `tailwind-preset` plus package content glob | Removed; no equivalent and none required |
 | Provider for link/image adapters | Theme-scoping `Material3Provider` |
 | Hooks and utilities subpaths | Removed; use the exported theme/token/component APIs |
-| — | `@language-lit/material3-expressive/theme` (React-free) |
-| — | `@language-lit/material3-expressive/tokens` (React-free) |
+| None | `@language-lit/material3-expressive/theme` (React-free) |
+| None | `@language-lit/material3-expressive/tokens` (React-free) |
 
 Because both releases now occupy the same import paths, an application cannot
 render 0.3 and 1.0 side by side from a single installed version. Stage the

@@ -37,14 +37,14 @@ import '@language-lit/material3-expressive/styles.css'
 - `colorStyle` sets the trigger and item palette to `primary` (default),
   `secondary`, or `tertiary`. Item labels use `TitleMedium`.
 - `children` are `FabMenuItem`s (`icon`, `children` as the label,
-  `onClick`, `disabled`). Collapsed items are `inert` — removed from both
+  `onClick`, `disabled`). Collapsed items are `inert`, removed from both
   the accessibility tree and tab order, but kept in the DOM for the
   reveal transition.
 - The trigger exposes `aria-expanded`/`aria-haspopup="true"`/
   `aria-controls`. `ArrowDown` (or `Tab`) from a focused, expanded
   trigger moves focus to the first item.
 - Wiring the menu to real navigation/actions is entirely up to
-  `onClick` on each `FabMenuItem` — `FabMenu` does not own routing or any
+  `onClick` on each `FabMenuItem`. `FabMenu` does not own routing or any
   overlay/menu semantics beyond the disclosure pattern above.
 
 ## Tokens and boundaries
@@ -52,5 +52,5 @@ import '@language-lit/material3-expressive/styles.css'
 Colors, geometry, and motion timing come entirely from
 `--m3e-comp-fab-menu-*` CSS custom properties, scoped by
 `Material3Provider`. `FabMenu` injects no runtime styles and uses no
-`requestAnimationFrame` loop — the trigger's collapsed/expanded morph and
+`requestAnimationFrame` loop; the trigger's collapsed/expanded morph and
 each item's staggered reveal are both plain CSS transitions.

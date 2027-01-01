@@ -30,8 +30,8 @@ import '@language-lit/material3-expressive/styles.css'
 
 - `open`/`defaultOpen`/`onOpenChange` follow the same controlled/
   uncontrolled shape as every other stateful component. `onOpenChange`
-  fires whenever the dialog closes itself — Escape, an outside click, or a
-  native `<form method="dialog">` submission — never for a programmatic
+  fires whenever the dialog closes itself (via Escape, an outside click, or a
+  native `<form method="dialog">` submission), never for a programmatic
   `open` change the caller makes itself.
 - `icon`, `title`, `children` (the body/supporting-text region), and
   `actions` are all optional named regions rendered in that order; omitting
@@ -42,7 +42,7 @@ import '@language-lit/material3-expressive/styles.css'
   that same element.
 
 A controlled dialog's own native dismissal is always reported through
-`onOpenChange`, but is not forcibly reverted if the consumer ignores it —
+`onOpenChange`, but is not forcibly reverted if the consumer ignores it;
 the native close already happened by the time your handler runs. Commit the
 new value through `onOpenChange` the same way you would for any other
 controlled/uncontrolled component.
@@ -69,12 +69,12 @@ backdrop to click, and do not dismiss on Escape by native default.
 `title`, when present, sets `aria-labelledby` to a generated id unless you
 pass an explicit `aria-label`/`aria-labelledby`. `children`, when present,
 sets `aria-describedby` the same way. Supply at least one of `title`,
-`aria-label`, or `aria-labelledby` — a dialog with no accessible name warns
-in development.
+`aria-label`, or `aria-labelledby`, because a dialog with no accessible name
+warns in development.
 
 Initial focus placement and, on close, focus restoration to whatever was
 focused before the dialog opened are both native `<dialog>` behavior for
-either `modal` value — there is no library-owned focus-management code to
+either `modal` value, with no library-owned focus-management code to
 configure.
 
 ## Forms
@@ -95,7 +95,7 @@ configure.
 ```
 
 A `<form method="dialog">` submission inside the dialog closes it and calls
-`onOpenChange(false)` with no extra wiring — it reaches the consumer through
+`onOpenChange(false)` with no extra wiring. It reaches the consumer through
 the same native `close` event as Escape or an outside click.
 
 ## Sizing
@@ -103,7 +103,7 @@ the same native `close` event as Escape or an outside click.
 The dialog's own width stays between 280px and 560px, clamped against the
 viewport with a margin on each side; very tall content scrolls inside the
 dialog rather than overflowing the viewport. There is no separate
-full-screen or breakpoint-driven variant — this bounded, content-fit sizing
+full-screen or breakpoint-driven variant, as this bounded, content-fit sizing
 is the adaptive behavior.
 
 ## Tokens and boundaries

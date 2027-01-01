@@ -28,14 +28,14 @@ const [open, setOpen] = useState(false)
 - `items`, `value`/`defaultValue`/`onValueChange` reuse `NavigationBar`'s
   own `NavigationItem` shape and link-safe `href` behavior.
 - `variant` (default `'modal'`):
-  - `'modal'` — a temporary overlay using the same native `<dialog>`
+  - `'modal'`: a temporary overlay using the same native `<dialog>`
     technique `Dialog` uses (`showModal()`/`close()`, Escape/outside-click
     dismissal), sliding in from the logical start edge. `open`/
     `defaultOpen`/`onOpenChange` control it.
-  - `'dismissible'` — a non-modal panel that collapses/expands in place,
+  - `'dismissible'`: a non-modal panel that collapses/expands in place,
     pushing adjacent content rather than overlaying it. Also controlled by
     `open`/`defaultOpen`/`onOpenChange`.
-  - `'permanent'` — always visible; `open`/`defaultOpen`/`onOpenChange` are
+  - `'permanent'`: always visible; `open`/`defaultOpen`/`onOpenChange` are
     accepted but ignored.
 
 ## Tokens and boundaries

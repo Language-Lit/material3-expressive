@@ -21,8 +21,8 @@ import '@language-lit/material3-expressive/styles.css'
 ## Contract
 
 - `items`, `value`/`defaultValue`/`onValueChange` are identical to
-  `NavigationBar`'s own contract — see its documentation for the full
-  `NavigationItem` shape and link-safe `href` behavior.
+  `NavigationBar`'s own contract (see its documentation for the full
+  `NavigationItem` shape and link-safe `href` behavior).
 - `header` is a consumer-owned region rendered above the items, typically
   a `FloatingActionButton` or menu button, matching the pinned source's
   own `header` slot.

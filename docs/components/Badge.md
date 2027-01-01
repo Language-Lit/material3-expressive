@@ -1,6 +1,6 @@
 # Badge
 
-`Badge` is the small notification marker that sits on an icon — a bare dot for
+`Badge` is the small notification marker that sits on an icon: a bare dot for
 "something is new", or a short count. `BadgeAnchor` positions one against the
 content it belongs to.
 
@@ -44,8 +44,8 @@ childless badge is the 6px dot, and any content makes it the 16px pill. A zero
 count still counts as content, so `<Badge>{0}</Badge>` stays large.
 
 Material caps badge text at four characters including a `+`, so `999+` is the
-widest intended label. Longer text keeps working — the pill grows from its
-leading edge outward — but it stops matching the specification.
+widest intended label. Longer text keeps working (the pill grows from its
+leading edge outward), but it stops matching the specification.
 
 `BadgeAnchor` takes the badge through `badge` and the content it decorates
 through `children`. It measures exactly its children: the badge is taken out of
@@ -63,7 +63,7 @@ exposes the badge as an image with that name and prunes the visible glyph, so
 the count is announced once rather than twice.
 
 Supply it whenever the badge carries meaning. Without it the badge exposes no
-role at all — a labelled badge's own text is still read as ordinary content, but
+role at all. A labelled badge's own text is still read as ordinary content, but
 a bare dot is silent, which is the right default only when something else
 already conveys the same thing.
 
@@ -122,7 +122,7 @@ each. The design specification's separate "3dp" and "8dp" corner radii are the
 same statement measured on a 6px dot and a 16px pill.
 
 The sizes are minimums, matching the source's `defaultMinSize`. To make a badge
-smaller than its minimum, override the minimum as well as the size — setting the
+smaller than its minimum, override the minimum as well as the size; setting the
 size alone leaves the floor in place.
 
 Label typography is read from the `label-small` typescale directly rather than

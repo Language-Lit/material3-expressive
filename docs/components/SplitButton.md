@@ -26,8 +26,8 @@ import '@language-lit/material3-expressive/styles.css'
   `onClick` fires only for the leading button.
 - `trailingIcon` and `trailingLabel` (the icon-only button's accessible
   name) are required. `selected`/`defaultSelected`/`onSelectedChange`
-  follow the same controlled/uncontrolled toggle contract as `IconButton`
-  — wire them to an actual menu (e.g. this project's own `Menu`) yourself.
+  follow the same controlled/uncontrolled toggle contract as `IconButton`;
+  wire them to an actual menu (e.g. this project's own `Menu`) yourself.
 - `variant` (`filled` | `tonal` | `elevated` | `outlined`, default
   `filled`) and `size` (`extra-small` | `small` | `medium` | `large` |
   `extra-large`, default `small`) apply to both buttons together.

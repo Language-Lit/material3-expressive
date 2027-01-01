@@ -14,8 +14,8 @@
 | `tailwind-preset`とパッケージのcontent glob | 削除。代替はなく、追加も不要 |
 | リンク／画像アダプター用プロバイダー | テーマをスコープする`Material3Provider` |
 | hooksとutilitiesのサブパス | 削除。公開されたtheme／token／component APIを使用 |
-| — | `@language-lit/material3-expressive/theme`（Reactを含まない） |
-| — | `@language-lit/material3-expressive/tokens`（Reactを含まない） |
+| なし | `@language-lit/material3-expressive/theme`（Reactを含まない） |
+| なし | `@language-lit/material3-expressive/tokens`（Reactを含まない） |
 
 両リリースが同じimportパスを使うため、1つのインストール済みバージョンから0.3と1.0を同時にレンダリングすることはできません。本番コードを段階的に変更するのではなく、ブランチを作ってアップグレードしてください。
 

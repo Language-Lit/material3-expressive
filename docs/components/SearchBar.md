@@ -40,8 +40,8 @@ guidance, the field's accessible name unless `aria-label` overrides it.
 
 `query`/`defaultQuery`/`onQueryChange` control the text; `expanded`/
 `defaultExpanded`/`onExpandedChange` control whether results are showing.
-`onSearch` fires when the query is submitted with Enter — the web's own form of
-the source's search IME action — and deliberately leaves the results showing,
+`onSearch` fires when the query is submitted with Enter (the web equivalent of
+the source's search IME action) and deliberately leaves the results showing,
 because the specification asks for the input text to stay visible after a
 query.
 
@@ -50,8 +50,8 @@ Expressive treatment the design site recommends: the field keeps its filled
 container in every state, and results sit in their own surface. `"divided"` is
 the baseline treatment, where a divider separates the field from the results.
 
-`layout` selects where results appear and defaults to `"adaptive"`, which is the
-guidance itself — full-screen in a compact window, docked in anything wider,
+`layout` selects where results appear and defaults to `"adaptive"`, following
+the guidance: full-screen in a compact window, docked in anything wider,
 switching live at the 600px breakpoint. Pass `"docked"` or `"fullScreen"` to
 pin the choice.
 
@@ -60,16 +60,17 @@ guidance allows at most two trailing icons; the avatar renders at its
 specified 30px, full-corner.
 
 `children` are the suggestions or results. The container is empty by default and
-adds no semantics of its own — compose it from `ListItem`, add category labels,
+adds no semantics of its own: compose it from `ListItem`, add category labels,
 put filter chips in it, or separate groups with a gap. That is the
 specification's own instruction ("use the list component to add content"), so it
 stays composition rather than API.
 
 `SearchAppBar` wraps one search bar, with `navigationIcon` and `actions` slots
-and a `scrollBehavior` of `"none"` (default), `"pinned"`, or `"enterAlways"` —
-the two behaviors the guidance lists: remain fixed at the top, or scroll away
-with content and reappear on the way back up. `scrollContainer` names the
-scrollable element when the page does not scroll at the document level.
+and a `scrollBehavior` of `"none"` (default), `"pinned"`, or `"enterAlways"`,
+matching the two behaviors the guidance lists: remain fixed at the top, or
+scroll away with content and reappear on the way back up. `scrollContainer`
+names the scrollable element when the page does not scroll at the document
+level.
 
 `className` is merged after the library class, every other native attribute
 reaches the field, and `ref` forwards to the `<input>`. `SearchAppBar`'s `ref`
@@ -78,7 +79,7 @@ forwards to its `<header>`.
 ## Behavior
 
 Search expands on pointer activation, on typing a character, or on the down
-key — never on plain focus, so tabbing past a search bar cannot take over the
+key, never on plain focus, so tabbing past a search bar cannot take over the
 screen. Deleting text never expands a collapsed bar. The down key while
 expanded moves focus into the results.
 
@@ -159,7 +160,7 @@ from the filled text field's roles.
 
 A search bar ships flat: the generated `ContainerElevation` is level 3, but both
 of the source's own elevation defaults are level 0, so the token has no read
-path and none is registered. Predictive back is excluded — it is an Android
-system gesture, and the browser owns its own back affordance — along with
+path and none is registered. Predictive back is excluded (it is an Android
+system gesture, and the browser owns its own back affordance), along with
 window insets, soft-keyboard interception, and the binary-compatibility shims.
 The full list is in the conformance record.

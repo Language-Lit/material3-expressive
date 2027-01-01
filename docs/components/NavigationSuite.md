@@ -28,8 +28,8 @@ import '@language-lit/material3-expressive/styles.css'
   `header` passes through whenever a rail is active.
 - `barItemLayout` is passed to the compact bar. It accepts the same layouts
   as `NavigationBar` and defaults to vertical.
-- Registers no component tokens of its own — whichever of `NavigationBar`/
-  `NavigationRail`/`NavigationDrawer` is currently rendered supplies every
+- Registers no component tokens of its own. Whichever of `NavigationBar`,
+  `NavigationRail`, or `NavigationDrawer` is currently rendered supplies every
   color, geometry, and motion value.
 - Server-rendered and pre-hydration markup always reflects the compact
   tier (`NavigationBar`), since there is no real viewport to measure yet;

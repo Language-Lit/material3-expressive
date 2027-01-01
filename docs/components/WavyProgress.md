@@ -4,7 +4,7 @@
 a smooth quadratic wave along a bar (`shape="linear"`, the default) or a
 rounded nine-point ripple around a ring (`shape="circular"`). Pass `value`
 for determinate progress, or omit it entirely for a continuously animating
-indeterminate wave — the same contract a native `<progress>` element uses.
+indeterminate wave, using the same contract as a native `<progress>` element.
 
 ```tsx
 import { WavyProgress } from '@language-lit/material3-expressive'
@@ -26,8 +26,8 @@ import '@language-lit/material3-expressive/styles.css'
 - `max` defaults to `1`. `aria-label`/`aria-labelledby` provide the
   required accessible name.
 - `shape="linear"`'s `inline-size` defaults to `100%`; `shape="circular"`
-  has a fixed `48px` intrinsic size — the same width-flexibility split
-  `LinearProgress`/`CircularProgress` use.
+  has a fixed `48px` intrinsic size, matching the width-flexibility split of
+  `LinearProgress` and `CircularProgress`.
 - The linear wave reserves half of its `4px` stroke at both edges of the
   `10px` container, so crests and troughs remain complete. The circular wave
   uses matched circle/star cubic paths inside a stroke-safe `44px` drawing
@@ -47,6 +47,6 @@ import '@language-lit/material3-expressive/styles.css'
 Colors, geometry, and motion timing come entirely from `--m3e-comp-wavy-
 progress-*` CSS custom properties, scoped by `Material3Provider`.
 `WavyProgress` injects no runtime styles, uses no `requestAnimationFrame`
-loop (every animation — wave travel, indeterminate motion, amplitude
-ramp — is pure CSS `transform`/`@keyframes`/`transition`), and imports no Next.js, Vite, router, animation library, or private application
-code.
+loop (wave travel, indeterminate motion, and amplitude ramp are all pure CSS
+`transform`/`@keyframes`/`transition`), and imports no Next.js, Vite, router,
+animation library, or private application code.

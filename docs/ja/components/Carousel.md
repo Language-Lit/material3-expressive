@@ -43,9 +43,9 @@ import '@language-lit/material3-expressive/styles.css'
 | `multiBrowse` | 多数の視覚的な項目を一度に見る | `preferredItemWidth` |
 | `uncontained` | テキスト主体、または高度にカスタマイズした項目 | `itemWidth` |
 | `multiAspect` | 形状が実際に異なる項目 | 各項目の`aspectRatio` |
-| `hero` | 非常に大きな項目を目立たせる | — |
-| `centeredHero` | 2つのプレビューの中央に同じ項目を配置する | — |
-| `fullScreen` | 没入型の縦方向フィード | — |
+| `hero` | 非常に大きな項目を目立たせる | なし |
+| `centeredHero` | 2つのプレビューの中央に同じ項目を配置する | なし |
+| `fullScreen` | 没入型の縦方向フィード | なし |
 
 `preferredItemWidth`は目標幅であり、保証値ではありません。配置処理はまず小項目、次に中項目を調整し、最後に大項目の幅を調整して、整数個の項目がコンテナーに収まるようにします。`minSmallItemWidth`と`maxSmallItemWidth`で小項目の幅を制限します。既定範囲は仕様に基づく40〜56pxです。
 
@@ -95,7 +95,7 @@ Carouselにはアクセシブルな名前が必要なので、`aria-label`また
 
 コンテンツは項目に合わせて調整されず、項目によってクリップされます。スナップ位置は項目幅から導かれるため、項目の幅は配置時の幅そのものです。幅が狭くなっても読みやすさを保つ必要があるテキストには、マスクのインセットである`--m3e-carousel-item-inset-start`と`--m3e-carousel-item-inset-end`を適用します。そうしない場合、テキストは移動せず、字形の途中で切り取られます。
 
-## すべて表示 — アクセシビリティ要件 {#show-all-the-accessibility-requirement}
+## すべて表示：アクセシビリティ要件 {#show-all-the-accessibility-requirement}
 
 縦方向にスクロールするページ上の横方向Carouselでは、横スクロール以外の方法でも全項目へ移動できるようにします。MaterialはCarouselの下に**すべて表示**ボタンを置くか、見出しの横に矢印を置くよう求めています。これはpropではなく、次のように組み合わせます。
 

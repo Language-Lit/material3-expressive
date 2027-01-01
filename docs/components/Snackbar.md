@@ -1,7 +1,7 @@
 # Snackbar
 
 `Snackbar` renders a portaled, transient status message fixed to the bottom
-of the viewport. It is a single controlled component, not a queue — a
+of the viewport. It is a single controlled component, not a queue; a
 consumer wanting several queued messages manages that in their own state.
 
 ```tsx
@@ -23,15 +23,15 @@ const [open, setOpen] = useState(false)
 
 - `open`/`defaultOpen`/`onOpenChange` follow the same controlled/
   uncontrolled shape as every other stateful component. `onOpenChange`
-  fires whenever the snackbar closes itself — the auto-dismiss timer, the
-  action, or the dismiss button.
+  fires whenever the snackbar closes itself (via the auto-dismiss timer, the
+  action, or the dismiss button).
 - `message` is the required body. `action?: { label, onClick }` renders one
   inline text button; activating it calls `onClick` then closes.
   `dismissible` (default `false`) renders a close icon button;
   `dismissLabel` (default `'Dismiss'`) sets its accessible name.
 - `duration` accepts `'short'` (4000ms), `'long'` (10000ms), `'indefinite'`,
   or an exact millisecond count. It defaults to `'short'` with no `action`
-  and `'indefinite'` with one — matching the pinned Material source's own
+  and `'indefinite'` with one, matching the pinned Material source's own
   default logic.
 
 ## Behavior

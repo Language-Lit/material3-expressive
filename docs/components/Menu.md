@@ -38,7 +38,7 @@ const [open, setOpen] = useState(false)
 
 - `open`/`defaultOpen`/`onOpenChange` follow the same controlled/
   uncontrolled shape as every other stateful component.
-- `anchorRef` points at a trigger you render and own completely — `Menu`
+- `anchorRef` points at a trigger you render and own completely; `Menu`
   renders no trigger of its own. Your trigger is responsible for its own
   `aria-haspopup="menu"`/`aria-expanded`/click wiring, the same
   trigger-agnostic contract `Dialog` already uses for its own open state.
@@ -69,7 +69,7 @@ const [open, setOpen] = useState(false)
 | Opening | Moves real focus to the first enabled item |
 | ArrowDown / ArrowUp | Move focus across enabled items in all groups, wrapping |
 | Home / End | Jump to the first/last enabled item |
-| Typing | Typeahead — jumps to the next item whose (string) label starts with that character |
+| Typing | Typeahead: jumps to the next item whose (string) label starts with that character |
 | Enter / Space | Activates the focused item |
 | Escape | Closes and restores focus to the anchor |
 | Tab / Shift+Tab | Closes and continues the browser's tab order from the anchor |
@@ -81,7 +81,7 @@ pattern rather than Dialog's modal pattern.
 ## Positioning
 
 The popup tries to align its start edge with the anchor's, then its end
-edge, then clamps inside the viewport — the same for the vertical axis,
+edge, then clamps inside the viewport. The same applies on the vertical axis,
 preferring below the anchor, then above, then clamped. Width stays within
 112–280px regardless of anchor width. It repositions on scroll and window
 resize while open.

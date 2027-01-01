@@ -47,9 +47,9 @@ const [value, setValue] = useState<BottomSheetState>('hidden')
 `"hidden" | "partiallyExpanded" | "expanded"`, matching Material's `SheetValue`.
 `onValueChange` reports every settled position, including one the sheet reached
 natively through Escape, a scrim click, or a drag. A controlled sheet is not
-forcibly reverted when a consumer ignores that callback — the same native-truth
-rule `Dialog` documents, because a `<dialog>`'s open state has no React-owned
-reconciliation.
+forcibly reverted when a consumer ignores that callback. This follows the same
+native-truth rule `Dialog` documents, because a `<dialog>`'s open state has no
+React-owned reconciliation.
 
 `partiallyExpanded` rests at a different height per variant, exactly as the
 Material source anchors it. A modal sheet reveals the lesser of half the
@@ -58,7 +58,7 @@ which defaults to 56px and is rejected on a modal sheet, because the source has
 no peek anchor there.
 
 `confirmValueChange` vetoes a pending position. Returning `false` leaves the
-sheet where it is, and it gates every path into a new position — drag, click,
+sheet where it is, gating every path into a new position: drag, click,
 keyboard, Escape, and scrim alike.
 
 `dragHandle` (default `true`) renders the handle. `gesturesEnabled` (default
@@ -77,7 +77,7 @@ A modal sheet's root is a native `<dialog>` opened with `showModal()`, so the
 backdrop, focus trap, inert background, and focus restoration on close are all
 native rather than reconstructed. Its accessible name sits on that element, not
 on an inner box, so the dialog is never left unnamed. A standard sheet is not a
-dialog at all — it docks inline and leaves the page interactive — so it is
+dialog at all: it docks inline and leaves the page interactive, so it is
 exposed as a named `region`, the web semantic for the source's pane title.
 
 The drag handle is a real `<button>`. Material's accessibility guidance requires
@@ -89,8 +89,8 @@ expanded standard sheet collapses to its peek height, a partially expanded sheet
 expands. The handle's label names the action it will perform, and
 `aria-expanded` reports whether the sheet is expanded.
 
-The handle's interactive box is 48px tall — 22px of padding above and below the
-sourced 4px bar — which is both the source's `DragHandleVerticalPadding` and the
+The handle's interactive box is 48px tall (22px of padding above and below the
+sourced 4px bar), which is both the source's `DragHandleVerticalPadding` and the
 target size the guidance requires.
 
 Under `prefers-reduced-motion` the settle transition is removed and the sheet
@@ -132,18 +132,18 @@ The Material catalog delivers this family as three composables. `BottomSheet`
 and `ModalBottomSheet` become the two variants here. `BottomSheetScaffold` does
 not become an export: beyond the sheet, it is an app-shell layout owning
 `topBar`, `snackbarHost`, and a padded content slot, which public components
-already compose without hidden behavior. Its sheet behavior is not lost — the
-peek-height anchoring is what `variant="standard"` reproduces.
+already compose without hidden behavior. Its sheet behavior is preserved
+through `variant="standard"`, which reproduces the peek-height anchoring.
 
-Dragging is handle-only. The source additionally drags the whole surface through
+Dragging is handle-only. The source also drags the whole surface through
 a nested-scroll connection that steals scroll from sheet content; a handle-only
 drag does not have to arbitrate against a scrollable content area, and the
 guidance requires a non-drag alternative regardless. Releases settle with the
 source's own `PositionalThreshold` (56px of travel) and `VelocityThreshold`
 (125px/s).
 
-Predictive back is not reproduced — it is an Android system gesture with no web
-equivalent, and every screenshot case in the pinned source covers it. The
+Predictive back is not reproduced because it is an Android system gesture with
+no web equivalent, and every screenshot case in the pinned source covers it. The
 source's `securePolicy` window flag and its Kotlin binary-compatibility shims
 have no web equivalent either. The source's bottom window inset is reproduced,
 not dropped: `standardWindowInsets` becomes `env(safe-area-inset-bottom)`.

@@ -2,8 +2,8 @@
 
 `Select` is a data-driven combobox: a read-only trigger field built on the
 same chrome as `TextField`, plus a popup listbox built on the same chrome as
-`Menu`. No native `<select>` element is used — Material's opinionated option
-rows cannot be styled inside a native `<select>`'s popup across this
+`Menu`. No native `<select>` element is used because Material's opinionated
+option rows cannot be styled inside a native `<select>`'s popup across this
 library's browser floor.
 
 ```tsx
@@ -26,8 +26,8 @@ import '@language-lit/material3-expressive/styles.css'
 
 - `value`/`defaultValue`/`onValueChange` (all `string`) follow the same
   controlled/uncontrolled shape as every other stateful component.
-- `options: readonly SelectOption[]` is `{ value, label: string, disabled? }`
-  — `label` is a plain string, not a node, since it also becomes the
+- `options: readonly SelectOption[]` is `{ value, label: string, disabled? }`.
+  `label` is a plain string, not a node, since it also becomes the
   trigger's own displayed value, the same way a native `<select>`'s
   `<option>` text is inherently plain text too.
 - `label`, `variant` (`"filled"` default, or `"outlined"`), `appearance`
@@ -36,8 +36,8 @@ import '@language-lit/material3-expressive/styles.css'
   exactly.
 - `open`/`defaultOpen`/`onOpenChange` control the popup listbox, following
   the same shape, if you need to observe or drive it directly.
-- The forwarded ref points at the visible trigger `input` — read-only, not
-  editable; typing does not filter the options.
+- The forwarded ref points at the visible trigger `input`. It is read-only and
+  not editable; typing does not filter the options.
 - The read-only trigger inherits `TextFieldChrome`'s distinct logical
   start/content/end regions. Its optional leading icon and required trailing
   chevron therefore reserve their own space outside the input, keeping the
@@ -55,7 +55,7 @@ none is selected). Open: ArrowDown/ArrowUp/Home/End move the active option,
 typing jumps by prefix, Enter/Space commits and closes, Escape closes
 without changing the value, Tab closes.
 
-Unlike `Menu`, focus never leaves the trigger — the currently highlighted
+Unlike `Menu`, focus never leaves the trigger. The currently highlighted
 option is tracked with `aria-activedescendant`, following the WAI-ARIA APG
 select-only combobox pattern exactly, rather than `Menu`'s own real
 per-item focus movement.

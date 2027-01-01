@@ -49,9 +49,9 @@ platform rather than from key handling.
 | `multiBrowse` | Browsing many visual items at once | `preferredItemWidth` |
 | `uncontained` | Text-heavy or highly customised items | `itemWidth` |
 | `multiAspect` | Items of genuinely different shapes | per-item `aspectRatio` |
-| `hero` | Spotlighting one very large item | — |
-| `centeredHero` | The same, centred between two previews | — |
-| `fullScreen` | Immersive vertical feeds | — |
+| `hero` | Spotlighting one very large item | None |
+| `centeredHero` | The same, centred between two previews | None |
+| `fullScreen` | Immersive vertical feeds | None |
 
 `preferredItemWidth` is a target, not a guarantee: the arrangement adjusts small
 items first, then medium ones, and only then the large width, so a whole number of
@@ -59,8 +59,8 @@ items fits the container. `minSmallItemWidth` and `maxSmallItemWidth` bound the
 small item and default to the specified 40–56px range.
 
 It is also the layout's only responsive lever, and it is yours to move. The
-arrangement adds items as the container grows — at a fixed `186` it fits three
-items at compact widths and eight at 1440px — but it does not grow the items
+arrangement adds items as the container grows (at a fixed `186` it fits three
+items at compact widths and eight at 1440px), but it does not grow the items
 themselves. Material's guidelines put compact at window widths under 600dp, expect
 up to three items there, and expect a growing window to both add items *and* scale
 them up. Only the first of those falls out of the algorithm, so raise
@@ -72,8 +72,8 @@ it. There is no specified ramp to copy: the first-party Compose sample hard-code
 One consequence is worth expecting rather than debugging. Whenever the arrangement
 fits more than one large item, those keylines share a size, so an item crosses them
 without resizing and only closes into its frame at the trailing edge. That is the
-arrangement working as specified — the browse region is stable and the resizing
-happens at the edges — and it is why a wide multi-browse carousel does not animate
+arrangement working as specified: the browse region is stable and the resizing
+happens at the edges. That is why a wide multi-browse carousel does not animate
 like a narrow one.
 
 `scroll` chooses between the specification's two named behaviors and defaults to
@@ -118,8 +118,8 @@ content needs:
 
 That is Material's own rule: the large item shows the full title, the medium item
 hides it, the small item abbreviates the label. It is a fade rather than a switch,
-because that is what the reference does — a title is pinned to the masking edge and
-faded out as the item becomes too small for it.
+because that is what the reference does: a title is pinned to the masking edge
+and faded out as the item becomes too small for it.
 
 The attribute's value picks how long content survives, not a hard cutoff:
 `"medium"` content is opaque on a focal item and gone by the middle of the range,
@@ -137,8 +137,8 @@ available too, as `--m3e-carousel-item-current-size`,
 `--m3e-carousel-item-min-size`, and `--m3e-carousel-item-max-size`.
 
 One caution if you use those numbers directly: `--m3e-carousel-item-min-size`
-mirrors the Compose value, which counts the **anchor** keylines — the slivers
-parked off screen at around 10px. It is not the narrowest item you can see, so
+mirrors the Compose value, which counts the **anchor** keylines (the slivers
+parked off screen at around 10px). It is not the narrowest item you can see, so
 normalising a size against it will class almost everything as medium. `data-m3e-size`
 already does the classification against the small keyline; prefer it.
 
@@ -146,9 +146,9 @@ Content is clipped to the item, never accommodated by it: an item is exactly the
 arrangement's width, because the snap offsets are derived from that width. So text
 that must stay readable as an item narrows should be padded by the mask insets,
 `--m3e-carousel-item-inset-start` and `--m3e-carousel-item-inset-end`, which is
-what they are exposed for — otherwise it is cropped mid-glyph rather than moved.
+what they are exposed for. Otherwise it is cropped mid-glyph rather than moved.
 
-## Show all — the accessibility requirement
+## Show all: the accessibility requirement
 
 On a vertically scrolling page, a horizontal carousel needs a route to every item
 that does not involve horizontal scrolling. Material asks for a **Show all**
@@ -173,7 +173,7 @@ the same axis as the page.
 The carousel is a real scroll container, so gestures, wheel, momentum, keyboard
 scrolling, and right-to-left come from the browser. Snapping is CSS scroll snap
 positioned at Material's own keylines, so a released gesture settles where the
-arrangement says it should. Fling distance is the browser's — Material's
+arrangement says it should. Fling distance is the browser's, since Material's
 one-item-at-a-time fling has no web equivalent.
 
 Item masking is computed from the scroll position, which is what makes items
@@ -181,8 +181,8 @@ expand and collapse between the large, medium, and small widths and gives the
 image inside a mask its parallax.
 
 Under `prefers-reduced-motion: reduce` the masking is withdrawn: every item stays
-at its full size, nothing expands, and the items reach the container edges — the
-reduced-motion presentation Material describes.
+at its full size, nothing expands, and the items reach the container edges,
+matching the reduced-motion presentation Material describes.
 
 ## Tokens
 
@@ -218,5 +218,5 @@ Give the carousel a height. Items fill it, and the multi-aspect layout derives
 each item's width from that height and the item's ratio.
 
 Item content is laid out at the unmasked item size and clipped, so an image should
-fill its item — `img`, `video`, `picture`, `svg`, and `canvas` children are already
+fill its item. `img`, `video`, `picture`, `svg`, and `canvas` children are already
 sized and cropped for you.

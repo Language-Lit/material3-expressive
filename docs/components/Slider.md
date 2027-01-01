@@ -48,8 +48,8 @@ import '@language-lit/material3-expressive/styles.css'
   lower tick. A native accessibility value action preserves the source
   semantics loop's distinct exact-tie result and selects the upper tick.
 - `onValueChangeFinished` runs once after a completed tap, drag, handled key
-  release, or accessibility value action. Use `onValueChange`—not the finish
-  callback—to store the value.
+  release, or accessibility value action. Use `onValueChange`, not the finish
+  callback, to store the value.
 - `RangeSlider` orders an out-of-order initial pair and prevents its two
   thumbs from crossing. A pointer selects the nearest thumb. When both thumbs
   overlap exactly, a pointer before them selects the start thumb and every
