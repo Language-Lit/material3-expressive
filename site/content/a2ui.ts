@@ -16,7 +16,7 @@ export const a2uiVersions = {
   catalog: 'https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json',
   webCore: '0.16.1',
   officialReact: '0.16.1',
-  designSystem: '1.3.0',
+  designSystem: '1.3.1',
   react: '18 or 19',
 } as const
 

@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url'
 import { parseNpmJsonArray } from './parse-npm-json.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-const releaseVersion = '1.3.0'
+const releaseVersion = '1.3.1'
 const rollbackVersion = '0.3.0'
 const rollbackTag = `v${rollbackVersion}`
 const publicExportPaths = ['.', './theme', './tokens', './styles.css']

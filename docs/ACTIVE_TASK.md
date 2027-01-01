@@ -1,5 +1,44 @@
 # Active v1 task
 
+## T82 — Prepare and publish 1.3.1 patch release
+
+Status: complete
+Approved: 2027-01-01 (owner: "Let's commit, also update the npm packages." + selected "Publish @language-lit/material3-expressive@1.3.1 to npm")
+Completed: 2027-01-01
+
+### Scope and acceptance
+
+Promote `@language-lit/material3-expressive` to `1.3.1` on npm's `latest` tag:
+
+- Bump `package.json`, `package-lock.json`, `site/package-lock.json`, and
+  `scripts/check-release.mjs` to `1.3.1`.
+- Update `docs/RELEASE_NOTES.md`, `docs/RELEASE_READINESS.md`, and site
+  companion core version references in `site/content/{a2ui,mcp-apps}.ts`.
+- Run `npm run verify` (all 14 gates), `npm --prefix site run typecheck`,
+  `npm run site:build`, and `npm run audit:rendering`.
+- Commit, tag `v1.3.1`, push `main` and `v1.3.1` to `origin`, and publish
+  `@language-lit/material3-expressive@1.3.1` to npm (`latest`).
+
+Expected files: `package.json`, `package-lock.json`, `site/package-lock.json`,
+`scripts/check-release.mjs`, `docs/RELEASE_NOTES.md`,
+`docs/RELEASE_READINESS.md`, `docs/ACTIVE_TASK.md`, `site/content/a2ui.ts`,
+and `site/content/mcp-apps.ts`.
+
+Acceptance checks:
+1. `npm run verify` passes all 14 gates (including `check:release` for `1.3.1` and `check:docs`).
+2. `npm --prefix site run typecheck` and `npm run site:build` succeed.
+3. `npm run audit:rendering` passes in headless Chrome with zero defects.
+4. `git push origin main v1.3.1` and `npm publish` succeed.
+
+### Verification record
+
+- `npm run verify` passed all 14 gates at `1.3.1` (241 test files / 1,841 tests,
+  bundle budgets, packed 593,579-byte tarball, Vite/Next consumer fixtures, and
+  site checks).
+- `npm --prefix site run typecheck` and `npm run site:build` passed (134/134
+  static pages exported).
+- Headless Chrome `npm run audit:rendering` passed with zero defects.
+
 ## T81 — Built-in icon conformance, centering, and token wiring fixes
 
 Status: complete

@@ -1,5 +1,33 @@
 # Release-readiness audit
 
+## 1.3.1 — 2027-01-01
+
+Audit date: 2027-01-01
+
+Release: `@language-lit/material3-expressive@1.3.1`
+
+Rollback: `@language-lit/material3-expressive@0.3.0` (tag `v0.3.0`)
+Registry publication: not performed at the time of this audit; prepared for
+owner-approved publication under npm's `latest` tag.
+
+### Recommendation
+
+**GO for the owner-approved patch release.** Ships the T81 built-in icon
+conformance, centering, and token-wiring fixes across `TimePicker`,
+`DatePicker`, `IconButton`, and `ButtonGroup`. Existing exports, peer
+dependencies, and the four public package paths remain compatible; zero runtime
+dependencies remain.
+
+### Automated verification
+
+| Gate | Command | Result |
+| --- | --- | --- |
+| Aggregate verification | `npm run verify` | Pass: 14 gates, 241 files / 1,841 tests |
+| Release artifact and rollback | `npm run check:release` | Pass: `1.3.1` and `v0.3.0` rollback verified |
+| Rendering audit | `npm run audit:rendering` | Pass: zero geometry, target, shadow, or overlay defects |
+| Documentation site build | `npm run site:build` | Pass: 134/134 static pages exported; icon subset current |
+| Packed consumers | `npm run check:consumer-fixtures` | Pass: Vite and Next consumers against the packed tarball |
+
 ## 1.3.0 — 2027-01-01
 
 Audit date: 2027-01-01

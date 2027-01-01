@@ -1,5 +1,28 @@
 # Release notes
 
+## 1.3.1 — 2027-01-01
+
+Status: patch release promoted to npm's `latest` tag. Retains the four public
+export paths (`.`, `./theme`, `./tokens`, `./styles.css`), peer dependencies
+(`react` and `react-dom` 18/19), and zero runtime dependencies.
+
+### Fixed
+
+- **`TimePicker`**: replaced the raw Unicode `◷` modal trigger glyph with a
+  centered `24×24` SVG clock icon (`ClockGlyph`) so the trigger renders a proper
+  Material clock face dead-center inside its circular hover state layer (T81).
+- **`DatePicker`**: re-centered `EditGlyph` and `CalendarGlyph` on `(12, 12)` in
+  `viewBox="0 0 24 24"`, aligned the header mode-toggle and month-navigation
+  `IconButton`s to standard `size="small"` (`40px` container / `24px` icon,
+  matching AndroidX `DatePicker.kt`), and routed their content color through
+  `--m3e-comp-date-picker-header-supporting-color` and
+  `--m3e-comp-date-picker-navigation-content-color` (T81).
+- **`IconButton`**: set `line-height: 1` on `.m3e-icon-button__icon` so
+  non-SVG fallback children never inherit `line-height: 0` from the button root
+  (T81).
+- **`ButtonGroup`**: added `aria-hidden="true"` and `focusable="false"` to the
+  fallback overflow `<svg>` (T81).
+
 ## 1.3.0 — 2027-01-01
 
 Status: minor release promoted to npm's `latest` tag. Retains the four public
